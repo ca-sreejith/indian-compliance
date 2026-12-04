@@ -1,0 +1,77 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth} from '../site/engine.js';
+const data=JSON.parse(readFileSync(new URL('../site/data/rules.json',import.meta.url)));
+const audited='2026-12-05';
+const find=id=>data.rules.find(rule=>rule.id===id);
+
+test('IST midnight is 18:30 UTC year-round',()=>{
+  assert.equal(todayIST(new Date('2026-12-04T18:29:59Z')),'2026-12-04');
+  assert.equal(todayIST(new Date('2026-12-04T18:30:00Z')),'2026-12-05');
+});
+test('today and day seven inclusive',()=>{
+  for(const date of ['2026-12-05','2026-12-12'])assert.ok(inWindow(date,audited));
+  for(const date of ['2026-12-04','2026-12-13'])assert.ok(!inWindow(date,audited));
+});
+test('calendar arithmetic validates leap dates and crosses year boundaries',()=>{
+  assert.equal(addDays('2024-02-28',1),'2024-02-29');
+  assert.equal(addDays('2026-12-31',1),'2027-01-01');
+  for(const date of ['2025-02-29','2026-04-31','2026-1-01',undefined]) assert.ok(!validDate(date));
+});
+test('monthly, quarterly and annual periods resolve with separate scope IDs',()=>{
+  const items=calendar(data,'2027-01-11','2027-01-24',audited);
+  assert.deepEqual(items.map(item=>[item.rule.form,item.period,item.due]),[
+    ['GSTR-1','2026-12','2027-01-11'],['GSTR-1','2026-Q4','2027-01-13'],
+    ['GSTR-3B','2026-12','2027-01-20'],['GSTR-3B','2026-Q4','2027-01-22'],['GSTR-3B','2026-Q4','2027-01-24']]);
+  assert.equal(new Set(items.map(item=>item.id)).size,items.length);
+  assert.equal(calendar(data,'2027-05-31','2027-05-31',audited)[0].period,'FY 2026–2027');
+});
+test('real January 2025 orders move only the matching filing period and group',()=>{
+  const items=calendar(data,'2025-01-10','2025-01-31',audited);
+  assert.deepEqual(items.map(item=>item.due),['2025-01-13','2025-01-15','2025-01-22','2025-01-24','2025-01-26']);
+  assert.equal(items[0].original,'2025-01-11');
+  assert.equal(items[0].history.length,1);
+  assert.equal(calendar(data,'2025-02-01','2025-02-28',audited).length,0);
+  assert.equal(calendar(data,'2025-01-11','2025-01-11','2025-01-09')[0].due,'2025-01-11');
+});
+test('test-only candidate, wrong scope, fee waiver and newer extension maintain precedence',()=>{
+  const first=data.amendments[0], rule=find(first.ruleId);
+  const fixture={...first,id:'test-only',due:'2025-01-17',sequence:2};
+  const resolve=changes=>occurrence(rule,first.period,first.original,changes,audited);
+  assert.equal(resolve([first,{...fixture,status:'candidate'}]).due,first.due);
+  assert.equal(resolve([first,{...fixture,kind:'waiver'}]).due,first.due);
+  assert.equal(resolve([first,{...fixture,scope:'different'}]).due,first.due);
+  assert.equal(resolve([fixture,first]).due,fixture.due);
+  assert.equal(resolve([fixture,first]).history.length,2);
+});
+test('only confirmed event facts produce dates, and government ownership excludes board route',()=>{
+  const event={trigger:'Company registration',date:'2026-11-05',facts:{entity:'Company'}};
+  const baseline=eventResults(data,event,audited);
+  assert.equal(baseline.find(result=>result.rule.id==='mca-first-auditor').item,null);
+  assert.equal(baseline.find(result=>result.rule.id==='mca-registered-office').item.due,audited);
+  assert.equal(eventResults(data,{...event,facts:{entity:'Company',governmentControlled:true}},audited).length,1);
+  assert.equal(eventResults(data,{...event,facts:{entity:'Company',governmentControlled:false}},audited).length,2);
+  assert.deepEqual(eventResults(data,{...event,date:'2026-11-31'},audited),[]);
+});
+test('Kerala establishment dates require statutory coverage and matching location',()=>{
+  const event={trigger:'Establishment starts work',date:'2026-10-06',facts:{state:'Kerala',coveredKeralaShop:true}};
+  assert.equal(eventResults(data,event,audited)[0].item.due,audited);
+  assert.equal(applicability(find('kl-shops-registration'),{state:'Kerala'}),'potential');
+  assert.deepEqual(eventResults(data,{...event,facts:{state:'Outside Kerala'}},audited),[]);
+});
+test('directory filters add classifications without duplicates and support central-only and full directory',()=>{
+  assert.equal(directory(data.rules).length,5);
+  assert.equal(directory(data.rules,{all:true}).length,data.rules.length);
+  assert.equal(directory(data.rules,{query:'fssai D-1'})[0].id,'fssai-d1');
+  assert.equal(directory(data.rules,{query:'kerala shops',state:'central'}).length,0);
+  const results=directory(data.rules,{industries:['Retail and wholesale','IT and software'],state:'Kerala'});
+  assert.equal(results.filter(rule=>rule.id==='kl-shops-registration').length,1);
+});
+test('monitor status distinguishes awaiting, failed, current and stale',()=>{
+  const now=new Date('2026-12-05T06:00:00Z');
+  assert.equal(feedHealth({},now),'Awaiting first check');
+  assert.equal(feedHealth({error:'HTTP 500',lastSuccess:'2026-12-05T05:00:00Z'},now),'Failed');
+  assert.equal(feedHealth({lastSuccess:'2026-12-05T05:59:59Z'},now),'Current');
+  assert.equal(feedHealth({lastSuccess:'2026-12-05T00:00:00Z'},now),'Stale');
+});

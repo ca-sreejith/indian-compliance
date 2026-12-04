@@ -38,7 +38,8 @@
       },
       "sources": [
         "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71",
-        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20"
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1"
       ],
       "scope": "gst-gstr-1",
       "state": null,
@@ -53,7 +54,13 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": "https://www.gst.gov.in/"
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST regular monthly"
+      ]
     },
     {
       "id": "gst-gstr-3b",
@@ -73,7 +80,8 @@
       },
       "sources": [
         "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
-        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20"
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
       ],
       "scope": "gst-gstr-3b",
       "state": null,
@@ -88,7 +96,13 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": "https://www.gst.gov.in/"
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST regular monthly"
+      ]
     },
     {
       "id": "fssai-d1",
@@ -125,7 +139,13 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": "https://foscos.fssai.gov.in/annualreturn/"
+      "portal": "https://foscos.fssai.gov.in/annualreturn/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "FSSAI manufacturing or import licence"
+      ]
     },
     {
       "id": "mca-first-auditor",
@@ -164,7 +184,11 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": null
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
     },
     {
       "id": "mca-registered-office",
@@ -202,7 +226,11 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": null
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
     },
     {
       "id": "kl-shops-registration",
@@ -242,7 +270,11 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": null
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
     },
     {
       "id": "mca-office-maintenance",
@@ -277,16 +309,229 @@
       "verifiedOn": "2026-12-05",
       "consequences": null,
       "documents": null,
-      "portal": null
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "gst-gstr-1-qrmp-national",
+      "title": "GSTR-1 quarterly filing",
+      "form": "GSTR-1",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 37, Rule 59 and Notification 83/2020–Central Tax",
+      "purpose": "Report outward supplies for the tax month.",
+      "conditions": "GST registrants filing GSTR-1 quarterly under QRMP. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 13
+      },
+      "requires": {
+        "quarterlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-1-qrmp-national",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-a",
+      "title": "GSTR-3B quarterly filing · Group A",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "QRMP filers with a principal place of business in Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands or Lakshadweep. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 22
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "principalPlaceGroup": "group-a"
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-3b-qrmp-group-a",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-b",
+      "title": "GSTR-3B quarterly filing · Group B",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "QRMP filers with a principal place of business in Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh or Delhi. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 24
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "principalPlaceGroup": "group-b"
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-3b-qrmp-group-b",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
     }
   ],
-  "amendments": [],
+  "amendments": [
+    {
+      "id": "gst-gstr-1-2024-12",
+      "ruleId": "gst-gstr-1",
+      "scope": "gst-gstr-1",
+      "period": "2024-12",
+      "original": "2025-01-11",
+      "due": "2025-01-13",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 01/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-2024-12",
+      "ruleId": "gst-gstr-3b",
+      "scope": "gst-gstr-3b",
+      "period": "2024-12",
+      "original": "2025-01-20",
+      "due": "2025-01-22",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-1-qrmp-national-2024-12",
+      "ruleId": "gst-gstr-1-qrmp-national",
+      "scope": "gst-gstr-1-qrmp-national",
+      "period": "2024-Q4",
+      "original": "2025-01-13",
+      "due": "2025-01-15",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 01/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-a-2024-12",
+      "ruleId": "gst-gstr-3b-qrmp-group-a",
+      "scope": "gst-gstr-3b-qrmp-group-a",
+      "period": "2024-Q4",
+      "original": "2025-01-22",
+      "due": "2025-01-24",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-b-2024-12",
+      "ruleId": "gst-gstr-3b-qrmp-group-b",
+      "scope": "gst-gstr-3b-qrmp-group-b",
+      "period": "2024-Q4",
+      "original": "2025-01-24",
+      "due": "2025-01-26",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    }
+  ],
   "coverage": [
     [
       "GST",
       "Central",
       "Partial",
-      "Two standard monthly deadlines. QRMP, special returns, state relief and extension history pending."
+      "Standard regular monthly and QRMP returns, including both GSTR-3B state groups and five scoped January 2025 revisions. Special returns, state relief and wider extension history pending."
     ],
     [
       "Companies Act / MCA",

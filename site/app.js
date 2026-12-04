@@ -1,4 +1,4 @@
-import {addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth} from './engine.js';
+import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth} from './engine.js';
 
 const main = document.querySelector('main');
 const repo = 'https://github.com/ca-sreejith/indian-compliance';
@@ -7,7 +7,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 const tag = value => '<span class="tag">'+esc(value)+'</span>';
 const link = (href, label) => '<a href="'+esc(href)+'">'+esc(label)+'</a>';
-const pills = rule => [rule.state ?? 'Central', ...rule.industries, ...rule.entities].map(tag).join('');
+const pills = rule => [rule.state ?? 'Central', ...rule.industries, ...rule.entities, ...rule.registrations].map(tag).join('');
 const get = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem('ice:'+key)) ?? fallback; } catch { return fallback; }
 };
@@ -33,7 +33,7 @@ const option = value => '<option>'+esc(value)+'</option>';
 let data, feed, lastDay;
 let saved = get('events', []);
 if (!Array.isArray(saved)) saved = [];
-saved = saved.filter(event => event && typeof event.id === 'string' && event.facts && typeof event.facts === 'object');
+saved = saved.filter(event => event && typeof event.id === 'string' && validDate(event.date) && event.facts && typeof event.facts === 'object');
 
 function detail(rule, today) {
   const near = calendar(data,addDays(today,-365),addDays(today,366),today).filter(item => item.rule.id === rule.id);
@@ -42,7 +42,7 @@ function detail(rule, today) {
   const fields = [
     ['Authority',rule.authority],['Legislation',rule.law+' · '+rule.reference],['Applicability',rule.conditions],
     ['Deadline formula',formulaText(rule)],['Engine coverage starts',fmt(rule.effectiveFrom)],
-    ['Last legal verification',fmt(rule.verifiedOn)],['Documents',rule.documents ?? 'Pending verification'],
+    ['Last legal verification',fmt(rule.verifiedOn)],['Legal effective date',rule.legalEffectiveFrom ? fmt(rule.legalEffectiveFrom) : 'Pending verification'],['Documents',rule.documents ?? 'Pending verification'],
     ['Consequences',rule.consequences ?? 'Pending verification']
   ];
   return '<details class="rule" id="rule-'+esc(rule.id)+'"><summary>'+esc(rule.title)+'</summary><p>'+
@@ -51,14 +51,23 @@ function detail(rule, today) {
     (dates.length ? '<h3>Standard dates and recorded changes</h3><ul>'+dates.map(item=>
       '<li>'+esc(item.period)+' · '+fmt(item.due)+(item.history.length ? ' (original '+fmt(item.original)+')<ul>'+
         item.history.map(change=>'<li>'+link(change.source,change.reference)+' · '+fmt(change.due)+'</li>').join('')+'</ul>' : '')+'</li>').join('')+'</ul>' : '')+
+    amendmentHistory(rule)+
     '<p>'+rule.sources.map((source,index)=>link(source,'Official source '+(index+1))).join(' · ')+
     (rule.portal?' · '+link(rule.portal,'Filing portal'):'')+'</p></details>';
+}
+
+function amendmentHistory(rule) {
+  const changes=data.amendments.filter(item=>item.ruleId===rule.id);
+  return changes.length ? '<h3>Amendment history</h3><ul>'+changes.map(item=>
+    '<li>'+esc(item.period)+' · '+fmt(item.original)+' revised to '+fmt(item.due)+' · '+
+    link(item.source,item.reference)+'</li>').join('')+'</ul>' : '<p class="muted">No amendments recorded.</p>';
 }
 
 function formulaText(rule) {
   const formula = rule.formula;
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
   if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month';
+  if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end';
   if(formula.kind==='annual') return '31 May after the close of the financial year';
   return 'Continuous duty';
 }
@@ -87,6 +96,7 @@ function updateCards(items) {
   return items.length ? '<div class="grid">'+items.map(item=>'<article class="panel"><small>'+esc(item.authority)+
     ' · '+fmt(item.date)+' · '+esc(item.type ?? 'Unclassified')+'</small><h3>'+link(item.url,item.title)+'</h3>'+
     (item.number ? '<p>'+esc(item.number)+'</p>' : '')+
+    (item.candidate ? '<p class="muted">'+esc(item.candidate)+' · Awaiting legal review</p>' : '')+
     '<small>Retrieved '+esc(itm(item.retrievedAt))+(item.corrections.length ? ' · '+item.corrections.length+' metadata correction(s)' : '')+'</small>'+
     (item.corrections.length ? '<details><summary>Correction history</summary><ul>'+item.corrections.map(change=>
       '<li>'+esc(change.title)+' · '+fmt(change.date)+' · seen '+esc(itm(change.replacedAt))+'</li>').join('')+'</ul></details>' : '')+

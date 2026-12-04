@@ -18,7 +18,7 @@ export function applicability(rule, facts) {
 
 export function occurrence(rule, period, original, amendments, asOf) {
   const history = amendments.filter(item => item.status === 'approved' && item.kind === 'extension' &&
-    item.ruleId === rule.id && item.scope === rule.scope && item.period === period &&
+    item.ruleId === rule.id && item.scope === rule.scope && item.period === period && item.original === original &&
     item.published <= asOf && item.effective <= asOf).sort((a, b) => a.sequence - b.sequence);
   return {id: JSON.stringify([rule.id, period, rule.scope]), rule, period, original,
     due: history.at(-1)?.due ?? original, history};
@@ -26,8 +26,7 @@ export function occurrence(rule, period, original, amendments, asOf) {
 
 export function calendar(dataset, start, end, asOf = todayIST()) {
   const results = new Map();
-  const overrides = dataset.amendments.filter(item => item.due >= start && item.due <= end);
-  const months = new Set(overrides.map(item => item.period.slice(0, 7)));
+  const months = new Set();
   const cursor = new Date(start.slice(0, 7) + '-01');
   cursor.setUTCMonth(cursor.getUTCMonth() - 2);
   while (iso(cursor) <= end) {
@@ -35,29 +34,30 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
   }
   for (const rule of dataset.rules) {
+    const formula = rule.formula;
+    if (!['monthly','quarterly','annual'].includes(formula.kind)) continue;
+    const emit = (period, original) => {
+      const item = occurrence(rule,period,original,dataset.amendments,asOf);
+      if (item.due >= start && item.due <= end) results.set(item.id,item);
+    };
     for (const month of months) {
-      const formula = rule.formula;
       if (!active(rule, month + '-01')) continue;
+      const monthNumber = Number(month.slice(5));
+      const year = Number(month.slice(0, 4));
       const next = new Date(month + '-01');
       next.setUTCMonth(next.getUTCMonth() + 1);
-      let due;
-      let period = month;
-      if (formula.kind === 'monthly') due = addDays(iso(next), formula.day - 1);
-      if (formula.kind === 'annual' && month.endsWith('-03')) {
-        const year = Number(month.slice(0, 4));
-        period = 'FY ' + (year - 1) + '–' + year;
-        due = year + '-05-31';
+      if (formula.kind === 'monthly') emit(month,addDays(iso(next),formula.day - 1));
+      if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
+        emit(year+'-Q'+monthNumber/3,addDays(iso(next),formula.day - 1));
       }
-      if (!due) continue;
-      const item = occurrence(rule, period, due, dataset.amendments, asOf);
-      if (item.due >= start && item.due <= end) results.set(item.id, item);
+      if (formula.kind === 'annual' && monthNumber === 3) emit('FY '+(year-1)+'–'+year,year+'-05-31');
     }
-    if (rule.formula.kind !== 'annual') continue;
-    for (const override of overrides.filter(item => item.ruleId === rule.id)) {
-      const year = Number(override.period.slice(-4));
-      if (!active(rule, year + '-03-01')) continue;
-      const item = occurrence(rule, override.period, year + '-05-31', dataset.amendments, asOf);
-      if (item.due >= start && item.due <= end) results.set(item.id, item);
+    if (rule.status !== 'verified') continue;
+    for (const change of dataset.amendments) {
+      if (change.ruleId === rule.id && change.scope === rule.scope &&
+          (change.due >= start && change.due <= end || change.original >= start && change.original <= end)) {
+        emit(change.period,change.original);
+      }
     }
   }
   return [...results.values()].sort(compare);

@@ -1,0 +1,57 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {collect,mergeArticles,officialDocument,parseFeed,readFeed,sources} from '../scripts/sources.js';
+
+const time='2026-12-05T00:00:00.000Z', source=sources[0];
+// Test-only feed payloads. These notices do not exist.
+const item=(title,link='https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=123&amp;Mode=0',description='')=>
+  '<item><title>'+title+'</title><description><![CDATA['+description+']]></description><link>'+link+'</link><pubDate>Fri, 04 Dec 2026 17:40:00</pubDate></item>';
+const rss=(...items)=>'<rss><channel>'+items.join('')+'</channel></rss>';
+
+test('parses plain metadata, preserves publication calendar date, detects proposal and withholding',()=>{
+  const feed = rss(item('<![CDATA[<b>Draft deadline extension</b>]]]',undefined,'<p>RBI/2026-27/123</p>'),
+    item('Do not publish','https://rbi.org.in.example.com/scripts/NotificationUser.aspx?Id=123'));
+  const {articles:[article],invalid}=parseFeed(feed,source,time);
+  assert.equal(article.title,'Draft deadline extension');
+  assert.equal(article.date,'2026-12-04');
+  assert.equal(article.number,'RBI/2026-27/123');
+  assert.equal(article.candidate,'Possible proposal');
+  assert.equal(invalid,1);
+});
+test('rejects spoofed lookalikes, credentials, arbitrary paths, XML entities and empty extraction',()=>{
+  for(const link of ['https://x@rbi.org.in/scripts/NotificationUser.aspx?Id=2','https://rbi.org.in/home',
+    'http://rbi.org.in/scripts/NotificationUser.aspx?Id=2','https://rbi.org.in.example.com/scripts/NotificationUser.aspx?Id=2']){
+    assert.throws(()=>officialDocument(link));
+  }
+  for(const input of ['<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]>'+rss(),'<!doctype html><html></html>',rss()]){
+    assert.throws(()=>parseFeed(input,source,time));
+  }
+});
+test('canonical duplicates collapse, richer duplicate wins, and corrections are stable',()=>{
+  const initial=parseFeed(rss(item('Test title'),item('Test title',undefined,'<b>RBI/2026-27/123</b>')),source,time).articles;
+  const previous=mergeArticles([],initial,time);
+  assert.equal(previous.length,1);
+  assert.equal(previous[0].number,'RBI/2026-27/123');
+  assert.deepEqual(mergeArticles(previous,initial,time),previous);
+  const current=mergeArticles(previous,parseFeed(rss(item('Test correction')),source,time).articles,time);
+  assert.equal(current[0].corrections[0].title,'Test title');
+  assert.equal(current[0].number,previous[0].number);
+});
+test('failed retrieval retries with backoff and keeps last successful check',async()=>{
+  let count=0;
+  const pauses=[];
+  const result=await collect(source,{lastSuccess:time,failureCount:2},{now:new Date('2026-12-05T03:00:00Z'),
+    read:async()=>{count++;throw new Error('HTTP 503');},pause:async ms=>pauses.push(ms)});
+  assert.equal(count,3);
+  assert.deepEqual(pauses,[1000,2000]);
+  assert.equal(result.status.lastSuccess,time);
+  assert.equal(result.status.failureCount,3);
+  assert.deepEqual(result.articles,[]);
+});
+test('fetch rejects HTTP error and requests no redirects',async()=>{
+  await assert.rejects(readFeed(source.url,async (url,options)=>{
+    assert.equal(url,source.url);
+    assert.equal(options.redirect,'error');
+    return new Response('unavailable',{status:403});
+  }),/HTTP 403/);
+});

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "rbi-notifications",
+      "label": "RBI notifications",
+      "lastAttempt": "2026-12-04T21:24:11.926Z",
+      "lastSuccess": "2026-12-04T21:24:11.926Z",
+      "error": null,
+      "failureCount": 0
+    },
+    {
+      "id": "rbi-press",
+      "label": "RBI press releases",
+      "lastAttempt": "2026-12-04T21:24:11.926Z",
+      "lastSuccess": "2026-12-04T21:24:11.926Z",
+      "error": null,
+      "failureCount": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "rbi-id-13775",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775",
+      "authority": "Reserve Bank of India",
+      "title": "Liquidity Adjustment Facility- Change in rates",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/322",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13776",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776",
+      "authority": "Reserve Bank of India",
+      "title": "Standing Liquidity Facility for Primary Dealers",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/323",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13777",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13777",
+      "authority": "Reserve Bank of India",
+      "title": "Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/324",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13778",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/325",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13779",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13779",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64123",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64123",
+      "authority": "Reserve Bank of India",
+      "title": "RBI releases the results of Forward Looking Surveys",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64124",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64124",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64125",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64125",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64126",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64126",
+      "authority": "Reserve Bank of India",
+      "title": "Directions under Section 35 A read with Section 56 of the Banking Regulation Act, 1949 – Nirmal Urban Cooperative Bank Ltd., Nagpur",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64127",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64127",
+      "authority": "Reserve Bank of India",
+      "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VIII due on December 07, 2026",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64128",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64128",
+      "authority": "Reserve Bank of India",
+      "title": "Rate of interest on Government of India Floating Rate Bond 2031",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64129",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64129",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64130",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64130",
+      "authority": "Reserve Bank of India",
+      "title": "Directions under Section 35 A read with Section 56 of the Banking Regulation Act, 1949 – Nagar Sahakari Bank Ltd., Maharajganj, U.P.",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64131",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64131",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of State Government Securities",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64132",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+      "authority": "Reserve Bank of India",
+      "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13773",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773",
+      "authority": "Reserve Bank of India",
+      "title": "Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment",
+      "date": "2026-12-03",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/320",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13774",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13774",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026",
+      "date": "2026-12-03",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13770",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13770",
+      "authority": "Reserve Bank of India",
+      "title": "Compliance with Hon’ble Supreme Court Order dated April 30, 2025 in the matter of Pragya Prasun and Ors. vs Union of India and Ors. (W.P.(C) 289 of 2024) and Amar Jain vs Union of India and Ors. (W.P.(C) 49 of 2025)",
+      "date": "2026-11-30",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/317",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13771",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13771",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Repeal Guidelines, 2026",
+      "date": "2026-11-30",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13772",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13772",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2026",
+      "date": "2026-11-30",
+      "retrievedAt": "2026-12-04T21:24:11.926Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    }
+  ]
+}
