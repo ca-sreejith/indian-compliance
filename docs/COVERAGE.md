@@ -1,0 +1,30 @@
+# Coverage and evidence
+
+Research recorded on 5 December 2026 IST. “Verified” means that the specific provision and formula were checked against the linked official material during implementation. Independent professional review is pending. Period coverage in the engine is separate from a statute’s legal effective date.
+
+| Scope | Evidence | Implemented | Pending |
+| --- | --- | --- | --- |
+| CBIC / GSTN | [CGST Rules, Rules 59 and 61](https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71), [GSTN Welcome Kit, due-date table](https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20) | GSTR-1 monthly and quarterly. GSTR-3B monthly and separate 22nd/24th QRMP groups based on principal place of business. | Composition, ISD, TDS/TCS, nonresident, PMT-06, special returns and most relief history. |
+| GST historical orders | [01/2025–Central Tax](https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1), [02/2025–Central Tax](https://www.gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1) | December 2024 and October–December 2024 GSTR-1 and GSTR-3B extensions. Original and extended dates remain separate. | Remaining national and regional extensions. |
+| Ministry of Corporate Affairs | [Companies Act, 2013](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf), [General Clauses Act, §9](https://www.indiacode.nic.in/bitstream/123456789/2328/1/A1897-10.pdf) | Section 12(1), establish and maintain registered office. Section 139(6), board appointment of first auditor, with government-owned or controlled companies excluded from that event rule. | Office verification and change forms, member and government-company auditor pathways, remaining company and LLP requirements. |
+| FSSAI | [Official order quoting regulation 2.1.13(1)](https://fssai.gov.in/upload/advisories/2022/06/629cbbf413763Order_Extension_Annual_Return_05_06_2022-compressed.pdf#page=4), [May 2026 bulletin](https://www.fssai.gov.in/upload/uploadfiles/files/FSSAI%20Bulletin%20May%202026.pdf#page=3) | Standard Form D-1 deadline for licensed food manufacturers/importers. | Regional relief, renewal/expiry, exemptions and other food-business duties. |
+| Kerala Labour Commissionerate | [Kerala Shops and Commercial Establishments Act, §5A](https://lc.kerala.gov.in/images/pdf/ksce.pdf#page=16), [official FAQ](https://lc.kerala.gov.in/sites/default/files/inline-files/FAQ%20under%20Kerala%20Shops%20and%20Commercial%20Establishments%20Act.pdf#page=1) | Registration for a covered establishment beginning work. User input confirms Act coverage. | Section-level exemption logic, renewals, other labour duties, municipal and panchayat tax and licensing. |
+| RBI | [Published RSS directory](https://www.rbi.org.in/Scripts/rss.aspx) | Notification and press-release metadata. | FEMA/RBI statutory calculations, supersession chains beyond metadata corrections and historical backfill before the first check. |
+| Other central frameworks | Research inventory pending | None | Income-tax transition, EPF/ESI and labour-code transition, MSME, AS/Ind AS, audit, SEBI, DGFT, customs, ICEGATE and FCRA. |
+| States and local bodies | Research inventory pending | Kerala record above | All other states/UTs and all municipal/panchayat-specific rules. |
+| Industries | Research taxonomy below | Selected cross-industry GST and food-manufacturing/import obligations | Restaurants/cafés, hotels, exporters/importers, manufacturing, e-commerce, real estate/RERA, construction, healthcare, pharma, financial services/NBFC, jewellery, education, charities, IT/software and retail/wholesale need sector-specific inventories. |
+
+## Common classification
+
+The denominator is the 17 named industries in the catalog. The test is whether more than 60% of those industries can be subject to the rule under its stated registration and filing regime, based on legal scope. The five GST records are classified as common because Rules 59 and 61 and the GSTN table organise these duties by filer regime and, for QRMP GSTR-3B, principal place of business. Monthly and quarterly regimes are alternatives for a given period. Composition, nonresident, ISD and other special categories are outside the relevant regular-filer records. Industry-specific GST exceptions and wider relief remain pending. No filer incidence or market-share data is used.
+
+## Source monitoring register
+
+| Endpoint | Method | Status |
+| --- | --- | --- |
+| [RBI notifications RSS](https://rbi.org.in/notifications_rss.xml) | Official public subscription endpoint | Live import validated, 10 entries in first sample |
+| [RBI press releases RSS](https://rbi.org.in/pressreleases_rss.xml) | Official public subscription endpoint | Live import validated, 10 entries in first sample |
+| [GST Council notification index](https://gstcouncil.gov.in/en/cgst-tax-notification) | Public index sampled | Adapter pending. The sampled index did not expose explicit publication dates for the selected records. |
+| Income Tax, CBIC, GSTN, MCA, SEBI, labour, FSSAI, DGFT, Kerala and other authorities | Source-by-source discovery pending | No automatic coverage |
+
+The feed stores public metadata only. A failed fetch preserves the last success and existing archive. Candidate labels are based on notice titles and require review against the actual instrument.

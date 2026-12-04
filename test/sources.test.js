@@ -9,7 +9,7 @@ const item=(title,link='https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=
 const rss=(...items)=>'<rss><channel>'+items.join('')+'</channel></rss>';
 
 test('parses plain metadata, preserves publication calendar date, detects proposal and withholding',()=>{
-  const feed = rss(item('<![CDATA[<b>Draft deadline extension</b>]]]',undefined,'<p>RBI/2026-27/123</p>'),
+  const feed = rss(item('<![CDATA[<b>Draft deadline extension</b>]]>',undefined,'<p>RBI/2026-27/123</p>'),
     item('Do not publish','https://rbi.org.in.example.com/scripts/NotificationUser.aspx?Id=123'));
   const {articles:[article],invalid}=parseFeed(feed,source,time);
   assert.equal(article.title,'Draft deadline extension');
