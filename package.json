@@ -11,9 +11,14 @@
     "check": "node scripts/check.js",
     "build": "npm run check && node scripts/build.js",
     "dev": "node scripts/dev.js",
-    "monitor": "node scripts/monitor.js"
+    "monitor": "node scripts/monitor.js",
+    "test:browser": "node scripts/browser-check.cjs"
   },
   "dependencies": {
     "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright-core": "1.65.2"
   }
 }

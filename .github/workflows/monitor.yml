@@ -52,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for source in rbi-notifications rbi-press; do
+          for source in rbi-notifications rbi-press sebi-publications; do
             failures=$(jq -r --arg id "$source" '.sources[] | select(.id == $id) | .failureCount' site/data/feed.json)
             title="Official feed failure: $source"
             if [ "$failures" -ge 3 ] && [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json title --jq ".[] | select(.title == \"$title\") | .title")" ]; then

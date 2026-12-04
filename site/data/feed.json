@@ -4,16 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-04T21:24:11.926Z",
-      "lastSuccess": "2026-12-04T21:24:11.926Z",
+      "lastAttempt": "2026-12-04T21:32:29.770Z",
+      "lastSuccess": "2026-12-04T21:32:29.770Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-04T21:24:11.926Z",
-      "lastSuccess": "2026-12-04T21:24:11.926Z",
+      "lastAttempt": "2026-12-04T21:32:29.770Z",
+      "lastSuccess": "2026-12-04T21:32:29.770Z",
+      "error": null,
+      "failureCount": 0
+    },
+    {
+      "id": "sebi-publications",
+      "label": "SEBI circulars and press releases",
+      "lastAttempt": "2026-12-04T21:32:29.770Z",
+      "lastSuccess": "2026-12-04T21:32:29.770Z",
       "error": null,
       "failureCount": 0
     }
@@ -200,6 +208,30 @@
       "corrections": []
     },
     {
+      "id": "sebi-106060",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/initiation-of-prosecution-and-cognizance-of-offence-punishable-under-section-24-2-of-the-sebi-act-1992-by-the-special-court-mumbai-in-the-matter-of-sebi-v-avadhut-sathe-trading-academy-pvt-ltd-_106060.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Initiation of prosecution and cognizance of offence punishable under Section 24(2) of the SEBI Act, 1992 by the Special Court, Mumbai in the matter of SEBI v. Avadhut Sathe Trading Academy Pvt. Ltd. & Anr. (Special Case 1376/2026)",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106061",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/conviction-by-the-special-court-in-the-prosecution-case-sebi-vs-four-season-farms-ltd-and-others-sebi-spl-case-no-428-2014-_106061.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Conviction by the Special Court in the prosecution case SEBI vs. Four Season Farms Ltd. and Others (SEBI Spl Case No. 428/ 2014)",
+      "date": "2026-12-04",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
       "id": "rbi-id-13773",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773",
       "authority": "Reserve Bank of India",
@@ -219,6 +251,66 @@
       "date": "2026-12-03",
       "retrievedAt": "2026-12-04T21:24:11.926Z",
       "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-83903",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/additional-measures-to-strengthen-business-continuity-plan-bcp-and-disaster-recovery-dr-of-market-infrastructure-institutions-miis-_83903.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Additional measures to strengthen Business Continuity Plan (BCP) and Disaster Recovery (DR) of Market Infrastructure Institutions (MIIs)",
+      "date": "2026-12-03",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-84285",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-threshold-for-unitholder-approval-for-conversion-of-private-listed-invit-into-public-invit-and-review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-invits_84285.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Review of threshold for unitholder approval for conversion of Private Listed InvIT into Public InvIT and Review of Framework related to exit offer in case of change in sponsor for InvITs",
+      "date": "2026-12-03",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-84390",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Review of Framework related to exit offer in case of change in sponsor for REITs​",
+      "date": "2026-12-03",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106036",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Advisory regarding Investment in Unregulated Products, including Foreign Securities",
+      "date": "2026-12-02",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106020",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/shri-santosh-kumar-shukla-takes-charge-as-executive-director-sebi_106020.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Shri Santosh Kumar Shukla takes charge as Executive Director, SEBI",
+      "date": "2026-12-01",
+      "retrievedAt": "2026-12-04T21:32:29.770Z",
+      "type": "Press release",
       "number": null,
       "candidate": null,
       "corrections": []

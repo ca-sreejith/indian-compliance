@@ -75,3 +75,10 @@ test('monitor status distinguishes awaiting, failed, current and stale',()=>{
   assert.equal(feedHealth({lastSuccess:'2026-12-05T05:59:59Z'},now),'Current');
   assert.equal(feedHealth({lastSuccess:'2026-12-05T00:00:00Z'},now),'Stale');
 });
+
+test('LLP uses 60 days from March close and IEC uses June close',()=>{
+  const obligations=calendar(data,'2027-05-30','2027-06-30',audited);
+  assert.equal(obligations.find(item=>item.rule.id==='llp-annual-return').due,'2027-05-30');
+  assert.equal(obligations.find(item=>item.rule.id==='dgft-iec-confirmation').period,'2027');
+  assert.equal(obligations.find(item=>item.rule.id==='dgft-iec-confirmation').due,'2027-06-30');
+});

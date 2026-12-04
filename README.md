@@ -14,14 +14,14 @@ npm run build
 npm run monitor
 ```
 
-Open http://127.0.0.1:3000/indian-compliance/. The build copies the static frontend to `dist/`. `npm run check` validates both catalogs. The monitor updates only `site/data/feed.json`. Where an approved environment proxy is required, use Node 24 with `NODE_USE_ENV_PROXY=1 npm run monitor`.
+Open http://127.0.0.1:3000/indian-compliance/. Use `npm run test:browser` after installing Chromium with `npx playwright-core install chromium`. To use an existing Chromium executable, set `BROWSER_EXECUTABLE`. The build copies the static frontend to `dist/`. `npm run check` validates both catalogs. The monitor updates only `site/data/feed.json`. Where an approved environment proxy is required, use Node 24 with `NODE_USE_ENV_PROXY=1 npm run monitor`.
 
 ## What is included
 
 - IST dashboard covering today through seven days ahead, searchable directory, event calculator, official Updates and coverage register.
-- Ten primary-source-linked records for monthly GST, QRMP, food manufacturing/import, registered office duties, first auditor appointment and establishment registration in Kerala.
+- Twelve primary-source-linked records for monthly GST, QRMP, food manufacturing/import, registered office duties, first auditor appointment and establishment registration in Kerala, LLP annual returns and IEC confirmation.
 - Five scoped historical revisions from two January 2025 Central Tax notifications. Wider extension history is incomplete.
-- RBI notifications and press releases, source freshness, archived metadata and marked candidates for human review.
+- RBI notifications and press releases, SEBI circulars and press releases, source freshness, archived metadata and marked candidates for human review.
 - Local theme and event storage. There are no accounts, analytics, document uploads, credentials or paid services.
 
 ## Repository layout

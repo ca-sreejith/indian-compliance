@@ -68,7 +68,11 @@ function formulaText(rule) {
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
   if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month';
   if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end';
-  if(formula.kind==='annual') return '31 May after the close of the financial year';
+  if(formula.kind==='annual'){
+    if(formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after financial year end';
+    const date = new Date(Date.UTC(2024,formula.dueMonth-1,formula.dueDay));
+    return 'Annually on '+new Intl.DateTimeFormat('en-IN',{month:'long',day:'numeric',timeZone:'UTC'}).format(date);
+  }
   return 'Continuous duty';
 }
 
@@ -140,8 +144,8 @@ function compliances(today, target) {
     '<form id="directory"><div class="filters"><label>Search obligations<input name="query" type="search" placeholder="Form, authority or law"></label>'+
     '<details><summary>Add industry-specific compliances</summary><label>Find industry<input id="industry-query" type="search"></label><div class="checks">'+
     data.industries.map(value=>'<label><input type="checkbox" name="industry" value="'+esc(value)+'">'+esc(value)+'</label>').join('')+'</div></details>'+
-    '<label>Entity<select name="entity"><option value="">Any</option>'+['Company','LLP','Partnership','Sole proprietor','Trust'].map(option).join('')+'</select></label>'+
-    '<label>State or UT<select name="state"><option value="">Any</option><option value="central">Central only</option><option>Kerala</option></select></label></div>'+
+    '<label><span id="entity-label">Entity</span><select aria-labelledby="entity-label" name="entity"><option value="">Any</option>'+['Company','LLP','Partnership','Sole proprietor','Trust'].map(option).join('')+'</select></label>'+
+    '<label><span id="state-label">State or UT</span><select name="state" aria-labelledby="state-label"><option value="">Any</option><option value="central">Central only</option><option>Kerala</option></select></label></div>'+
     '<div class="tools"><button>Apply</button><button type="reset">Reset</button><label><input name="all" type="checkbox"> Show full directory</label></div></form>'+
     '<p class="muted">Matching industries, entity or state add records. Central only excludes state records. Search checks the full supported directory.</p>'+
     '<p id="count" role="status"></p><div id="results"></div>';
@@ -155,7 +159,7 @@ function compliances(today, target) {
     results.innerHTML=matches.length?matches.map(rule=>detail(rule,today)).join(''):empty('No matching records in the supported directory.');
   }
   form.onsubmit=event=>{event.preventDefault();list();};
-  form.onreset=()=>setTimeout(()=>{main.querySelector('#industry-query').dispatchEvent(new Event('input'));list();},0);
+  form.onreset=()=>setTimeout(()=>{form.querySelector('#industry-query').dispatchEvent(new Event('input'));list();},0);
   main.querySelector('#industry-query').oninput=event=>{
     for(const label of main.querySelectorAll('.checks label')) label.hidden=!label.textContent.toLowerCase().includes(event.target.value.toLowerCase());
   };
@@ -167,12 +171,12 @@ function compliances(today, target) {
 function events(today) {
   const triggers=['Company registration','Establishment starts work','Director appointment or resignation','Office change','Share allotment','Hiring','Crossing a threshold','Starting to import or export','Property purchase','Foreign investment','Business closure'];
   main.innerHTML=heading('Event-based deadlines','Check deadlines tied to an actual event. Saved dates stay in this browser.')+
-    '<form class="panel"><div class="filters"><label>Event<select name="trigger" required><option value="">Choose an event</option>'+
+    '<form class="panel"><div class="filters"><label><span id="event-label">Event</span><select aria-labelledby="event-label" name="trigger" required><option value="">Choose an event</option>'+
     triggers.map(option).join('')+'</select></label><label>Actual date<input name="date" type="date" required min="1900-01-01" max="'+today+
-    '"></label><label>Entity<select name="entity"><option value="">Unknown</option>'+['Company','LLP','Partnership','Sole proprietor','Trust'].map(option).join('')+
-    '</select></label><label>Location<select name="state"><option value="">Unknown</option><option>Kerala</option><option>Outside Kerala</option></select></label>'+
-    '<label data-fact="Company registration">Government owned or controlled?<select name="governmentControlled"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
-    '<label data-fact="Establishment starts work">Covered under Kerala Shops Act?<select name="coveredKeralaShop"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
+    '"></label><label><span id="entity-label">Entity</span><select aria-labelledby="entity-label" name="entity"><option value="">Unknown</option>'+['Company','LLP','Partnership','Sole proprietor','Trust'].map(option).join('')+
+    '</select></label><label><span id="location-label">Location</span><select aria-labelledby="location-label" name="state"><option value="">Unknown</option><option>Kerala</option><option>Outside Kerala</option></select></label>'+
+    '<label data-fact="Company registration"><span id="government-label">Government owned or controlled?</span><select aria-labelledby="government-label" name="governmentControlled"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
+    '<label data-fact="Establishment starts work"><span id="shop-label">Covered under Kerala Shops Act?</span><select aria-labelledby="shop-label" name="coveredKeralaShop"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
     '</div><div class="tools"><button>Calculate deadlines</button><button type="reset">Clear form</button></div></form>'+
     '<div id="event-results" aria-live="polite"></div><section><h2>Saved events</h2><div id="saved"></div></section>';
   const form=main.querySelector('form'), output=main.querySelector('#event-results'), records=main.querySelector('#saved');
@@ -249,19 +253,22 @@ function updates() {
   main.innerHTML=heading('Official updates','Search government announcements. Publication and retrieval times are tracked separately from legal verification.')+
     sourceStatus()+'<p class="muted">Automatic coverage is limited to the feeds shown above. Announcements do not change calculated dates until a rule amendment is reviewed.</p>'+
     '<div class="filters"><label>Search notices<input id="update-query" type="search" placeholder="Title, authority or document number"></label>'+
-    '<label>Document type<select id="update-type"><option value="">All</option>'+
+    '<label><span id="type-label">Document type</span><select id="update-type" aria-labelledby="type-label"><option value="">All</option>'+
     [...new Set(feed.items.map(item=>item.type??'Unclassified'))].sort().map(option).join('')+
+    '</select></label><label><span id="authority-label">Authority</span><select id="update-authority" aria-labelledby="authority-label"><option value="">All</option>'+
+    [...new Set(feed.items.map(item=>item.authority))].sort().map(option).join('')+
     '</select></label></div><p id="update-count" role="status"></p><div id="updates-list"></div><button id="more-updates" type="button">Show more</button>';
   let limit=24;
   const query=main.querySelector('#update-query'), type=main.querySelector('#update-type'), more=main.querySelector('#more-updates');
+  const authority=main.querySelector('#update-authority');
   function refresh(){
     const matches=feed.items.filter(item=>[item.title,item.authority,item.number].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&
-      (!type.value||(item.type??'Unclassified')===type.value));
+      (!type.value||(item.type??'Unclassified')===type.value)&&(!authority.value||item.authority===authority.value));
     main.querySelector('#update-count').textContent=Math.min(limit,matches.length)+' of '+matches.length+' notices';
     main.querySelector('#updates-list').innerHTML=updateCards(matches.slice(0,limit));
     more.hidden=matches.length<=limit;
   }
-  query.oninput=type.onchange=()=>{limit=24;refresh();};
+  query.oninput=type.onchange=authority.onchange=()=>{limit=24;refresh();};
   more.onclick=()=>{limit+=24;refresh();};
   refresh();
 }

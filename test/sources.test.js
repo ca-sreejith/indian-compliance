@@ -55,3 +55,15 @@ test('fetch rejects HTTP error and requests no redirects',async()=>{
     return new Response('unavailable',{status:403});
   }),/HTTP 403/);
 });
+
+test('SEBI adapter keeps regulatory releases and excludes enforcement and malformed attachment entries',()=>{
+  const links=[
+    'https://www.sebi.gov.in/legal/circulars/dec-2026/test-only_123.html',
+    'https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/test-only_124.html',
+    'https://www.sebi.gov.in/https://www.sebi.gov.in/sebi_data/attachdocs/test-only.pdf'
+  ];
+  const input=rss(...links.map(link=>item('Test-only notice',link))).replaceAll('Fri, 04 Dec 2026 17:40:00','04 Dec, 2026 +0530');
+  const result=parseFeed(input,sources[2],time);
+  assert.equal(result.invalid,0);
+  assert.deepEqual(result.articles.map(article=>[article.id,article.type,article.date]),[['sebi-123','Circular','2026-12-04']]);
+});

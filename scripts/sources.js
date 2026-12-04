@@ -2,13 +2,19 @@ import {SaxesParser} from 'saxes';
 import {validDate} from '../site/engine.js';
 
 export const sources = [
-  {id:'rbi-notifications',label:'RBI notifications',type:'Notification',url:'https://rbi.org.in/notifications_rss.xml'},
-  {id:'rbi-press',label:'RBI press releases',type:'Press release',url:'https://rbi.org.in/pressreleases_rss.xml'}
+  {id:'rbi-notifications',label:'RBI notifications',type:'Notification',authority:'Reserve Bank of India',url:'https://rbi.org.in/notifications_rss.xml'},
+  {id:'rbi-press',label:'RBI press releases',type:'Press release',authority:'Reserve Bank of India',url:'https://rbi.org.in/pressreleases_rss.xml'},
+  {id:'sebi-publications',label:'SEBI circulars and press releases',authority:'Securities and Exchange Board of India',url:'https://www.sebi.gov.in/sebirss.xml'}
 ];
 export function officialDocument(value) {
   const url = new URL(value);
-  if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-      !['www.rbi.org.in','rbi.org.in'].includes(url.hostname)) throw new Error('Invalid document host');
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) throw new Error('Invalid document URL');
+  if (url.hostname === 'www.sebi.gov.in') {
+    const match = /^\/(legal\/(?:master-circulars|circulars|regulations)|media-and-notifications\/press-releases)\/[a-z]{3}-\d{4}\/[a-z0-9_-]+_(\d+)\.html$/.exec(url.pathname);
+    if (!match) throw new Error('Unrecognised SEBI document link');
+    return {id:'sebi-'+match[2],url:url.origin+url.pathname};
+  }
+  if (!['www.rbi.org.in','rbi.org.in'].includes(url.hostname)) throw new Error('Invalid document host');
   const path = url.pathname.toLowerCase();
   const key = path === '/scripts/notificationuser.aspx' ? 'id' :
     path === '/scripts/bs_pressreleasedisplay.aspx' ? 'prid' : null;
@@ -19,7 +25,7 @@ export function officialDocument(value) {
 }
 
 function publicationDate(value) {
-  const parsed = /^(?:[A-Za-z]{3},\s*)?(\d{1,2}) ([A-Za-z]{3}) (\d{4})(?:\s|$)/.exec(value);
+  const parsed = /^(?:[A-Za-z]{3},\s*)?(\d{1,2}) ([A-Za-z]{3}),? (\d{4})(?:\s|$)/.exec(value);
   if (!parsed) throw new Error('Unrecognised publication date');
   const [,date,month,year] = parsed;
   const index = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(month);
@@ -39,7 +45,7 @@ export function parseFeed(xml, source, retrievedAt) {
   const parser = new SaxesParser();
   const path = [];
   const articles = [];
-  let fields, channel = false, invalid = 0;
+  let fields, channel = false, invalid = 0, excluded = 0;
   parser.on('doctype', () => { throw new Error('DOCTYPE is forbidden'); });
   parser.on('opentag', ({name}) => {
     path.push(name);
@@ -56,19 +62,31 @@ export function parseFeed(xml, source, retrievedAt) {
   parser.on('closetag', () => {
     if (path.join('/') === 'rss/channel/item') {
       try {
-        const title = fields.title?.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-        if (!title || title.length > 1000) throw new Error('Invalid title');
-        const number = fields.description?.match(/^\s*(?:<[^>]*>\s*)*(RBI\/\d{4}-\d{2}\/\d+)\b/)?.[1] ?? null;
-        articles.push({...officialDocument(fields.link?.trim()),authority:'Reserve Bank of India',
-          title,date:publicationDate(fields.pubDate?.trim()),retrievedAt,type:source.type,number,
-          candidate:candidate(title),corrections:[]});
+        const href = fields.link?.trim();
+        const sebi = source.id === 'sebi-publications';
+        const outsideScope = sebi && /^https:\/\/www\.sebi\.gov\.in\/(?:enforcement\/|https:\/\/www\.sebi\.gov\.in\/sebi_data\/attachdocs\/)/.test(href);
+        if (outsideScope) {
+          excluded++;
+        } else {
+          const document = officialDocument(href);
+          if (sebi !== document.id.startsWith('sebi-')) throw new Error('Feed authority mismatch');
+          const title = fields.title?.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+          if (!title || title.length > 1000 || /\b[A-Z]{5}\d{4}[A-Z]\b/i.test(title+' '+href)) {
+            throw new Error('Invalid or unsupported title');
+          }
+          const number = fields.description?.match(/^\s*(?:<[^>]*>\s*)*(RBI\/\d{4}-\d{2}\/\d+)\b/)?.[1] ?? null;
+          const type = source.type ?? (document.url.includes('/press-releases/') ? 'Press release' :
+            document.url.includes('/regulations/') ? 'Regulation' : 'Circular');
+          articles.push({...document,authority:source.authority,title,date:publicationDate(fields.pubDate?.trim()),
+            retrievedAt,type,number,candidate:candidate(title),corrections:[]});
+        }
       } catch { invalid++; }
       fields = undefined;
     }
     path.pop();
   });
   parser.write(xml).close();
-  if (!channel || !articles.length) throw new Error('No valid announcements parsed');
+  if (!channel || (!articles.length && (!excluded || invalid))) throw new Error('No valid announcements parsed');
   return {articles, invalid};
 }
 

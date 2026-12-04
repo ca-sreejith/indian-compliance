@@ -40,6 +40,14 @@ for(const rule of data.rules){
   const formula=rule.formula;
   assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
   if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=28);
+  if(formula.kind==='annual'){
+    assert.ok(['financial-year','calendar-year'].includes(formula.basis));
+    assert.ok(Number.isInteger(formula.anchorMonth)&&formula.anchorMonth>=1&&formula.anchorMonth<=12);
+    if(formula.offsetDays===undefined){
+      assert.ok(formula.dueMonth>=formula.anchorMonth&&formula.dueMonth<=formula.anchorMonth+2);
+      assert.ok(validDate('2027-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0')));
+    }else assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=0&&formula.offsetDays<=60);
+  }
   if(formula.kind==='event')assert.ok(Number.isInteger(formula.days)&&formula.days>=0&&string(formula.trigger));
 }
 assert.ok(unique(data.amendments.map(item=>item.id)));
@@ -52,7 +60,7 @@ for(const change of data.amendments){
   for(const key of ['due','published','effective','original','reviewedOn'])assert.ok(validDate(change[key]));
   assert.ok(change.original<change.due&&change.published<=change.reviewedOn);
   official(change.source);
-  const pattern={monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/,annual:/^FY \d{4}–\d{4}$/,event:/^\d{4}-\d{2}-\d{2}$/}[rule.formula.kind];
+  const pattern={monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/,annual:/^(FY \d{4}–\d{4}|\d{4})$/,event:/^\d{4}-\d{2}-\d{2}$/}[rule.formula.kind];
   assert.ok(pattern?.test(change.period));
 }
 assert.deepEqual(feed.sources.map(item=>item.id),sources.map(item=>item.id));

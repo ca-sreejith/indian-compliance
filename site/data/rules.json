@@ -114,7 +114,11 @@
       "purpose": "Report food products handled in the preceding financial year.",
       "conditions": "Licensed food manufacturers and importers. A restaurant licence alone does not establish this duty.",
       "formula": {
-        "kind": "annual"
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 5,
+        "dueDay": 31
       },
       "requires": {
         "foodManufacturerOrImporterLicensed": true
@@ -442,6 +446,98 @@
       "registrations": [
         "GST QRMP"
       ]
+    },
+    {
+      "id": "llp-annual-return",
+      "title": "File the LLP annual return",
+      "form": "Form 11",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008",
+      "reference": "Section 35(1)",
+      "purpose": "File the authenticated annual return with the Registrar of LLPs.",
+      "conditions": "Applies when an LLP financial year closes on 31 March. For an LLP incorporated after 30 September, confirm which March closing applies to its first financial year under section 2(1)(l).",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "offsetDays": 60
+      },
+      "requires": {
+        "entity": "LLP",
+        "financialYearCloses": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2023/1/A2009-06.pdf#page=16",
+        "https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_LLP%20Form%20No.%2011_clean%20copy.pdf#page=12"
+      ],
+      "scope": "llp-annual-return",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Limited to the LLP entity category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "LLP"
+      ]
+    },
+    {
+      "id": "dgft-iec-confirmation",
+      "title": "Update or confirm Importer Exporter Code details",
+      "form": "IEC",
+      "authority": "Directorate General of Foreign Trade",
+      "law": "Foreign Trade Policy 2023",
+      "reference": "Paragraph 2.05(d) and (e)",
+      "purpose": "Update IEC details electronically or confirm they are unchanged in the annual window.",
+      "conditions": "Applies to IEC holders. The annual window runs from April through June.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 6,
+        "basis": "calendar-year",
+        "dueMonth": 6,
+        "dueDay": 30
+      },
+      "requires": {
+        "iecHolder": true
+      },
+      "sources": [
+        "https://content.dgft.gov.in/Website/dgftprod/61d61bc2-272e-4880-b96c-c8f685a3b244/Foreign%20Trade%20Policy%202023.pdf#page=26"
+      ],
+      "scope": "dgft-iec-confirmation",
+      "state": null,
+      "classification": "specialised",
+      "industries": [
+        "Import and export",
+        "Food importing"
+      ],
+      "entities": [],
+      "rationale": "Limited to Importer Exporter Code holders.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.dgft.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "IEC holder"
+      ]
     }
   ],
   "amendments": [
@@ -540,6 +636,18 @@
       "Registered office and board appointment of first auditor. Filing variants, exceptions and remaining forms pending."
     ],
     [
+      "LLP",
+      "Central",
+      "Partial",
+      "Form 11 annual filing. Check the first financial year. Form 8 and other filings pending."
+    ],
+    [
+      "DGFT",
+      "Central / import and export",
+      "Partial",
+      "Annual IEC update or confirmation. Other registrations, waivers and customs duties pending."
+    ],
+    [
       "FSSAI",
       "Central / food manufacturing and food importing",
       "Partial",
@@ -552,13 +660,13 @@
       "Covered establishment registration. Renewals, labour duties, professional tax and local licences pending."
     ],
     [
-      "CBDT, LLP, FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "CBDT, FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
       "Central",
       "Pending",
       "Act, rule, notification and form inventories pending. RBI announcement coverage is separate."
     ],
     [
-      "DGFT, Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
+      "Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
       "Sectoral",
       "Pending",
       "Sector-specific coverage pending beyond the listed records."

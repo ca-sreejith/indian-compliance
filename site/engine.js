@@ -28,7 +28,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
   const results = new Map();
   const months = new Set();
   const cursor = new Date(start.slice(0, 7) + '-01');
-  cursor.setUTCMonth(cursor.getUTCMonth() - 2);
+  cursor.setUTCMonth(cursor.getUTCMonth() - 3);
   while (iso(cursor) <= end) {
     months.add(iso(cursor).slice(0, 7));
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
@@ -50,7 +50,13 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
       if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
         emit(year+'-Q'+monthNumber/3,addDays(iso(next),formula.day - 1));
       }
-      if (formula.kind === 'annual' && monthNumber === 3) emit('FY '+(year-1)+'–'+year,year+'-05-31');
+      if (formula.kind === 'annual' && monthNumber === formula.anchorMonth) {
+        const period = formula.basis === 'financial-year' ? 'FY '+(year-1)+'–'+year : String(year);
+        const due = formula.offsetDays === undefined ?
+          year+'-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0') :
+          addDays(addDays(iso(next),-1),formula.offsetDays);
+        emit(period,due);
+      }
     }
     if (rule.status !== 'verified') continue;
     for (const change of dataset.amendments) {
