@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "industries": [
+    "Food manufacturing",
+    "Food importing",
+    "Restaurants and cafés",
+    "Hotels",
+    "Manufacturing",
+    "Import and export",
+    "E-commerce",
+    "Real estate",
+    "Construction",
+    "Healthcare",
+    "Pharma",
+    "Financial services",
+    "Jewellery",
+    "Education",
+    "Charities",
+    "IT and software",
+    "Retail and wholesale"
+  ],
+  "rules": [
+    {
+      "id": "gst-gstr-1",
+      "title": "GSTR-1 monthly filing",
+      "form": "GSTR-1",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 37, Rule 59 and Notification 83/2020–Central Tax",
+      "purpose": "Report outward supplies for the tax month.",
+      "conditions": "Regular monthly filers in this statutory category. Quarterly (QRMP), composition and other special return regimes are outside this record.",
+      "formula": {
+        "kind": "monthly",
+        "day": 11
+      },
+      "requires": {
+        "monthlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20"
+      ],
+      "scope": "gst-gstr-1",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/"
+    },
+    {
+      "id": "gst-gstr-3b",
+      "title": "GSTR-3B monthly filing",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "Regular monthly filers in this statutory category. Quarterly (QRMP), composition and other special return regimes are outside this record.",
+      "formula": {
+        "kind": "monthly",
+        "day": 20
+      },
+      "requires": {
+        "monthlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20"
+      ],
+      "scope": "gst-gstr-3b",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/"
+    },
+    {
+      "id": "fssai-d1",
+      "title": "Annual return for licensed food manufacturers and importers",
+      "form": "Form D-1",
+      "authority": "FSSAI",
+      "law": "Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011",
+      "reference": "Regulation 2.1.13(1)",
+      "purpose": "Report food products handled in the preceding financial year.",
+      "conditions": "Licensed food manufacturers and importers. A restaurant licence alone does not establish this duty.",
+      "formula": {
+        "kind": "annual"
+      },
+      "requires": {
+        "foodManufacturerOrImporterLicensed": true
+      },
+      "sources": [
+        "https://fssai.gov.in/upload/advisories/2022/06/629cbbf413763Order_Extension_Annual_Return_05_06_2022-compressed.pdf#page=4",
+        "https://www.fssai.gov.in/upload/uploadfiles/files/FSSAI%20Bulletin%20May%202026.pdf#page=3"
+      ],
+      "scope": "fssai-d1",
+      "state": null,
+      "classification": "specialised",
+      "industries": [
+        "Food manufacturing",
+        "Food importing"
+      ],
+      "entities": [],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://foscos.fssai.gov.in/annualreturn/"
+    },
+    {
+      "id": "mca-first-auditor",
+      "title": "Appoint the first auditor by board decision",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 139(6)",
+      "purpose": "The board appoints the first auditor following company registration.",
+      "conditions": "Use for a company outside the government ownership or control regime in section 139(7). Member appointment following board failure is a separate pathway.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Company registration",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "governmentControlled": false
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=97",
+        "https://www.indiacode.nic.in/bitstream/123456789/2328/1/A1897-10.pdf"
+      ],
+      "scope": "mca-first-auditor",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null
+    },
+    {
+      "id": "mca-registered-office",
+      "title": "Establish a registered office",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 12(1)",
+      "purpose": "Have a registered office capable of receiving communications and notices, and maintain it thereafter.",
+      "conditions": "Company incorporated under the Act. Verification filings under section 12(2) are tracked separately when reviewed.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Company registration",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company"
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=33",
+        "https://www.indiacode.nic.in/bitstream/123456789/2328/1/A1897-10.pdf"
+      ],
+      "scope": "mca-registered-office",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null
+    },
+    {
+      "id": "kl-shops-registration",
+      "title": "Apply for shop or commercial establishment registration",
+      "form": "Form B-I",
+      "authority": "Kerala Labour Commissionerate",
+      "law": "Kerala Shops and Commercial Establishments Act, 1960",
+      "reference": "Section 5A(1)",
+      "purpose": "Apply to the competent authority when a covered establishment begins work.",
+      "conditions": "Kerala establishment covered by the Act. Check the statutory definitions and exemptions, including factory coverage, before confirming.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Establishment starts work",
+        "days": 60
+      },
+      "requires": {
+        "state": "Kerala",
+        "coveredKeralaShop": true
+      },
+      "sources": [
+        "https://lc.kerala.gov.in/images/pdf/ksce.pdf#page=16",
+        "https://lc.kerala.gov.in/sites/default/files/inline-files/FAQ%20under%20Kerala%20Shops%20and%20Commercial%20Establishments%20Act.pdf#page=1"
+      ],
+      "scope": "kl-shops-registration",
+      "state": "Kerala",
+      "classification": "specialised",
+      "industries": [
+        "Retail and wholesale",
+        "IT and software"
+      ],
+      "entities": [],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null
+    },
+    {
+      "id": "mca-office-maintenance",
+      "title": "Maintain a registered office",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 12(1)",
+      "purpose": "Keep the registered office capable of receiving communications and notices.",
+      "conditions": "Company incorporated under the Act.",
+      "formula": {
+        "kind": "continuous"
+      },
+      "requires": {
+        "entity": "Company"
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=33"
+      ],
+      "scope": "mca-office-maintenance",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null
+    }
+  ],
+  "amendments": [],
+  "coverage": [
+    [
+      "GST",
+      "Central",
+      "Partial",
+      "Two standard monthly deadlines. QRMP, special returns, state relief and extension history pending."
+    ],
+    [
+      "Companies Act / MCA",
+      "Central",
+      "Partial",
+      "Registered office and board appointment of first auditor. Filing variants, exceptions and remaining forms pending."
+    ],
+    [
+      "FSSAI",
+      "Central / food manufacturing and food importing",
+      "Partial",
+      "Standard annual return for licensed manufacturers and importers. Special relief, renewals and other food scopes pending."
+    ],
+    [
+      "Kerala labour",
+      "Kerala",
+      "Partial",
+      "Covered establishment registration. Renewals, labour duties, professional tax and local licences pending."
+    ],
+    [
+      "CBDT, LLP, FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "Central",
+      "Pending",
+      "Act, rule, notification and form inventories pending. RBI announcement coverage is separate."
+    ],
+    [
+      "DGFT, Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
+      "Sectoral",
+      "Pending",
+      "Sector-specific coverage pending beyond the listed records."
+    ],
+    [
+      "Every state and UT outside Kerala",
+      "State / UT",
+      "Pending",
+      "No verified state-specific rules."
+    ],
+    [
+      "All municipalities and panchayats",
+      "Local",
+      "Pending",
+      "No verified local-authority-specific rules."
+    ]
+  ]
+}

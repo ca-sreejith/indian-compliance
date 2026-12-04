@@ -1,0 +1,8 @@
+{
+  "name": "indian-compliance-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test", "check": "node scripts/check.js", "build": "npm run check && node scripts/build.js", "dev": "node scripts/dev.js", "monitor": "node scripts/monitor.js"}
+}
