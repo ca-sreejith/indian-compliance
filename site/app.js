@@ -1,4 +1,4 @@
-import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth} from './engine.js';
+import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, deadlineNotice} from './engine.js';
 
 const main = document.querySelector('main');
 const repo = 'https://github.com/ca-sreejith/indian-compliance';
@@ -73,7 +73,7 @@ function amendmentHistory(rule) {
 function formulaText(rule) {
   const formula = rule.formula;
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
-  if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month';
+  if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month'+(formula.months?' (for specified months only)':'');
   if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end';
   if(formula.kind==='annual'){
     if(formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after financial year end';
@@ -104,6 +104,7 @@ function sourceStatus() {
     (source.error ? ' · '+esc(source.error) : '')+'</p>').join('');
 }
 const itm = value => new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST';
+const deadlineItems=()=>feed.items.filter(deadlineNotice);
 function updateCards(items) {
   return items.length ? '<div class="grid">'+items.map(item=>'<article class="panel"><small>'+esc(item.authority)+
     ' · '+fmt(item.date)+' · '+esc(item.type ?? 'Unclassified')+'</small><h3>'+link(item.url,item.title)+'</h3>'+
@@ -112,7 +113,7 @@ function updateCards(items) {
     '<small>Retrieved '+esc(itm(item.retrievedAt))+(item.corrections.length ? ' · '+item.corrections.length+' metadata correction(s)' : '')+'</small>'+
     (item.corrections.length ? '<details><summary>Correction history</summary><ul>'+item.corrections.map(change=>
       '<li>'+esc(change.title)+' · '+fmt(change.date)+' · seen '+esc(itm(change.replacedAt))+'</li>').join('')+'</ul></details>' : '')+
-    '</article>').join('')+'</div>' : empty('No announcements in this view.');
+    '</article>').join('')+'</div>' : empty('No deadline-related announcements found in the monitored sources. Other authorities may have issued changes.');
 }
 
 function specialisedCard(item,today){
@@ -163,10 +164,10 @@ function home(today) {
   const special=list.filter(item=>item.rule.classification!=='common');
   const local=saved.flatMap(event=>eventResults(data,event,today).map(result=>result.item)
     .filter(item=>item && inWindow(item.due,today)).map(item=>({...item,id:item.id+event.id}))).sort(compare);
-  main.innerHTML='<div class="hero"><p class="eyebrow">Statutory calendar · India</p><h1>Track upcoming compliance deadlines</h1>'+
-    '<p>Today through day +7, inclusive · '+fmt(today)+' to '+fmt(end)+' IST</p>'+link('#compliances','Browse compliance directory')+'</div>'+
+  main.innerHTML='<div class="hero"><p class="eyebrow">INDIA · COMPLIANCE CALENDAR</p><h1>Stay ahead of deadlines.</h1>'+
+    '<p class="hero-dates">'+fmt(today)+' – '+fmt(end)+'</p><p class="hero-copy">Your statutory obligations, in one place.</p><a class="primary-cta" href="#compliances">Explore compliances <span aria-hidden="true">→</span></a></div>'+
     '<div class="dashboard-summary" aria-label="Upcoming deadlines summary"><div><small>Common</small><strong>'+common.length+'</strong></div><div><small>Specialised</small><strong>'+special.length+'</strong></div><div><small>Saved events</small><strong>'+local.length+'</strong></div></div>'+
-    '<p class="notice">Partial coverage. These counts are only for implemented rules. Calendar dates show standard deadlines and recorded revisions. Verify scoped relief on the official portal before filing.</p>'+
+    '<p class="notice">Coverage is still expanding. Check applicability and official extensions before filing. <a href="#about">View coverage</a>.</p>'+
     '<section id="home-dates"><div class="section-head"><h2>Upcoming common compliances</h2>'+link('#compliances','View directory')+'</div>'+
     (common.length?common.map(item=>row(item,today)).join(''):empty('No dates for covered common rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+
@@ -175,8 +176,7 @@ function home(today) {
       '</div>':empty('No dates for covered specialised rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+
     (local.length?local.map(item=>row(item,today)).join(''):empty('No saved event deadlines in this window.'))+'</section>'+
-    '<section><div class="section-head"><h2>Official updates</h2>'+link('#updates','Open updates')+'</div>'+
-    sourceStatus()+updateCards(feed.items.slice(0,3))+'</section>';
+    '<section><div class="section-head"><h2>Deadline updates</h2>'+link('#updates','View all')+'</div>'+updateCards(deadlineItems().slice(0,3))+'</section>';
   setupCarousel(main.querySelector('#special'),special.length);
 }
 
@@ -314,19 +314,19 @@ function events(today) {
 }
 
 function updates() {
-  main.innerHTML=heading('Official updates','Search government announcements. Publication and retrieval times are tracked separately from legal verification.')+
-    sourceStatus()+'<p class="muted">Automatic coverage is limited to the feeds shown above. Announcements do not change calculated dates until a rule amendment is reviewed.</p>'+
+  main.innerHTML=heading('Deadline updates','Official notices about filing deadlines, payment dates and time-limit changes. Confirm applicability using the original notice.')+
+    '<p class="muted">Only deadline-related notices identified from monitored sources appear here. Dates change in the calendar only after legal review. '+link('#about','Source coverage')+'</p>'+
     '<div class="filters"><label>Search notices<input id="update-query" type="search" placeholder="Title, authority or document number"></label>'+
     '<label><span id="type-label">Document type</span><select id="update-type" aria-labelledby="type-label"><option value="">All</option>'+
-    [...new Set(feed.items.map(item=>item.type??'Unclassified'))].sort().map(option).join('')+
+    [...new Set(deadlineItems().map(item=>item.type??'Unclassified'))].sort().map(option).join('')+
     '</select></label><label><span id="authority-label">Authority</span><select id="update-authority" aria-labelledby="authority-label"><option value="">All</option>'+
-    [...new Set(feed.items.map(item=>item.authority))].sort().map(option).join('')+
+    [...new Set(deadlineItems().map(item=>item.authority))].sort().map(option).join('')+
     '</select></label></div><p id="update-count" role="status"></p><div id="updates-list"></div><button id="more-updates" type="button">Show more</button>';
   let limit=24;
   const query=main.querySelector('#update-query'), type=main.querySelector('#update-type'), more=main.querySelector('#more-updates');
   const authority=main.querySelector('#update-authority');
   function refresh(){
-    const matches=feed.items.filter(item=>[item.title,item.authority,item.number].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&
+    const matches=deadlineItems().filter(item=>[item.title,item.authority,item.number].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&
       (!type.value||(item.type??'Unclassified')===type.value)&&(!authority.value||item.authority===authority.value));
     main.querySelector('#update-count').textContent=Math.min(limit,matches.length)+' of '+matches.length+' notices';
     main.querySelector('#updates-list').innerHTML=updateCards(matches.slice(0,limit));
@@ -341,7 +341,7 @@ function about() {
   main.innerHTML=heading('Coverage and methodology','Independent, open-source statutory reference for India. This website is unaffiliated with government and does not provide professional advice.')+
     '<section><h2>Coverage register</h2><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+
     esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
-    '<section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
+    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">Only RBI and SEBI feeds are connected at present. CBDT, GST, MCA, labour and state source adapters are pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
     ' tracked industries, conditional on the legal filer category. The industry list is a research taxonomy. It does not estimate how many businesses file a form.</p>'+
     '<p>Source check timestamps indicate feed retrieval. Rule details carry the separate legal verification date. Published records cover only the obligations and periods listed.</p>'+
     '<p>'+link(repo,'Repository')+' · '+link(repo+'/issues','Report a correction')+'</p></section>'+
@@ -386,12 +386,7 @@ try{
   const refresh=()=>{
     const page=location.hash.slice(1);
     if(!page||page==='home'||page==='main')render();
-    else if(page==='updates'){
-      const statuses=[...main.querySelectorAll('.notice')].slice(0,feed.sources.length||1);
-      const replacement=document.createElement('div');
-      replacement.innerHTML=sourceStatus();
-      statuses.forEach((node,index)=>node.replaceWith(replacement.children[0]));
-    }
+    else if(page==='about')render();
   };
   let syncing=false,lastSync=0;
   async function sync(){

@@ -19,9 +19,9 @@ Open http://127.0.0.1:3000/indian-compliance/. Use `npm run test:browser` after 
 ## What is included
 
 - IST dashboard covering today through seven days ahead, searchable directory, event calculator, official Updates and coverage register.
-- Twelve primary-source-linked records for monthly GST, QRMP, food manufacturing/import, registered office duties, first auditor appointment and establishment registration in Kerala, LLP annual returns and IEC confirmation.
+- A growing set of primary-source-linked records for monthly GST, QRMP, food manufacturing/import, registered office duties, first auditor appointment and establishment registration in Kerala, LLP annual returns and IEC confirmation.
 - Five scoped historical revisions from two January 2025 Central Tax notifications. Wider extension history is incomplete.
-- RBI notifications and press releases, SEBI circulars and press releases, source freshness, archived metadata and marked candidates for human review.
+- RBI and SEBI announcements are archived internally; the public feed filters for deadline-related notices. Source freshness appears on About. CBDT/GST/MCA adapters are pending.
 - Local theme and event storage. There are no accounts, analytics, document uploads, credentials or paid services.
 
 ## Repository layout

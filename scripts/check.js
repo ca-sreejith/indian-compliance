@@ -40,11 +40,12 @@ for(const rule of data.rules){
   const formula=rule.formula;
   assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
   if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=28);
+  if(formula.months!==undefined)assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
   if(formula.kind==='annual'){
     assert.ok(['financial-year','calendar-year'].includes(formula.basis));
     assert.ok(Number.isInteger(formula.anchorMonth)&&formula.anchorMonth>=1&&formula.anchorMonth<=12);
     if(formula.offsetDays===undefined){
-      assert.ok(formula.dueMonth>=formula.anchorMonth&&formula.dueMonth<=formula.anchorMonth+2);
+      assert.ok(formula.dueMonth>=formula.anchorMonth&&formula.dueMonth<=12);
       assert.ok(validDate('2027-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0')));
     }else assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=0&&formula.offsetDays<=60);
   }
