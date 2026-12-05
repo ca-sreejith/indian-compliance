@@ -97,12 +97,9 @@ const { AxeBuilder } = require("@axe-core/playwright");
           .getByRole("checkbox", { name: "Food manufacturing", exact: true })
           .check();
         await page.getByRole("button", { name: "Apply" }).click();
-        await page
-          .getByText(
-            "Annual return for licensed food manufacturers and importers",
-            { exact: true },
-          )
-          .click();
+        const fssaiRecord = page.locator("#results #rule-fssai-d1");
+        assert.equal(await fssaiRecord.count(), 1);
+        await fssaiRecord.locator("summary").click();
         await page
           .getByText("Regulation 2.1.13(1)", { exact: false })
           .waitFor();
