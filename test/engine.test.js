@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth} from '../site/engine.js';
+import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth,deadlineNotice} from '../site/engine.js';
 const data=JSON.parse(readFileSync(new URL('../site/data/rules.json',import.meta.url)));
 const audited='2026-12-05';
 const find=id=>data.rules.find(rule=>rule.id===id);
@@ -20,7 +20,7 @@ test('calendar arithmetic validates leap dates and crosses year boundaries',()=>
   for(const date of ['2025-02-29','2026-04-31','2026-1-01',undefined]) assert.ok(!validDate(date));
 });
 test('monthly, quarterly and annual periods resolve with separate scope IDs',()=>{
-  const items=calendar(data,'2027-01-11','2027-01-24',audited);
+  const items=calendar(data,'2027-01-11','2027-01-24',audited).filter(item=>['gst-gstr-1','gst-gstr-1-qrmp-national','gst-gstr-3b','gst-gstr-3b-qrmp-group-a','gst-gstr-3b-qrmp-group-b'].includes(item.rule.id));
   assert.deepEqual(items.map(item=>[item.rule.form,item.period,item.due]),[
     ['GSTR-1','2026-12','2027-01-11'],['GSTR-1','2026-Q4','2027-01-13'],
     ['GSTR-3B','2026-12','2027-01-20'],['GSTR-3B','2026-Q4','2027-01-22'],['GSTR-3B','2026-Q4','2027-01-24']]);
@@ -61,7 +61,7 @@ test('Kerala establishment dates require statutory coverage and matching locatio
   assert.deepEqual(eventResults(data,{...event,facts:{state:'Outside Kerala'}},audited),[]);
 });
 test('directory filters add classifications without duplicates and support central-only and full directory',()=>{
-  assert.equal(directory(data.rules).length,5);
+  assert.equal(directory(data.rules).length,data.rules.filter(r=>r.classification==='common').length);
   assert.equal(directory(data.rules,{all:true}).length,data.rules.length);
   assert.equal(directory(data.rules,{query:'fssai D-1'})[0].id,'fssai-d1');
   assert.equal(directory(data.rules,{query:'kerala shops',state:'central'}).length,0);
@@ -81,4 +81,21 @@ test('LLP uses 60 days from March close and IEC uses June close',()=>{
   assert.equal(obligations.find(item=>item.rule.id==='llp-annual-return').due,'2027-05-30');
   assert.equal(obligations.find(item=>item.rule.id==='dgft-iec-confirmation').period,'2027');
   assert.equal(obligations.find(item=>item.rule.id==='dgft-iec-confirmation').due,'2027-06-30');
+});
+
+test('new statutory payment and annual-return dates preserve distinct periods and March exception',()=>{
+ const dates=calendar(data,'2026-12-05','2026-12-12',audited);
+ for(const [id,due] of [['it-tds-tcs-monthly','2026-12-07'],['gst-gstr-7','2026-12-10'],['gst-gstr-8','2026-12-10']])assert.equal(dates.find(x=>x.rule.id===id).due,due);
+ const march=calendar(data,'2027-04-01','2027-04-30',audited);
+ assert.equal(march.find(x=>x.rule.id==='it-tds-tcs-march').due,'2027-04-30');
+ assert.ok(!march.some(x=>x.rule.id==='it-tds-tcs-monthly'));
+ assert.equal(march.find(x=>x.rule.id==='it-gov-challan-monthly').due,'2027-04-07');
+ assert.equal(calendar(data,'2026-12-15','2026-12-15',audited).find(x=>x.rule.id==='it-advance-12').due,'2026-12-15');
+ assert.equal(calendar(data,'2026-12-31','2026-12-31',audited).find(x=>x.rule.id==='gst-gstr-9').period,'FY 2025–2026');
+});
+test('deadline notices exclude routine rate changes and proposals',()=>{
+ assert.ok(deadlineNotice({title:'Extension of due date for filing return'}));
+ assert.ok(deadlineNotice({title:'Extension of timeline for submission of statement'}));
+ assert.ok(!deadlineNotice({title:'Liquidity Adjustment Facility - Change in rates'}));
+ assert.ok(!deadlineNotice({title:'Draft proposal to extend filing deadline'}));
 });

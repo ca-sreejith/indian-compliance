@@ -3,6 +3,15 @@ on:
   schedule:
     - cron: '23 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+      - 'test/**'
+      - 'package*.json'
+      - '.github/workflows/monitor.yml'
+      - '!site/data/feed.json'
 permissions: {}
 concurrency:
   group: official-source-monitor

@@ -30,3 +30,8 @@ The denominator is the 17 named industries in the catalog. The test is whether m
 | Income Tax, CBIC, GSTN, MCA, labour, FSSAI, DGFT, Kerala and other authorities | Source-by-source discovery pending | No automatic coverage |
 
 The feed stores public metadata only. A failed fetch preserves the last success and existing archive. Candidate labels are based on notice titles and require review against the actual instrument.
+
+## Beta candidate additions (5 December 2026)
+- [Rule 218](https://www.incometaxindia.gov.in/w/rule-218-1) and [official transition FAQ](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq): ordinary TDS/TCS payment, non-government March exception and government challan payments. Special cases excluded explicitly.
+- [Section 408](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6) and [sections 403–405](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=509): four advance-tax instalments, ₹10,000 threshold, senior resident exemption and presumptive exception.
+- GSTN due-date table: GSTR-6, GSTR-7, GSTR-8, CMP-08. Rule 80 and Notification 15/2025: GSTR-9 and 9C standard December deadline and eligibility conditions. Wider relief history and other statutory rules remain pending.

@@ -28,7 +28,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
   const results = new Map();
   const months = new Set();
   const cursor = new Date(start.slice(0, 7) + '-01');
-  cursor.setUTCMonth(cursor.getUTCMonth() - 3);
+  cursor.setUTCMonth(cursor.getUTCMonth() - 12);
   while (iso(cursor) <= end) {
     months.add(iso(cursor).slice(0, 7));
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
@@ -46,7 +46,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
       const year = Number(month.slice(0, 4));
       const next = new Date(month + '-01');
       next.setUTCMonth(next.getUTCMonth() + 1);
-      if (formula.kind === 'monthly') emit(month,addDays(iso(next),formula.day - 1));
+      if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,addDays(iso(next),formula.day - 1));
       if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
         emit(year+'-Q'+monthNumber/3,addDays(iso(next),formula.day - 1));
       }
@@ -97,4 +97,11 @@ export function feedHealth(source, now = new Date()) {
   if (source.error) return 'Failed';
   if (!source.lastSuccess) return 'Awaiting first check';
   return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : 'Current';
+}
+
+// Conservative title-based selection. A matching notice is not a verified amendment.
+export function deadlineNotice(item){
+  const title=String(item?.title??'');
+  if(/\b(draft|consultation|proposal|proposed)\b/i.test(title))return false;
+  return /\b(?:due dates?|deadlines?|last dates?|time limits?|filing dates?|payment dates?)\b/i.test(title)||(/\b(?:extension|extend(?:ed|ing)?|relaxation)\b/i.test(title)&&/\b(?:timeline|time line|filing|furnishing|submission|payment|return|statement|reporting)\b/i.test(title));
 }

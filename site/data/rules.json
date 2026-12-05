@@ -538,6 +538,579 @@
       "registrations": [
         "IEC holder"
       ]
+    },
+    {
+      "id": "it-tds-tcs-monthly",
+      "title": "TDS / TCS payment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Rule 218(2)–(4)",
+      "purpose": "Deposit tax deducted or collected at source to the Central Government.",
+      "conditions": "Non-government deductors/collectors using the ordinary payment route. Excludes challan-cum-statement cases and any specially authorised quarterly payment. Check the applicable deduction/collection provision and official relief. For April to February, deposit by the 7th of the next month.",
+      "formula": {
+        "kind": "monthly",
+        "day": 7,
+        "months": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "requires": {
+        "ordinaryNonGovernmentWithholding": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/w/rule-218-1",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-tds-tcs-monthly",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
+      "documents": "Applicable challan and deduction/collection records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "TDS/TCS ordinary payment"
+      ]
+    },
+    {
+      "id": "it-tds-tcs-march",
+      "title": "March TDS / TCS payment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Rule 218(2)–(4)",
+      "purpose": "Deposit tax deducted or collected at source to the Central Government.",
+      "conditions": "Non-government deductors/collectors using the ordinary payment route. Excludes challan-cum-statement cases and any specially authorised quarterly payment. Check the applicable deduction/collection provision and official relief. March deductions/collections are due by 30 April.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 4,
+        "dueDay": 30
+      },
+      "requires": {
+        "ordinaryNonGovernmentWithholding": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/w/rule-218-1",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-tds-tcs-march",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
+      "documents": "Applicable challan and deduction/collection records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "TDS/TCS ordinary payment"
+      ]
+    },
+    {
+      "id": "it-gov-challan-monthly",
+      "title": "Government TDS / TCS payment with challan",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Rule 218(1)(b)",
+      "purpose": "Deposit tax deducted or collected at source to the Central Government.",
+      "conditions": "Government offices paying deducted/collected tax with a challan. Applies in every month including March; payment without challan is due on the same day and is not included in this calendar rule.",
+      "formula": {
+        "kind": "monthly",
+        "day": 7
+      },
+      "requires": {
+        "governmentWithholdingWithChallan": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/w/rule-218-1",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-gov-challan-monthly",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
+      "documents": "Applicable challan and deduction/collection records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Government deductor/collector"
+      ]
+    },
+    {
+      "id": "it-advance-6",
+      "title": "Advance tax · June instalment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Sections 403–405 and 408",
+      "purpose": "Pay 15% of estimated advance tax cumulatively, less earlier instalments.",
+      "conditions": "Advance tax payable under section 404 is ₹10,000 or more, after computation under section 405. Resident individuals aged 60 or above without business/profession income are exempt under section 403(3). Excludes section 58(2) table items 1 and 3 taxpayers, whose single instalment is due in March.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 6,
+        "basis": "calendar-year",
+        "dueMonth": 6,
+        "dueDay": 15
+      },
+      "requires": {
+        "advanceTaxLiable": true
+      },
+      "sources": [
+        "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=509",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-advance-6",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
+      "documents": "Estimated income and tax computation, TDS/TCS credits, prior instalment details and advance tax challan.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Advance tax liable"
+      ]
+    },
+    {
+      "id": "it-advance-9",
+      "title": "Advance tax · September instalment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Sections 403–405 and 408",
+      "purpose": "Pay 45% of estimated advance tax cumulatively, less earlier instalments.",
+      "conditions": "Advance tax payable under section 404 is ₹10,000 or more, after computation under section 405. Resident individuals aged 60 or above without business/profession income are exempt under section 403(3). Excludes section 58(2) table items 1 and 3 taxpayers, whose single instalment is due in March.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 9,
+        "basis": "calendar-year",
+        "dueMonth": 9,
+        "dueDay": 15
+      },
+      "requires": {
+        "advanceTaxLiable": true
+      },
+      "sources": [
+        "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=509",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-advance-9",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
+      "documents": "Estimated income and tax computation, TDS/TCS credits, prior instalment details and advance tax challan.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Advance tax liable"
+      ]
+    },
+    {
+      "id": "it-advance-12",
+      "title": "Advance tax · December instalment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Sections 403–405 and 408",
+      "purpose": "Pay 75% of estimated advance tax cumulatively, less earlier instalments.",
+      "conditions": "Advance tax payable under section 404 is ₹10,000 or more, after computation under section 405. Resident individuals aged 60 or above without business/profession income are exempt under section 403(3). Excludes section 58(2) table items 1 and 3 taxpayers, whose single instalment is due in March.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 12,
+        "basis": "calendar-year",
+        "dueMonth": 12,
+        "dueDay": 15
+      },
+      "requires": {
+        "advanceTaxLiable": true
+      },
+      "sources": [
+        "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=509",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-advance-12",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
+      "documents": "Estimated income and tax computation, TDS/TCS credits, prior instalment details and advance tax challan.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Advance tax liable"
+      ]
+    },
+    {
+      "id": "it-advance-3",
+      "title": "Advance tax · March instalment",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Sections 403–405 and 408",
+      "purpose": "Pay 100% of estimated advance tax cumulatively, less earlier instalments.",
+      "conditions": "Advance tax payable under section 404 is ₹10,000 or more, after computation under section 405. Resident individuals aged 60 or above without business/profession income are exempt under section 403(3). Includes taxpayers under section 58(2), table items 1 and 3, who pay the full liability in this single instalment.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "calendar-year",
+        "dueMonth": 3,
+        "dueDay": 15
+      },
+      "requires": {
+        "advanceTaxLiable": true
+      },
+      "sources": [
+        "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
+        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=509",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+      ],
+      "scope": "it-advance-3",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
+      "documents": "Estimated income and tax computation, TDS/TCS credits, prior instalment details and advance tax challan.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Advance tax liable"
+      ]
+    },
+    {
+      "id": "gst-gstr-7",
+      "title": "GSTR-7 · GST TDS return",
+      "form": "GSTR-7",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Sections 39(3), 51 and Rule 66",
+      "purpose": "Report and deposit applicable GST tax deducted at source.",
+      "conditions": "Registered persons required to deduct tax under section 51. Check current nil-return and notification requirements.",
+      "formula": {
+        "kind": "monthly",
+        "day": 10
+      },
+      "requires": {
+        "gstTdsDeductor": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/hindi/CGST-bill-e.html",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=21"
+      ],
+      "scope": "gst-gstr-7",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST TDS deductor"
+      ]
+    },
+    {
+      "id": "gst-gstr-8",
+      "title": "GSTR-8 · GST TCS statement",
+      "form": "GSTR-8",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 52(4) and Rule 67",
+      "purpose": "Report applicable supplies and GST tax collected at source.",
+      "conditions": "Electronic commerce operators required to collect tax under section 52; not every online seller is such an operator.",
+      "formula": {
+        "kind": "monthly",
+        "day": 10
+      },
+      "requires": {
+        "gstTcsOperator": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/hindi/CGST-bill-e.html",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=21"
+      ],
+      "scope": "gst-gstr-8",
+      "state": null,
+      "classification": "specialised",
+      "industries": [
+        "E-commerce"
+      ],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST TCS operator"
+      ]
+    },
+    {
+      "id": "gst-gstr-6",
+      "title": "GSTR-6 · Input Service Distributor return",
+      "form": "GSTR-6",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(4) and Rule 65",
+      "purpose": "Report distribution of eligible input service credit.",
+      "conditions": "Registered Input Service Distributors; verify registration and distribution obligations.",
+      "formula": {
+        "kind": "monthly",
+        "day": 13
+      },
+      "requires": {
+        "gstIsd": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/hindi/CGST-bill-e.html",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=21"
+      ],
+      "scope": "gst-gstr-6",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST ISD"
+      ]
+    },
+    {
+      "id": "gst-cmp-08",
+      "title": "CMP-08 · Composition tax payment",
+      "form": "CMP-08",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Rule 62(1)(i)",
+      "purpose": "File statement and pay self-assessed composition tax.",
+      "conditions": "Applicable registered composition taxpayers; check scheme eligibility, registration changes and notified relief.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 18
+      },
+      "requires": {
+        "gstComposition": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20"
+      ],
+      "scope": "gst-cmp-08",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST composition"
+      ]
+    },
+    {
+      "id": "gst-gstr-9",
+      "title": "GSTR-9 · Annual return",
+      "form": "GSTR-9",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 44, Rule 80(1), Notification 15/2025–Central Tax",
+      "purpose": "File the applicable annual GST return.",
+      "conditions": "Covered regular registered persons. From FY 2024–25 onwards, annual aggregate turnover up to ₹2 crore is exempt under Notification 15/2025–Central Tax. ISD, GST TDS/TCS registrants, casual and nonresident taxable persons and other statutory exclusions do not fall within this rule.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 12,
+        "dueDay": 31
+      },
+      "requires": {
+        "gstAnnualReturnRequired": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=85",
+        "https://egazette.gov.in/WriteReadData/2025/266213.pdf#page=3"
+      ],
+      "scope": "gst-gstr-9",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Covered regular GST registrants may occur in all tracked industries, subject to threshold and statutory exceptions.",
+      "effectiveFrom": "2025-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST annual return applicable"
+      ]
+    },
+    {
+      "id": "gst-gstr-9c",
+      "title": "GSTR-9C · Annual reconciliation statement",
+      "form": "GSTR-9C",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 44 and Rule 80(3); Circular 246/03/2025-GST",
+      "purpose": "Submit the self-certified reconciliation statement along with the annual return.",
+      "conditions": "Covered registered persons with aggregate turnover exceeding ₹5 crore during the financial year; statutory exclusions apply.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 12,
+        "dueDay": 31
+      },
+      "requires": {
+        "gstReconciliationRequired": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=86",
+        "https://cbic-gst.gov.in/pdf/cir-cgst-246-03-2025.pdf#page=2"
+      ],
+      "scope": "gst-gstr-9c",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2025-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST reconciliation applicable"
+      ]
     }
   ],
   "amendments": [
@@ -627,7 +1200,7 @@
       "GST",
       "Central",
       "Partial",
-      "Standard regular monthly and QRMP returns, including both GSTR-3B state groups and five scoped January 2025 revisions. Special returns, state relief and wider extension history pending."
+      "Regular monthly and QRMP returns; GSTR-6, 7, 8, CMP-08, GSTR-9 and GSTR-9C. Five historical extensions. Special categories, additional forms and relief history remain pending."
     ],
     [
       "Companies Act / MCA",
@@ -660,10 +1233,16 @@
       "Covered establishment registration. Renewals, labour duties, professional tax and local licences pending."
     ],
     [
-      "CBDT, FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "Income Tax / CBDT",
+      "Central",
+      "Partial",
+      "Income-tax Act, 2025: ordinary TDS/TCS payment including March exception, government challan payments and advance tax instalments. Returns, certificates, special withholding cases and detailed transition rules pending."
+    ],
+    [
+      "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
       "Central",
       "Pending",
-      "Act, rule, notification and form inventories pending. RBI announcement coverage is separate."
+      "Act, rule, notification and form inventories pending. RBI and SEBI announcement coverage is separate."
     ],
     [
       "Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
