@@ -1,0 +1,177 @@
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const { once } = require("node:events");
+const { chromium } = require("playwright-core");
+const { AxeBuilder } = require("@axe-core/playwright");
+(async () => {
+  const port = process.env.BROWSER_TEST_PORT ?? "3418";
+  const base = "http://127.0.0.1:" + port + "/indian-compliance/";
+  const server = spawn(process.execPath, ["scripts/dev.js"], {
+    env: { ...process.env, PORT: port },
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+  let browser;
+  try {
+    await Promise.race([
+      once(server.stdout, "data"),
+      once(server, "exit").then(([code]) => {
+        throw new Error("Test server exited with code " + code);
+      }),
+    ]);
+    browser = await chromium.launch({
+      executablePath: process.env.BROWSER_EXECUTABLE,
+    });
+    const feed = require("../site/data/feed.json");
+    const notificationCount = feed.items.filter(
+      (item) => item.type === "Notification",
+    ).length;
+    const errors = [];
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+      [320, 700],
+    ]) {
+      const context = await browser.newContext({
+        viewport: { width, height },
+        colorScheme: width === 390 ? "dark" : "light",
+      });
+      const page = await context.newPage();
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.clock.setFixedTime(new Date("2026-12-05T05:30:00Z"));
+      await page.goto(base);
+      await page
+        .getByRole("heading", { name: "Track upcoming compliance deadlines" })
+        .waitFor();
+      assert.match(
+        await page.locator(".hero").innerText(),
+        /5 Dec 2026 to 12 Dec 2026/,
+      );
+      assert.equal(
+        await page
+          .getByRole("heading", { name: "GSTR-1 monthly filing" })
+          .count(),
+        1,
+      );
+      await page.keyboard.press("Tab");
+      assert.equal(
+        await page.evaluate(() => document.activeElement.textContent),
+        "Skip to content",
+      );
+      await page.keyboard.press("Enter");
+      assert.equal(
+        await page.evaluate(() => document.activeElement.id),
+        "main",
+      );
+      for (const [route, title] of [
+        ["home", "Track upcoming compliance deadlines"],
+        ["compliances", "Compliance directory"],
+        ["events", "Event-based deadlines"],
+        ["updates", "Official updates"],
+        ["about", "Coverage and methodology"],
+      ]) {
+        await page.evaluate((hash) => (location.hash = hash), route);
+        await page.getByRole("heading", { name: title, level: 1 }).waitFor();
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          true,
+          route + " overflows at " + width,
+        );
+        const report = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze();
+        assert.deepEqual(
+          report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+          [],
+          route + " at " + width,
+        );
+      }
+      if (width === 1440) {
+        await page
+          .getByRole("link", { name: "Compliances", exact: true })
+          .click();
+        await page.getByText("Add industry-specific compliances").click();
+        await page.getByLabel("Find industry").fill("manufacturing");
+        await page
+          .getByRole("checkbox", { name: "Food manufacturing", exact: true })
+          .check();
+        await page.getByRole("button", { name: "Apply" }).click();
+        await page
+          .getByText(
+            "Annual return for licensed food manufacturers and importers",
+            { exact: true },
+          )
+          .click();
+        await page
+          .getByText("Regulation 2.1.13(1)", { exact: false })
+          .waitFor();
+        await page
+          .getByRole("link", { name: "Event-based", exact: true })
+          .click();
+        await page
+          .getByLabel("Event", { exact: true })
+          .selectOption("Company registration");
+        await page.getByLabel("Actual date").fill("2026-11-05");
+        await page.getByLabel("Entity").selectOption("Company");
+        await page.getByRole("button", { name: "Calculate deadlines" }).click();
+        await page.getByText("Potential · more facts needed").waitFor();
+        await page
+          .getByLabel("Government owned or controlled?")
+          .selectOption("false");
+        await page.getByRole("button", { name: "Calculate deadlines" }).click();
+        await page
+          .getByRole("button", { name: "Save event on this device" })
+          .click();
+        await page.getByRole("link", { name: "Home", exact: true }).click();
+        assert.equal(
+          await page.getByText("Due today", { exact: true }).count(),
+          2,
+        );
+        await page
+          .getByRole("link", { name: "Event-based", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Edit", exact: true }).click();
+        await page.getByLabel("Actual date").fill("2026-11-06");
+        await page.getByRole("button", { name: "Calculate deadlines" }).click();
+        await page.getByRole("button", { name: "Save changes" }).click();
+        await page.getByRole("button", { name: "Delete", exact: true }).click();
+        await page.getByText("Event deleted.").waitFor();
+        await page.getByRole("link", { name: "Updates", exact: true }).click();
+        await page.getByLabel("Document type").selectOption("Notification");
+        await page
+          .getByRole("status")
+          .getByText(
+            Math.min(24, notificationCount) +
+              " of " +
+              notificationCount +
+              " notices",
+          )
+          .waitFor();
+        await page.getByRole("button", { name: "Toggle colour theme" }).click();
+        assert.equal(
+          await page.locator("html").getAttribute("data-theme"),
+          "dark",
+        );
+      }
+      await page.close();
+      console.log(
+        "PASS " +
+          width +
+          " × " +
+          height +
+          ": five screens, overflow, WCAG axe checks" +
+          (width === 1440
+            ? ", end-to-end navigation and event persistence"
+            : ""),
+      );
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    server.kill();
+    await browser?.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

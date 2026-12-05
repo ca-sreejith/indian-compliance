@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "industries": [
+    "Food manufacturing",
+    "Food importing",
+    "Restaurants and cafés",
+    "Hotels",
+    "Manufacturing",
+    "Import and export",
+    "E-commerce",
+    "Real estate",
+    "Construction",
+    "Healthcare",
+    "Pharma",
+    "Financial services",
+    "Jewellery",
+    "Education",
+    "Charities",
+    "IT and software",
+    "Retail and wholesale"
+  ],
+  "rules": [
+    {
+      "id": "gst-gstr-1",
+      "title": "GSTR-1 monthly filing",
+      "form": "GSTR-1",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 37, Rule 59 and Notification 83/2020–Central Tax",
+      "purpose": "Report outward supplies for the tax month.",
+      "conditions": "Regular monthly filers in this statutory category. Quarterly (QRMP), composition and other special return regimes are outside this record.",
+      "formula": {
+        "kind": "monthly",
+        "day": 11
+      },
+      "requires": {
+        "monthlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-1",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST regular monthly"
+      ]
+    },
+    {
+      "id": "gst-gstr-3b",
+      "title": "GSTR-3B monthly filing",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "Regular monthly filers in this statutory category. Quarterly (QRMP), composition and other special return regimes are outside this record.",
+      "formula": {
+        "kind": "monthly",
+        "day": 20
+      },
+      "requires": {
+        "monthlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-3b",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST regular monthly"
+      ]
+    },
+    {
+      "id": "fssai-d1",
+      "title": "Annual return for licensed food manufacturers and importers",
+      "form": "Form D-1",
+      "authority": "FSSAI",
+      "law": "Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011",
+      "reference": "Regulation 2.1.13(1)",
+      "purpose": "Report food products handled in the preceding financial year.",
+      "conditions": "Licensed food manufacturers and importers. A restaurant licence alone does not establish this duty.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 5,
+        "dueDay": 31
+      },
+      "requires": {
+        "foodManufacturerOrImporterLicensed": true
+      },
+      "sources": [
+        "https://fssai.gov.in/upload/advisories/2022/06/629cbbf413763Order_Extension_Annual_Return_05_06_2022-compressed.pdf#page=4",
+        "https://www.fssai.gov.in/upload/uploadfiles/files/FSSAI%20Bulletin%20May%202026.pdf#page=3"
+      ],
+      "scope": "fssai-d1",
+      "state": null,
+      "classification": "specialised",
+      "industries": [
+        "Food manufacturing",
+        "Food importing"
+      ],
+      "entities": [],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://foscos.fssai.gov.in/annualreturn/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "FSSAI manufacturing or import licence"
+      ]
+    },
+    {
+      "id": "mca-first-auditor",
+      "title": "Appoint the first auditor by board decision",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 139(6)",
+      "purpose": "The board appoints the first auditor following company registration.",
+      "conditions": "Use for a company outside the government ownership or control regime in section 139(7). Member appointment following board failure is a separate pathway.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Company registration",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "governmentControlled": false
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=97",
+        "https://www.indiacode.nic.in/bitstream/123456789/2328/1/A1897-10.pdf"
+      ],
+      "scope": "mca-first-auditor",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-registered-office",
+      "title": "Establish a registered office",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 12(1)",
+      "purpose": "Have a registered office capable of receiving communications and notices, and maintain it thereafter.",
+      "conditions": "Company incorporated under the Act. Verification filings under section 12(2) are tracked separately when reviewed.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Company registration",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company"
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=33",
+        "https://www.indiacode.nic.in/bitstream/123456789/2328/1/A1897-10.pdf"
+      ],
+      "scope": "mca-registered-office",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "kl-shops-registration",
+      "title": "Apply for shop or commercial establishment registration",
+      "form": "Form B-I",
+      "authority": "Kerala Labour Commissionerate",
+      "law": "Kerala Shops and Commercial Establishments Act, 1960",
+      "reference": "Section 5A(1)",
+      "purpose": "Apply to the competent authority when a covered establishment begins work.",
+      "conditions": "Kerala establishment covered by the Act. Check the statutory definitions and exemptions, including factory coverage, before confirming.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Establishment starts work",
+        "days": 60
+      },
+      "requires": {
+        "state": "Kerala",
+        "coveredKeralaShop": true
+      },
+      "sources": [
+        "https://lc.kerala.gov.in/images/pdf/ksce.pdf#page=16",
+        "https://lc.kerala.gov.in/sites/default/files/inline-files/FAQ%20under%20Kerala%20Shops%20and%20Commercial%20Establishments%20Act.pdf#page=1"
+      ],
+      "scope": "kl-shops-registration",
+      "state": "Kerala",
+      "classification": "specialised",
+      "industries": [
+        "Retail and wholesale",
+        "IT and software"
+      ],
+      "entities": [],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-office-maintenance",
+      "title": "Maintain a registered office",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 12(1)",
+      "purpose": "Keep the registered office capable of receiving communications and notices.",
+      "conditions": "Company incorporated under the Act.",
+      "formula": {
+        "kind": "continuous"
+      },
+      "requires": {
+        "entity": "Company"
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=33"
+      ],
+      "scope": "mca-office-maintenance",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "gst-gstr-1-qrmp-national",
+      "title": "GSTR-1 quarterly filing",
+      "form": "GSTR-1",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 37, Rule 59 and Notification 83/2020–Central Tax",
+      "purpose": "Report outward supplies for the tax month.",
+      "conditions": "GST registrants filing GSTR-1 quarterly under QRMP. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 13
+      },
+      "requires": {
+        "quarterlyRegularGST": true
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=71",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-1-qrmp-national",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-a",
+      "title": "GSTR-3B quarterly filing · Group A",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "QRMP filers with a principal place of business in Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands or Lakshadweep. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 22
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "principalPlaceGroup": "group-a"
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-3b-qrmp-group-a",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-b",
+      "title": "GSTR-3B quarterly filing · Group B",
+      "form": "GSTR-3B",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 39(1) and Rule 61(1)(i)",
+      "purpose": "File the monthly summary return and discharge applicable tax liability.",
+      "conditions": "QRMP filers with a principal place of business in Himachal Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand, Odisha, Jammu and Kashmir, Ladakh, Chandigarh or Delhi. Monthly and special return regimes are outside this record.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 24
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "principalPlaceGroup": "group-b"
+      },
+      "sources": [
+        "https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75",
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=20",
+        "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1"
+      ],
+      "scope": "gst-gstr-3b-qrmp-group-b",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "llp-annual-return",
+      "title": "File the LLP annual return",
+      "form": "Form 11",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008",
+      "reference": "Section 35(1)",
+      "purpose": "File the authenticated annual return with the Registrar of LLPs.",
+      "conditions": "Applies when an LLP financial year closes on 31 March. For an LLP incorporated after 30 September, confirm which March closing applies to its first financial year under section 2(1)(l).",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "offsetDays": 60
+      },
+      "requires": {
+        "entity": "LLP",
+        "financialYearCloses": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2023/1/A2009-06.pdf#page=16",
+        "https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_LLP%20Form%20No.%2011_clean%20copy.pdf#page=12"
+      ],
+      "scope": "llp-annual-return",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Limited to the LLP entity category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "LLP"
+      ]
+    },
+    {
+      "id": "dgft-iec-confirmation",
+      "title": "Update or confirm Importer Exporter Code details",
+      "form": "IEC",
+      "authority": "Directorate General of Foreign Trade",
+      "law": "Foreign Trade Policy 2023",
+      "reference": "Paragraph 2.05(d) and (e)",
+      "purpose": "Update IEC details electronically or confirm they are unchanged in the annual window.",
+      "conditions": "Applies to IEC holders. The annual window runs from April through June.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 6,
+        "basis": "calendar-year",
+        "dueMonth": 6,
+        "dueDay": 30
+      },
+      "requires": {
+        "iecHolder": true
+      },
+      "sources": [
+        "https://content.dgft.gov.in/Website/dgftprod/61d61bc2-272e-4880-b96c-c8f685a3b244/Foreign%20Trade%20Policy%202023.pdf#page=26"
+      ],
+      "scope": "dgft-iec-confirmation",
+      "state": null,
+      "classification": "specialised",
+      "industries": [
+        "Import and export",
+        "Food importing"
+      ],
+      "entities": [],
+      "rationale": "Limited to Importer Exporter Code holders.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.dgft.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "IEC holder"
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "id": "gst-gstr-1-2024-12",
+      "ruleId": "gst-gstr-1",
+      "scope": "gst-gstr-1",
+      "period": "2024-12",
+      "original": "2025-01-11",
+      "due": "2025-01-13",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 01/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-2024-12",
+      "ruleId": "gst-gstr-3b",
+      "scope": "gst-gstr-3b",
+      "period": "2024-12",
+      "original": "2025-01-20",
+      "due": "2025-01-22",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-1-qrmp-national-2024-12",
+      "ruleId": "gst-gstr-1-qrmp-national",
+      "scope": "gst-gstr-1-qrmp-national",
+      "period": "2024-Q4",
+      "original": "2025-01-13",
+      "due": "2025-01-15",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/01-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 01/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-a-2024-12",
+      "ruleId": "gst-gstr-3b-qrmp-group-a",
+      "scope": "gst-gstr-3b-qrmp-group-a",
+      "period": "2024-Q4",
+      "original": "2025-01-22",
+      "due": "2025-01-24",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    },
+    {
+      "id": "gst-gstr-3b-qrmp-group-b-2024-12",
+      "ruleId": "gst-gstr-3b-qrmp-group-b",
+      "scope": "gst-gstr-3b-qrmp-group-b",
+      "period": "2024-Q4",
+      "original": "2025-01-24",
+      "due": "2025-01-26",
+      "published": "2025-01-10",
+      "effective": "2025-01-10",
+      "reviewedOn": "2026-12-05",
+      "sequence": 1,
+      "status": "approved",
+      "kind": "extension",
+      "source": "https://gstcouncil.gov.in/sites/default/files/2025-01/02-2025-ct-eng.pdf#page=1",
+      "reference": "Notification 02/2025–Central Tax"
+    }
+  ],
+  "coverage": [
+    [
+      "GST",
+      "Central",
+      "Partial",
+      "Standard regular monthly and QRMP returns, including both GSTR-3B state groups and five scoped January 2025 revisions. Special returns, state relief and wider extension history pending."
+    ],
+    [
+      "Companies Act / MCA",
+      "Central",
+      "Partial",
+      "Registered office and board appointment of first auditor. Filing variants, exceptions and remaining forms pending."
+    ],
+    [
+      "LLP",
+      "Central",
+      "Partial",
+      "Form 11 annual filing. Check the first financial year. Form 8 and other filings pending."
+    ],
+    [
+      "DGFT",
+      "Central / import and export",
+      "Partial",
+      "Annual IEC update or confirmation. Other registrations, waivers and customs duties pending."
+    ],
+    [
+      "FSSAI",
+      "Central / food manufacturing and food importing",
+      "Partial",
+      "Standard annual return for licensed manufacturers and importers. Special relief, renewals and other food scopes pending."
+    ],
+    [
+      "Kerala labour",
+      "Kerala",
+      "Partial",
+      "Covered establishment registration. Renewals, labour duties, professional tax and local licences pending."
+    ],
+    [
+      "CBDT, FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "Central",
+      "Pending",
+      "Act, rule, notification and form inventories pending. RBI announcement coverage is separate."
+    ],
+    [
+      "Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
+      "Sectoral",
+      "Pending",
+      "Sector-specific coverage pending beyond the listed records."
+    ],
+    [
+      "Every state and UT outside Kerala",
+      "State / UT",
+      "Pending",
+      "No verified state-specific rules."
+    ],
+    [
+      "All municipalities and panchayats",
+      "Local",
+      "Pending",
+      "No verified local-authority-specific rules."
+    ]
+  ]
+}

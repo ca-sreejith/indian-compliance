@@ -1,0 +1,100 @@
+const day = 86_400_000;
+export const iso = date => date.toISOString().slice(0, 10);
+export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && iso(new Date(value)) === value;
+export const addDays = (value, days) => iso(new Date(Date.parse(value) + days * day));
+export const daysBetween = (start, end) => (Date.parse(end) - Date.parse(start)) / day;
+export const todayIST = (now = new Date()) => iso(new Date(+now + 330 * 60_000));
+export const inWindow = (due, today) => due >= today && due <= addDays(today, 7);
+export const compare = (a, b) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
+export const active = (rule, date) => rule.status === 'verified' &&
+  date >= rule.effectiveFrom && (!rule.effectiveTo || date <= rule.effectiveTo);
+
+export function applicability(rule, facts) {
+  const entries = Object.entries(rule.requires);
+  if (entries.some(([key, value]) => facts[key] != null && facts[key] !== value)) return 'outside-scope';
+  return entries.some(([key]) => facts[key] == null) ? 'potential' : 'confirmed';
+}
+
+export function occurrence(rule, period, original, amendments, asOf) {
+  const history = amendments.filter(item => item.status === 'approved' && item.kind === 'extension' &&
+    item.ruleId === rule.id && item.scope === rule.scope && item.period === period && item.original === original &&
+    item.published <= asOf && item.effective <= asOf).sort((a, b) => a.sequence - b.sequence);
+  return {id: JSON.stringify([rule.id, period, rule.scope]), rule, period, original,
+    due: history.at(-1)?.due ?? original, history};
+}
+
+export function calendar(dataset, start, end, asOf = todayIST()) {
+  const results = new Map();
+  const months = new Set();
+  const cursor = new Date(start.slice(0, 7) + '-01');
+  cursor.setUTCMonth(cursor.getUTCMonth() - 3);
+  while (iso(cursor) <= end) {
+    months.add(iso(cursor).slice(0, 7));
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  }
+  for (const rule of dataset.rules) {
+    const formula = rule.formula;
+    if (!['monthly','quarterly','annual'].includes(formula.kind)) continue;
+    const emit = (period, original) => {
+      const item = occurrence(rule,period,original,dataset.amendments,asOf);
+      if (item.due >= start && item.due <= end) results.set(item.id,item);
+    };
+    for (const month of months) {
+      if (!active(rule, month + '-01')) continue;
+      const monthNumber = Number(month.slice(5));
+      const year = Number(month.slice(0, 4));
+      const next = new Date(month + '-01');
+      next.setUTCMonth(next.getUTCMonth() + 1);
+      if (formula.kind === 'monthly') emit(month,addDays(iso(next),formula.day - 1));
+      if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
+        emit(year+'-Q'+monthNumber/3,addDays(iso(next),formula.day - 1));
+      }
+      if (formula.kind === 'annual' && monthNumber === formula.anchorMonth) {
+        const period = formula.basis === 'financial-year' ? 'FY '+(year-1)+'–'+year : String(year);
+        const due = formula.offsetDays === undefined ?
+          year+'-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0') :
+          addDays(addDays(iso(next),-1),formula.offsetDays);
+        emit(period,due);
+      }
+    }
+    if (rule.status !== 'verified') continue;
+    for (const change of dataset.amendments) {
+      if (change.ruleId === rule.id && change.scope === rule.scope &&
+          (change.due >= start && change.due <= end || change.original >= start && change.original <= end)) {
+        emit(change.period,change.original);
+      }
+    }
+  }
+  return [...results.values()].sort(compare);
+}
+
+export function eventResults(dataset, event, asOf = todayIST()) {
+  if (!validDate(event.date)) return [];
+  return dataset.rules.filter(rule => rule.formula.kind === 'event' &&
+    rule.formula.trigger === event.trigger && active(rule, event.date))
+    .map(rule => {
+      const status = applicability(rule, event.facts);
+      return {rule, status, item: status === 'confirmed' ?
+        occurrence(rule, event.date, addDays(event.date, rule.formula.days), dataset.amendments, asOf) : null};
+    }).filter(result => result.status !== 'outside-scope');
+}
+
+export function directory(rules, {query = '', industries = [], entity = '', state = '', all = false} = {}) {
+  const terms = query.toLowerCase().trim().split(/\s+/);
+  return rules.filter(rule => {
+    if (state === 'central' && rule.state !== null) return false;
+    const included = all || rule.classification === 'common' || query.trim() ||
+      rule.industries.some(industry => industries.includes(industry)) ||
+      (entity && rule.entities.includes(entity)) || (state && state === rule.state);
+    const haystack = [rule.title, rule.form, rule.law, rule.authority, rule.purpose, rule.conditions,
+      ...rule.industries, ...rule.entities, rule.state].join(' ').toLowerCase();
+    return included && terms.every(term => haystack.includes(term));
+  });
+}
+
+export function feedHealth(source, now = new Date()) {
+  if (source.error) return 'Failed';
+  if (!source.lastSuccess) return 'Awaiting first check';
+  return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : 'Current';
+}
