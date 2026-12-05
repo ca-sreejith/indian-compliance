@@ -97,12 +97,9 @@ const { AxeBuilder } = require("@axe-core/playwright");
           .getByRole("checkbox", { name: "Food manufacturing", exact: true })
           .check();
         await page.getByRole("button", { name: "Apply" }).click();
-        await page
-          .getByText(
-            "Annual return for licensed food manufacturers and importers",
-            { exact: true },
-          )
-          .click();
+        const fssaiRecord = page.locator("#results #rule-fssai-d1");
+        assert.equal(await fssaiRecord.count(), 1);
+        await fssaiRecord.locator("summary").click();
         await page
           .getByText("Regulation 2.1.13(1)", { exact: false })
           .waitFor();
@@ -166,6 +163,24 @@ const { AxeBuilder } = require("@axe-core/playwright");
             : ""),
       );
     }
+    const specialContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+    const specialPage=await specialContext.newPage();
+    specialPage.on("pageerror",error=>errors.push(error.message));
+    await specialPage.clock.setFixedTime(new Date("2027-05-25T05:30:00Z"));
+    await specialPage.goto(base);
+    const cards=specialPage.locator(".flip-card");
+    await cards.first().waitFor();
+    assert.equal(await cards.count(),2);
+    const first=cards.first();
+    await first.getByRole("button",{name:/Show applicability for/}).click();
+    assert.equal(await first.getAttribute("data-flipped"),"true");
+    assert.equal(await first.locator(".flip-front").getAttribute("aria-hidden"),"true");
+    assert.equal(await first.locator(".flip-back").getAttribute("aria-hidden"),"false");
+    await first.getByRole("button",{name:/Show deadline for/}).click();
+    assert.equal(await first.getAttribute("data-flipped"),"false");
+    assert.equal(await specialPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await specialContext.close();
+    console.log("PASS specialised deadline cards and intentional flip on mobile viewport");
     assert.deepEqual(errors, []);
   } finally {
     server.kill();
