@@ -4,29 +4,113 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-07T00:25:24.738Z",
-      "lastSuccess": "2026-12-07T00:25:24.738Z",
+      "lastAttempt": "2026-12-07T11:48:36.126Z",
+      "lastSuccess": "2026-12-07T11:48:36.126Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-07T00:25:24.738Z",
-      "lastSuccess": "2026-12-07T00:25:24.738Z",
+      "lastAttempt": "2026-12-07T11:48:36.126Z",
+      "lastSuccess": "2026-12-07T11:48:36.126Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-07T00:25:24.738Z",
-      "lastSuccess": "2026-12-07T00:25:24.738Z",
-      "error": null,
+      "lastAttempt": "2026-12-07T11:48:36.126Z",
+      "lastSuccess": "2026-12-07T11:48:36.126Z",
+      "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64133",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64133",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 04, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64134",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64134",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64135",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64135",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 05, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64136",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64136",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 06, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64137",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64137",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct Second Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64138",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64138",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64139",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64139",
+      "authority": "Reserve Bank of India",
+      "title": "RBI releases data on ECB / FCCB / RDB for October 2026",
+      "date": "2026-12-07",
+      "retrievedAt": "2026-12-07T11:48:36.126Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-id-13775",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775",
