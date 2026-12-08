@@ -4,29 +4,113 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-08T02:21:56.380Z",
-      "lastSuccess": "2026-12-08T02:21:56.380Z",
+      "lastAttempt": "2026-12-08T13:32:15.397Z",
+      "lastSuccess": "2026-12-08T13:32:15.397Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-08T02:21:56.380Z",
-      "lastSuccess": "2026-12-08T02:21:56.380Z",
+      "lastAttempt": "2026-12-08T13:32:15.397Z",
+      "lastSuccess": "2026-12-08T13:32:15.397Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-08T02:21:56.380Z",
-      "lastSuccess": "2026-12-08T02:21:56.380Z",
+      "lastAttempt": "2026-12-08T13:32:15.397Z",
+      "lastSuccess": "2026-12-08T13:32:15.397Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     }
   ],
   "items": [
+    {
+      "id": "rbi-id-13780",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780",
+      "authority": "Reserve Bank of India",
+      "title": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64146",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64146",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 07, 2026",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64147",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64147",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64148",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64148",
+      "authority": "Reserve Bank of India",
+      "title": "Result of Yield/Price Based Auction of State Government Securities",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64149",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149",
+      "authority": "Reserve Bank of India",
+      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Mogaveera Co-operative Bank Ltd., Bombay – Extension of Period",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": "Possible timing change",
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64150",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+      "authority": "Reserve Bank of India",
+      "title": "RBI issues Draft Amendment Directions for ‘Disclosure of Interest Rates on Loans by Regulated Entities’",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64151",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64151",
+      "authority": "Reserve Bank of India",
+      "title": "State Government Securities - Full Auction Result",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64133",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64133",
