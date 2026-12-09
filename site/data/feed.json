@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-08T13:32:15.397Z",
-      "lastSuccess": "2026-12-08T13:32:15.397Z",
+      "lastAttempt": "2026-12-09T00:52:16.644Z",
+      "lastSuccess": "2026-12-09T00:52:16.644Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-08T13:32:15.397Z",
-      "lastSuccess": "2026-12-08T13:32:15.397Z",
+      "lastAttempt": "2026-12-09T00:52:16.644Z",
+      "lastSuccess": "2026-12-09T00:52:16.644Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-08T13:32:15.397Z",
-      "lastSuccess": "2026-12-08T13:32:15.397Z",
+      "lastAttempt": "2026-12-09T00:52:16.644Z",
+      "lastSuccess": "2026-12-09T00:52:16.644Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     }
@@ -106,6 +106,30 @@
       "title": "State Government Securities - Full Auction Result",
       "date": "2026-12-08",
       "retrievedAt": "2026-12-08T13:32:15.397Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106147",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-holds-interaction-with-csr-heads-to-promote-participation-in-the-sse-framework_106147.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "SEBI holds interaction with CSR Heads to promote participation in the SSE Framework",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-09T00:52:16.644Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106149",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/sebi-and-whatsapp-strengthen-collaboration-on-investment-scams-awareness-whatsapp-launches-scam-alert_106149.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "SEBI and WhatsApp strengthen collaboration on investment scams awareness; WhatsApp launches Scam Alert",
+      "date": "2026-12-08",
+      "retrievedAt": "2026-12-09T00:52:16.644Z",
       "type": "Press release",
       "number": null,
       "candidate": null,
