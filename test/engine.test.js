@@ -133,3 +133,11 @@ test('AGM rules require route confirmation',()=>{
  const confirmed=eventResults(data,{...event,facts:{entity:'Company',ordinaryAdoptedFinancialStatementRoute:true,ordinaryAnnualReturnRoute:true}});
  assert.equal(confirmed.find(x=>x.rule.id==='mca-aoc-4').item.due,'2026-10-30');assert.equal(confirmed.find(x=>x.rule.id==='mca-mgt-7').item.due,'2026-11-29');
 });
+
+
+test('section 42 private placement routes and conditional refund',()=>{
+ const e={trigger:'Private placement application money received',date:'2026-09-01',facts:{entity:'Company',section42PrivatePlacement:true}};
+ const rows=eventResults(data,e);assert.equal(rows.find(x=>x.rule.id==='mca-private-allot').item.due,'2026-10-31');assert.equal(rows.find(x=>x.rule.id==='mca-private-refund').item,null);
+ const refund=eventResults(data,{...e,facts:{...e.facts,notAllottedWithin60Days:true}});assert.equal(refund.find(x=>x.rule.id==='mca-private-refund').item.due,'2026-11-15');
+ const pas=eventResults(data,{...e,trigger:'Private placement allotment'});assert.equal(pas.find(x=>x.rule.id==='mca-pas3-private').item.due,'2026-09-16');
+});

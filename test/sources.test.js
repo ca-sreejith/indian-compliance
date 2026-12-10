@@ -78,3 +78,8 @@ test('CBDT adapter accepts official content but rejects cross-authority and arbi
  assert.throws(()=>parseFeed(rss(item('Wrong authority',link)),source,time));
  for(const url of ['https://www.incometaxindia.gov.in.evil.test/w/test-only','https://www.incometaxindia.gov.in/home','https://www.incometaxindia.gov.in/w/../home'])assert.throws(()=>officialDocument(url));
 });
+
+
+test('CBDT canonical document path includes notice-number year and punctuation',()=>{
+ for(const url of ['https://wm.incometaxindia.gov.in/w/notification-no.-47/2026-f.-no.-370142/7/2026-tpl-/-g.s.r.-228-e-','https://www.incometaxindia.gov.in/w/circular-no.-7/2026-extension-of-timelines-for-filing-of-various-reports-of-audit-and-income-tax-returns-itrs-for-the-assessment-year-2026-27']){const result=officialDocument(url);assert.ok(result.id.startsWith('cbdt-'));assert.equal(result.url,url);}
+});

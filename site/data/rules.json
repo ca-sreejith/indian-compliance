@@ -1855,6 +1855,134 @@
       "registrations": [
         "GST GSTR-5A"
       ]
+    },
+    {
+      "id": "mca-pas3-private",
+      "title": "PAS-3 · private placement return of allotment",
+      "form": "PAS-3",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(8); Companies (Prospectus and Allotment of Securities) Rules, rule 14(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Actual securities allotment under section 42 only. General allotment and separately regulated routes are outside this record. Check applicable relief and form requirements.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement allotment",
+        "days": 15
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46",
+        "https://www.mca.gov.in/Ministry/pdf/RuleProspectusSecurities07_08082018.pdf#page=9"
+      ],
+      "scope": "mca-pas3-private",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Allottee list and applicable PAS-3 attachments.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-private-allot",
+      "title": "Private placement · allot securities",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Actual receipt of application money under section 42; allot within 60 days. If allotment is not made within that period, separate refund requirements apply.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement application money received",
+        "days": 60
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46"
+      ],
+      "scope": "mca-private-allot",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Receipt and allotment records.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-private-refund",
+      "title": "Private placement · refund if allotment not made",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Only if the company was unable to allot within 60 days of receiving application money. Repay within the following 15 days; confirm the factual failure to allot and any applicable relief.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement application money received",
+        "days": 75
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true,
+        "notAllottedWithin60Days": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46"
+      ],
+      "scope": "mca-private-refund",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Application money receipt, allotment status and repayment records.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
     }
   ],
   "amendments": [
@@ -1950,7 +2078,7 @@
       "Companies Act / MCA",
       "Central",
       "Partial",
-      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending."
+      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added."
     ],
     [
       "LLP",
