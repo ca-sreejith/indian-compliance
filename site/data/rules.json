@@ -49,7 +49,7 @@
       "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -60,7 +60,16 @@
       "localAuthority": null,
       "registrations": [
         "GST regular monthly"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Regular monthly GST filers (not QRMP, composition or special regimes).",
+      "related": [
+        "gst-gstr-3b"
+      ],
+      "lateFee": null,
+      "tip": "Reconcile outward supplies before submitting.",
+      "preparation": "Sales invoice records, credit/debit notes and outward-supply reconciliation."
     },
     {
       "id": "gst-gstr-3b",
@@ -91,7 +100,7 @@
       "rationale": "The standard monthly filing regime applies across all listed industries when the filer belongs to this registration category. No industry-specific exemption survey has been completed.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -102,7 +111,16 @@
       "localAuthority": null,
       "registrations": [
         "GST regular monthly"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Regular monthly GST filers (not QRMP, composition or special regimes).",
+      "related": [
+        "gst-gstr-1"
+      ],
+      "lateFee": null,
+      "tip": "Reconcile the return with books and the applicable GST statements.",
+      "preparation": "Sales and purchase records, tax liability, input tax credit and ledger balances."
     },
     {
       "id": "fssai-d1",
@@ -138,7 +156,7 @@
       "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -149,7 +167,14 @@
       "localAuthority": null,
       "registrations": [
         "FSSAI manufacturing or import licence"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Licensed food manufacturers and importers; restaurant licence alone is insufficient.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-first-auditor",
@@ -183,7 +208,7 @@
       "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -192,7 +217,14 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies outside the government ownership/control regime; board appointment route.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-registered-office",
@@ -225,7 +257,7 @@
       "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -234,7 +266,14 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies incorporated under the Companies Act.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "kl-shops-registration",
@@ -269,7 +308,7 @@
       "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -278,7 +317,14 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Kerala establishments covered by the Shops Act, subject to statutory exemptions.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-office-maintenance",
@@ -308,7 +354,7 @@
       "rationale": "Limited to the listed activity, legal entity or jurisdiction.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -317,7 +363,14 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies incorporated under the Companies Act.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "gst-gstr-1-qrmp-national",
@@ -348,7 +401,7 @@
       "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -359,7 +412,18 @@
       "localAuthority": null,
       "registrations": [
         "GST QRMP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Regular GST filers who have opted for QRMP.",
+      "related": [
+        "gst-gstr-3b-qrmp-group-a",
+        "gst-gstr-3b-qrmp-group-b",
+        "gst-pmt-06-qrmp"
+      ],
+      "lateFee": null,
+      "tip": "Confirm the correct quarter and filing regime.",
+      "preparation": "Quarterly outward-supply records and relevant invoice details."
     },
     {
       "id": "gst-gstr-3b-qrmp-group-a",
@@ -391,7 +455,7 @@
       "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -402,7 +466,18 @@
       "localAuthority": null,
       "registrations": [
         "GST QRMP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "QRMP filers in the prescribed 22nd-date state/UT group.",
+      "related": [
+        "gst-gstr-1-qrmp-national",
+        "gst-gstr-3b-qrmp-group-b",
+        "gst-pmt-06-qrmp"
+      ],
+      "lateFee": null,
+      "tip": "Confirm the principal place of business and the applicable QRMP group.",
+      "preparation": "Quarterly tax and input credit records, monthly deposits and ledger balances."
     },
     {
       "id": "gst-gstr-3b-qrmp-group-b",
@@ -434,7 +509,7 @@
       "rationale": "QRMP is a cross-industry filing option. This record is limited by filing frequency and, for GSTR-3B, the principal place of business.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -445,7 +520,18 @@
       "localAuthority": null,
       "registrations": [
         "GST QRMP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "QRMP filers in the prescribed 24th-date state/UT group.",
+      "related": [
+        "gst-gstr-1-qrmp-national",
+        "gst-gstr-3b-qrmp-group-a",
+        "gst-pmt-06-qrmp"
+      ],
+      "lateFee": null,
+      "tip": "Confirm the principal place of business and the applicable QRMP group.",
+      "preparation": "Quarterly tax and input credit records, monthly deposits and ledger balances."
     },
     {
       "id": "llp-annual-return",
@@ -480,7 +566,7 @@
       "rationale": "Limited to the LLP entity category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -491,7 +577,16 @@
       "localAuthority": null,
       "registrations": [
         "LLP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "LLPs with a 31 March year-end; check first-year rules.",
+      "related": [
+        "llp-form-8"
+      ],
+      "lateFee": null,
+      "tip": "Confirm which financial year is reportable.",
+      "preparation": "Partner and contribution records for the relevant financial year."
     },
     {
       "id": "dgft-iec-confirmation",
@@ -526,7 +621,7 @@
       "rationale": "Limited to Importer Exporter Code holders.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": null,
@@ -537,7 +632,14 @@
       "localAuthority": null,
       "registrations": [
         "IEC holder"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "IEC holders confirming or updating their details annually.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-tds-tcs-monthly",
@@ -580,7 +682,7 @@
       "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
@@ -591,7 +693,19 @@
       "localAuthority": null,
       "registrations": [
         "TDS/TCS ordinary payment"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Ordinary non-government deductors/collectors, excluding special payment routes.",
+      "related": [
+        "it-tds-tcs-march",
+        "it-statement-138",
+        "it-statement-140",
+        "it-statement-143"
+      ],
+      "lateFee": null,
+      "tip": "Check the payment route and tax period.",
+      "preparation": "Deduction/collection records and relevant challan details."
     },
     {
       "id": "it-tds-tcs-march",
@@ -624,7 +738,7 @@
       "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
@@ -635,7 +749,19 @@
       "localAuthority": null,
       "registrations": [
         "TDS/TCS ordinary payment"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Ordinary non-government deductors/collectors for March, excluding special routes.",
+      "related": [
+        "it-tds-tcs-monthly",
+        "it-statement-138",
+        "it-statement-140",
+        "it-statement-143"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-gov-challan-monthly",
@@ -665,7 +791,7 @@
       "rationale": "Limited to government offices using a challan.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Delayed deposit may attract interest under section 398(3)(a)(ii) and other applicable consequences.",
@@ -676,7 +802,14 @@
       "localAuthority": null,
       "registrations": [
         "Government deductor/collector"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Government offices paying withheld tax with a challan.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-advance-6",
@@ -711,7 +844,7 @@
       "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
@@ -722,7 +855,18 @@
       "localAuthority": null,
       "registrations": [
         "Advance tax liable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Advance-tax liable taxpayers; excludes exempt senior residents and single-instalment presumptive cases.",
+      "related": [
+        "it-advance-9",
+        "it-advance-12",
+        "it-advance-3"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-advance-9",
@@ -757,7 +901,7 @@
       "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
@@ -768,7 +912,18 @@
       "localAuthority": null,
       "registrations": [
         "Advance tax liable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Advance-tax liable taxpayers; excludes exempt senior residents and single-instalment presumptive cases.",
+      "related": [
+        "it-advance-6",
+        "it-advance-12",
+        "it-advance-3"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-advance-12",
@@ -803,7 +958,7 @@
       "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
@@ -814,7 +969,18 @@
       "localAuthority": null,
       "registrations": [
         "Advance tax liable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Advance-tax liable taxpayers; excludes exempt senior residents and single-instalment presumptive cases.",
+      "related": [
+        "it-advance-6",
+        "it-advance-9",
+        "it-advance-3"
+      ],
+      "lateFee": null,
+      "tip": "Recalculate estimated liability before paying.",
+      "preparation": "Estimated income, tax computation, tax credits and earlier instalments."
     },
     {
       "id": "it-advance-3",
@@ -848,7 +1014,7 @@
       "rationale": "Taxpayers in all tracked industries may fall within the advance tax provisions, subject to conditions and exemptions.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Interest may apply under sections 424 and 425, subject to the statutory conditions.",
@@ -859,7 +1025,18 @@
       "localAuthority": null,
       "registrations": [
         "Advance tax liable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Advance-tax liable taxpayers, including eligible single-instalment presumptive cases.",
+      "related": [
+        "it-advance-6",
+        "it-advance-9",
+        "it-advance-12"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "gst-gstr-7",
@@ -889,7 +1066,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -900,7 +1077,14 @@
       "localAuthority": null,
       "registrations": [
         "GST TDS deductor"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "GST-registered persons required to deduct tax under section 51.",
+      "related": [],
+      "lateFee": null,
+      "tip": "Reconcile deduction records before submitting.",
+      "preparation": "Deduction records and relevant transaction details."
     },
     {
       "id": "gst-gstr-8",
@@ -932,7 +1116,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -943,7 +1127,14 @@
       "localAuthority": null,
       "registrations": [
         "GST TCS operator"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "E-commerce operators required to collect GST TCS under section 52.",
+      "related": [],
+      "lateFee": null,
+      "tip": "Confirm the collection period before submitting.",
+      "preparation": "Collection records and relevant transaction details."
     },
     {
       "id": "gst-gstr-6",
@@ -973,7 +1164,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -984,7 +1175,14 @@
       "localAuthority": null,
       "registrations": [
         "GST ISD"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Registered Input Service Distributors.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "gst-cmp-08",
@@ -1014,7 +1212,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -1025,7 +1223,16 @@
       "localAuthority": null,
       "registrations": [
         "GST composition"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Registered composition taxpayers required to make the quarterly payment.",
+      "related": [
+        "gst-gstr-4"
+      ],
+      "lateFee": null,
+      "tip": "Check that composition eligibility still applies.",
+      "preparation": "Turnover records, tax computation and payment details."
     },
     {
       "id": "gst-gstr-9",
@@ -1058,7 +1265,7 @@
       "rationale": "Covered regular GST registrants may occur in all tracked industries, subject to threshold and statutory exceptions.",
       "effectiveFrom": "2025-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -1069,7 +1276,16 @@
       "localAuthority": null,
       "registrations": [
         "GST annual return applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Covered regular GST registrants above ₹2 crore annual turnover; statutory exclusions apply.",
+      "related": [
+        "gst-gstr-9c"
+      ],
+      "lateFee": null,
+      "tip": "Check turnover and the applicable annual-return exemption.",
+      "preparation": "Annual sales and purchase records, returns and reconciliations."
     },
     {
       "id": "gst-gstr-9c",
@@ -1102,7 +1318,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2025-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-05",
       "verifiedOn": "2026-12-05",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -1113,7 +1329,16 @@
       "localAuthority": null,
       "registrations": [
         "GST reconciliation applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Covered GST registrants with annual turnover above ₹5 crore; exclusions apply.",
+      "related": [
+        "gst-gstr-9"
+      ],
+      "lateFee": null,
+      "tip": "Check the turnover threshold and reconciliation differences.",
+      "preparation": "Annual financial statements, GST returns and reconciliation working papers."
     },
     {
       "id": "it-statement-138",
@@ -1145,7 +1370,7 @@
       "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1156,7 +1381,19 @@
       "localAuthority": null,
       "registrations": [
         "Applicable Form 138 filer"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Deductors covered by section 392 (except subsection 7) and specified section 393 deductions.",
+      "related": [
+        "it-tds-tcs-monthly",
+        "it-tds-tcs-march",
+        "it-statement-140",
+        "it-statement-143"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-statement-140",
@@ -1188,7 +1425,7 @@
       "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1199,7 +1436,19 @@
       "localAuthority": null,
       "registrations": [
         "Applicable Form 140 filer"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Deductors covered by rule 219(1) Form 140; excludes specified Form 144 and special routes.",
+      "related": [
+        "it-tds-tcs-monthly",
+        "it-tds-tcs-march",
+        "it-statement-138",
+        "it-statement-143"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-statement-143",
@@ -1231,7 +1480,7 @@
       "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1242,7 +1491,19 @@
       "localAuthority": null,
       "registrations": [
         "Applicable Form 143 filer"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Collectors under section 394(1), subject to special routes.",
+      "related": [
+        "it-tds-tcs-monthly",
+        "it-tds-tcs-march",
+        "it-statement-138",
+        "it-statement-140"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-statement-144",
@@ -1274,7 +1535,7 @@
       "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1285,7 +1546,19 @@
       "localAuthority": null,
       "registrations": [
         "Applicable Form 144 filer"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified nonresident, foreign-company and RNOR deductee categories under rule 219.",
+      "related": [
+        "it-tds-tcs-monthly",
+        "it-tds-tcs-march",
+        "it-statement-138",
+        "it-statement-140"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "gst-gstr-4",
@@ -1317,7 +1590,7 @@
       "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
@@ -1328,7 +1601,16 @@
       "localAuthority": null,
       "registrations": [
         "GST composition"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Registered persons required to file the annual composition return.",
+      "related": [
+        "gst-cmp-08"
+      ],
+      "lateFee": null,
+      "tip": "Reconcile quarterly statements with annual totals.",
+      "preparation": "Annual turnover records, quarterly CMP-08 details and payment records."
     },
     {
       "id": "gst-pmt-06-qrmp",
@@ -1368,7 +1650,7 @@
       "rationale": "Conditional payment may apply across industries under QRMP.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1379,7 +1661,18 @@
       "localAuthority": null,
       "registrations": [
         "GST QRMP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "QRMP filers requiring a deposit for the first two months of a quarter.",
+      "related": [
+        "gst-gstr-1-qrmp-national",
+        "gst-gstr-3b-qrmp-group-a",
+        "gst-gstr-3b-qrmp-group-b"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "llp-form-8",
@@ -1414,7 +1707,7 @@
       "rationale": "Limited to the LLP entity category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1425,7 +1718,16 @@
       "localAuthority": null,
       "registrations": [
         "LLP"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "LLPs with a 31 March year-end; check first-year rules.",
+      "related": [
+        "llp-annual-return"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-return-other",
@@ -1458,7 +1760,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1469,7 +1771,14 @@
       "localAuthority": null,
       "registrations": [
         "Income return"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Required return filers outside the business, audit/company and section 172 categories.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-return-business",
@@ -1502,7 +1811,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1513,7 +1822,14 @@
       "localAuthority": null,
       "registrations": [
         "Income return"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Non-audit business/profession and qualifying non-audit firm partners or spouses; no section 172.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-return-audit",
@@ -1546,7 +1862,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1557,7 +1873,14 @@
       "localAuthority": null,
       "registrations": [
         "Income return"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies, audit cases and qualifying audited-firm partners or spouses; no section 172.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-return-tp",
@@ -1590,7 +1913,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1601,7 +1924,14 @@
       "localAuthority": null,
       "registrations": [
         "Income return"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Section 172 cases, including covered partners or qualifying spouses.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-audit-ordinary",
@@ -1635,7 +1965,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1646,7 +1976,14 @@
       "localAuthority": null,
       "registrations": [
         "Section 63 audit"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Section 63 tax-audit cases with the ordinary audit-category return deadline.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-audit-tp",
@@ -1680,7 +2017,7 @@
       "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1691,7 +2028,14 @@
       "localAuthority": null,
       "registrations": [
         "Section 63 audit"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Section 63 tax-audit cases where section 172 applies.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-form-141",
@@ -1721,7 +2065,7 @@
       "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1732,7 +2076,14 @@
       "localAuthority": null,
       "registrations": [
         "Form 141 eligible transactions"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified rent, property, contractor/professional and VDA TDS transactions; check schedule.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-aoc-4",
@@ -1766,7 +2117,7 @@
       "rationale": "Applicable company annual filings calculated only from the actual event and confirmed route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1777,7 +2128,16 @@
       "localAuthority": null,
       "registrations": [
         "Company"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Ordinary companies with accounts adopted at an actual AGM; excludes special routes.",
+      "related": [
+        "mca-mgt-7"
+      ],
+      "lateFee": null,
+      "tip": "Check the form variant and actual AGM date.",
+      "preparation": "Adopted financial statements, auditor report and applicable attachments."
     },
     {
       "id": "mca-mgt-7",
@@ -1811,7 +2171,7 @@
       "rationale": "Applicable company annual filings calculated only from the actual event and confirmed route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1822,7 +2182,16 @@
       "localAuthority": null,
       "registrations": [
         "Company"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies using the ordinary annual-return route after an actual AGM.",
+      "related": [
+        "mca-aoc-4"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "gst-gstr-5a",
@@ -1851,7 +2220,7 @@
       "rationale": "Specific cross-border registration category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1862,7 +2231,14 @@
       "localAuthority": null,
       "registrations": [
         "GST GSTR-5A"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Covered overseas OIDAR suppliers required to file GSTR-5A.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-pas3-private",
@@ -1896,7 +2272,7 @@
       "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1905,7 +2281,17 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies making an actual section 42 private placement allotment.",
+      "related": [
+        "mca-private-allot",
+        "mca-private-refund"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-private-allot",
@@ -1938,7 +2324,7 @@
       "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1947,7 +2333,17 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies receiving section 42 private placement application money.",
+      "related": [
+        "mca-pas3-private",
+        "mca-private-refund"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "mca-private-refund",
@@ -1981,7 +2377,7 @@
       "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -1990,7 +2386,17 @@
       "legalEffectiveFrom": null,
       "legalEffectiveTo": null,
       "localAuthority": null,
-      "registrations": []
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Companies unable to allot section 42 securities within 60 days of receipt.",
+      "related": [
+        "mca-pas3-private",
+        "mca-private-allot"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-cert-130",
@@ -2023,7 +2429,7 @@
       "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -2034,7 +2440,14 @@
       "localAuthority": null,
       "registrations": [
         "Form 130 applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Deductors required to issue Form 130 under rule 215.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-statement-142",
@@ -2065,7 +2478,7 @@
       "rationale": "Specific exchange reporting route.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -2076,7 +2489,14 @@
       "localAuthority": null,
       "registrations": [
         "Form 142 applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified VDA exchanges agreeing to pay tax under the applicable guidelines.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-form137-monthly",
@@ -2118,7 +2538,7 @@
       "rationale": "Limited to government offices using a challan.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -2129,7 +2549,14 @@
       "localAuthority": null,
       "registrations": [
         "Form 137 applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified government officers reporting no-challan book adjustments, except March.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-form137-march",
@@ -2161,7 +2588,7 @@
       "rationale": "Limited to government offices using a challan.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -2172,7 +2599,14 @@
       "localAuthority": null,
       "registrations": [
         "Form 137 applicable"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified government officers reporting March no-challan book adjustments.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     },
     {
       "id": "it-gov-book-adjustment",
@@ -2200,7 +2634,7 @@
       "rationale": "Limited to government offices using a challan.",
       "effectiveFrom": "2026-04-01",
       "effectiveTo": null,
-      "status": "verified",
+      "status": "agent-checked",
       "retrievedOn": "2026-12-10",
       "verifiedOn": "2026-12-10",
       "consequences": null,
@@ -2211,7 +2645,14 @@
       "localAuthority": null,
       "registrations": [
         "Government no-challan route"
-      ]
+      ],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Government offices crediting withholding without a challan.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     }
   ],
   "amendments": [

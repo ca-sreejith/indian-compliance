@@ -11,3 +11,6 @@ A revision targets one rule ID, exact scope, period and original date. Only appr
 Announcement IDs use the official RBI or SEBI document identifier. Publication date is preserved as shown by the official feed. Retrieval and source-check timestamps are stored as UTC instants. Correction history preserves replaced metadata. Candidate labels identify possible timing changes, fee relief or proposals for review and do not alter the rule dataset.
 
 For a new rule, record the exact Act section, rule, form and official evidence. Review commencement, transition periods, applicability, exceptions, extensions and date computation. Add a focused fixture, run checks, and submit the rule and evidence in a PR. Source monitor writes are isolated from legal rule changes.
+
+## Final interface fields
+Rule status is agent-checked (source research, not independent signoff), reviewed (requires reviewer and reviewedOn), or pending. verifiedOn is the historical agent check date; UI displays Checked on. appliesTo is a short summary, conditions retains full legal scope. related contains stable rule IDs. preparation and tip are non-statutory practical guidance; documents retains existing sourced fields. lateFee stays null until a source-checked figure and applicability are documented. No new legal deadlines are introduced by this UI release.

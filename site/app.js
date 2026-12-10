@@ -1,8 +1,8 @@
-import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, deadlineNotice} from './engine.js';
+import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, deadlineNotice, nextOccurrences, sortDirectory} from './engine.js';
 
 const main = document.querySelector('main');
 const repo = 'https://github.com/ca-sreejith/indian-compliance';
-const fmt = date => new Intl.DateTimeFormat('en-IN', {dateStyle:'medium',timeZone:'UTC'}).format(new Date(date));
+const fmt = date => new Intl.DateTimeFormat('en-IN', {weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date));
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 const tag = value => '<span class="tag">'+esc(value)+'</span>';
@@ -14,7 +14,20 @@ const states=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh'
 const entities=['Individual','HUF','Sole proprietor','Partnership','LLP','Company','Private limited company','Public limited company','One Person Company','Trust','Society'];
 const companyTypes=new Set(['Private limited company','Public limited company','One Person Company']);
 const directoryEntity=value=>companyTypes.has(value)?'Company':value;
-const periodLabel=item=>item.rule.formula.kind==='event'?'Event date: '+fmt(item.period):item.period;
+const periodLabel=item=>{
+ if(item.rule.formula.kind==='event')return 'Event: '+fmt(item.period);
+ if(/^\d{4}-\d{2}$/.test(item.period))return new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(item.period+'-01'));
+ const quarter=/^(\d{4})-Q([1-4])$/.exec(item.period);
+ if(quarter)return ['Jan–Mar','Apr–Jun','Jul–Sep','Oct–Dec'][Number(quarter[2])-1]+' '+quarter[1];
+ return item.period;
+};
+const frequency=rule=>rule.id.startsWith('it-advance-')?'Instalment':({monthly:'Monthly',quarterly:'Quarterly',annual:'Annual',event:'On event',continuous:'Ongoing'})[rule.formula.kind];
+const dueText=(item,today)=>{const n=daysBetween(today,item.due);return n===0?'Due today':n===1?'1 day left':n<0?'Past date':n+' days left';};
+const urgency=(item,today)=>daysBetween(today,item.due)<=2?'urgent':daysBetween(today,item.due)<=5?'soon':'later';
+const portalButton=rule=>rule.portal?'<a class="button file-button" href="'+esc(rule.portal)+'" target="_blank" rel="noopener noreferrer">File on '+esc(shortAuthority(rule))+' portal</a>':'';
+const applies=rule=>rule.appliesTo||rule.conditions;
+let nextByRule=new Map();
+
 const get = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem('ice:'+key)) ?? fallback; } catch { return fallback; }
 };
@@ -42,32 +55,18 @@ let saved = get('events', []);
 if (!Array.isArray(saved)) saved = [];
 saved = saved.filter(event => event && typeof event.id === 'string' && validDate(event.date) && event.facts && typeof event.facts === 'object');
 
-function detail(rule, today) {
-  const near = calendar(data,addDays(today,-365),addDays(today,366),today).filter(item => item.rule.id === rule.id);
-  const dates = near.slice().reverse().filter(item=>item.due<today).slice(0,3).reverse()
-    .concat(near.filter(item=>item.due>=today).slice(0,3));
-  const fields = [
-    ['Authority',rule.authority],['Legislation',rule.law+' · '+rule.reference],['Applicability',rule.conditions],
-    ['Deadline formula',formulaText(rule)],['Engine coverage starts',fmt(rule.effectiveFrom)],
-    ['Last legal verification',fmt(rule.verifiedOn)],['Legal effective date',rule.legalEffectiveFrom ? fmt(rule.legalEffectiveFrom) : 'Pending verification'],['Documents',rule.documents ?? 'Pending verification'],
-    ['Consequences',rule.consequences ?? 'Pending verification']
-  ];
-  return '<details class="rule" id="rule-'+esc(rule.id)+'"><summary>'+esc(rule.title)+'</summary><p>'+
-    esc(rule.purpose)+'</p><p>'+pills(rule)+'</p><dl>'+fields.map(([label,value])=>
-    '<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl>'+
-    (dates.length ? '<h3>Standard dates and recorded changes</h3><ul>'+dates.map(item=>
-      '<li>'+esc(item.period)+' · '+fmt(item.due)+(item.history.length ? ' (original '+fmt(item.original)+')<ul>'+
-        item.history.map(change=>'<li>'+link(change.source,change.reference)+' · '+fmt(change.due)+'</li>').join('')+'</ul>' : '')+'</li>').join('')+'</ul>' : '')+
-    amendmentHistory(rule)+
-    '<p>'+rule.sources.map((source,index)=>link(source,'Official source '+(index+1))).join(' · ')+
-    (rule.portal?' · '+link(rule.portal,'Filing portal'):'')+'</p></details>';
+function detail(rule,today){
+ const item=nextByRule.get(rule.id);
+ const next=item?'<p class="detail-date"><strong>'+esc(fmt(item.due))+'</strong><br><span>For '+esc(periodLabel(item))+'</span></p>': '<p class="detail-date">'+esc(frequency(rule)==='On event'?formulaText(rule):frequency(rule)==='Ongoing'?'Ongoing':'No upcoming date in supported period')+'</p>';
+ return '<div class="record-detail"><p>'+esc(rule.purpose)+'</p>'+next+
+ (item?.history.length?'<p class="extension-note">Extended from '+esc(fmt(item.original))+' to '+esc(fmt(item.due))+' · '+link(item.history.at(-1).source,'Notice')+'</p>':'')+
+ '<h3>Applies to</h3><p>'+esc(applies(rule))+'</p>'+
+ (applies(rule)!==rule.conditions?'<details class="legal-conditions"><summary>Full applicability and exceptions</summary><p>'+esc(rule.conditions)+'</p></details>':'')+
+ portalButton(rule)+'<p class="detail-source">'+rule.sources.map((s,i)=>link(s,i===0?'Official source':'Source '+(i+1))).join(' · ')+' · Checked on '+esc(fmt(rule.verifiedOn))+(rule.reviewer?' · Reviewed by '+esc(rule.reviewer):' · Not independently reviewed')+'<br>'+esc(rule.reference)+'</p></div>';
 }
-
-function amendmentHistory(rule) {
-  const changes=data.amendments.filter(item=>item.ruleId===rule.id);
-  return changes.length ? '<h3>Amendment history</h3><ul>'+changes.map(item=>
-    '<li>'+esc(item.period)+' · '+fmt(item.original)+' revised to '+fmt(item.due)+' · '+
-    link(item.source,item.reference)+'</li>').join('')+'</ul>' : '<p class="muted">No amendments recorded.</p>';
+function directoryRow(rule,today){
+ const item=nextByRule.get(rule.id),label=item?dueText(item,today):rule.formula.kind==='event'?'On event':rule.formula.kind==='continuous'?'Ongoing':'No upcoming date';
+ return '<details class="rule directory-row" id="rule-'+esc(rule.id)+'"><summary><span class="directory-main"><strong>'+esc(rule.title)+'</strong><small>'+esc(shortAuthority(rule))+' · '+esc(frequency(rule))+(Object.keys(rule.requires||{}).length>1?' · Conditional':'')+'</small>'+(item?'<small>'+esc(fmt(item.due))+'</small>':'')+'</span><span class="due-pill '+(item?urgency(item,today):'')+'">'+esc(label)+'</span><span aria-hidden="true" class="row-chevron">›</span></summary>'+detail(rule,today)+'</details>';
 }
 
 function formulaText(rule) {
@@ -104,7 +103,7 @@ function sourceStatus() {
     ' · Last attempt '+esc(source.lastAttempt ? itm(source.lastAttempt) : 'unavailable')+
     (source.error ? ' · '+esc(source.error) : '')+'</p>').join('');
 }
-const itm = value => new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST';
+const itm = value => new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST';
 const deadlineItems=()=>feed.items.filter(deadlineNotice);
 function updateCards(items) {
   return items.length ? '<div class="grid">'+items.map(item=>'<article class="panel"><small>'+esc(item.authority)+
@@ -117,31 +116,52 @@ function updateCards(items) {
     '</article>').join('')+'</div>' : empty('No deadline-related announcements found in the monitored sources. Other authorities may have issued changes.');
 }
 
-// Corner expansion inspired by the owner-supplied Uiverse CSS by eslam-hany.
+// Original accessible flip-card interaction; the front has no action footer.
 function shortAuthority(rule){
-  return ({'CBIC / GST Network':'GST','Income Tax Department / CBDT':'Income Tax','Ministry of Corporate Affairs':'MCA','Kerala Labour Commissionerate':'Kerala Labour','Directorate General of Foreign Trade':'DGFT'})[rule.authority]||rule.authority;
+ return ({'CBIC / GST Network':'GST','Income Tax Department / CBDT':'Income Tax','Ministry of Corporate Affairs':'MCA','Kerala Labour Commissionerate':'Kerala Labour','Directorate General of Foreign Trade':'DGFT'})[rule.authority]||rule.authority;
 }
+const flipIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 7a8 8 0 0 1 13-1L20 12M4 12l1.5 6a8 8 0 0 0 13-1"/></svg>';
 function deadlineCard(item,today){
-  const rule=item.rule,days=daysBetween(today,item.due);
-  const label=days===0?'Due today':days===1?'1 day left':days<0?'Past date':days+' days left';
-  const tone=days<=2?'urgent':days<=5?'soon':'later';
-  return '<article class="deadline-card '+tone+'" data-revealed="false">'+
-    '<div class="deadline-reveal-surface"><div class="deadline-card-front"><p class="deadline-category">'+esc(shortAuthority(rule))+'</p><h3>'+esc(rule.title)+'</h3>'+
-    '<p class="deadline-due">'+esc(fmt(item.due))+'</p><p class="deadline-period">'+esc(periodLabel(item))+'</p></div>'+
-    '<div class="deadline-countdown" aria-hidden="true"><strong>'+esc(label)+'</strong></div></div>'+
-    (item.history.length?'<p class="deadline-revision">Original: <s>'+esc(fmt(item.original))+'</s> · '+link(item.history.at(-1).source,'Extension notice')+'</p>':'')+
-    '<div class="deadline-card-labels">'+pills(rule)+'</div><div class="deadline-card-actions"><button type="button" class="deadline-reveal-toggle" aria-pressed="false" aria-label="Show days remaining for '+esc(rule.title)+': '+esc(label)+'">Days left</button>'+link('#compliances/'+rule.id,'View details →')+'</div></article>';
+ const rule=item.rule, label=dueText(item,today);
+ return '<article class="home-flip" data-flipped="false" tabindex="0" aria-label="'+esc(rule.title+' · '+label+' · Press Enter or Space to flip')+'"><div class="home-flip-inner">'+
+ '<div class="home-flip-face home-flip-front"><div class="home-card-top"><span class="category-dot">'+esc(shortAuthority(rule))+'</span><span class="due-pill '+urgency(item,today)+'">'+esc(label)+'</span></div>'+
+ '<div class="home-card-middle"><h3>'+esc(rule.form||rule.title)+'</h3><p class="home-card-title">'+(rule.form&&rule.title!==rule.form?esc(rule.title):'')+'</p><p class="home-card-date">'+esc(fmt(item.due))+'</p><p class="muted">For '+esc(periodLabel(item))+'</p>'+(item.history.length?'<p class="muted">Extended from '+esc(fmt(item.original))+'</p>':'')+'</div>'+
+ '<span class="home-flip-icon">'+flipIcon+'</span></div>'+
+ '<div class="home-flip-face home-flip-back" inert aria-hidden="true"><div class="back-content"><h3>'+esc(rule.form||rule.title)+'</h3><p><strong>Applies to</strong><span class="applies-clamp">'+esc(applies(rule))+'</span></p>'+
+ ((rule.documents||rule.preparation)?'<p><strong>What you need ready</strong><span>'+esc(rule.documents||rule.preparation)+'</span></p>':'')+
+ (rule.lateFee?'<p><strong>Late fee</strong><span>'+esc(rule.lateFee)+'</span></p>':'')+(rule.tip?'<p><strong>Tip</strong><span>'+esc(rule.tip)+'</span></p>':'')+'</div>'+
+ '<div class="back-actions">'+portalButton(rule)+'<button type="button" class="reminder" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Add reminder</button><div class="back-links">'+link('#compliances/'+rule.id,'View details →')+'<button type="button" class="back-flip" aria-label="Flip back">'+flipIcon+'</button></div></div></div></div></article>';
+}
+function reminder(title,due){
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const icsEscape=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+ const date=due.replaceAll('-','');
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Indian Compliance Engine//Deadline//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@indian-compliance','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date,'DTEND;VALUE=DATE:'+addDays(due,1).replaceAll('-',''),'SUMMARY:'+icsEscape(title),'DESCRIPTION:Confirm the applicable due date on the official portal.','BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:Compliance deadline in two days','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const url=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='compliance-'+due+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function setupCarousel(strip,count){
-  if(!strip)return;
-  strip.querySelectorAll('.deadline-card').forEach(card=>{
-    const button=card.querySelector('.deadline-reveal-toggle');
-    button.onclick=()=>{
-      const active=card.dataset.revealed!=='true';
-      card.dataset.revealed=String(active);button.setAttribute('aria-pressed',String(active));
-      button.textContent=active?'Show date':'Days left';
-    };
-  });
+ if(!strip)return;
+ strip.querySelectorAll('.home-flip').forEach(card=>{
+  const front=card.querySelector('.home-flip-front'),back=card.querySelector('.home-flip-back');
+  const flip=()=>{const open=card.dataset.flipped!=='true';card.dataset.flipped=String(open);front.inert=open;back.inert=!open;front.setAttribute('aria-hidden',String(open));back.setAttribute('aria-hidden',String(!open));if(!open)card.focus({preventScroll:true});};
+  card.onclick=e=>{if(e.target.closest('.reminder')){const b=e.target.closest('.reminder');reminder(b.dataset.title,b.dataset.due);return;}if(e.target.closest('a')||e.target.closest('button:not(.back-flip)'))return;flip();};
+  card.onkeydown=e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip();}};
+ });
+ if(count<2)return;
+ const controls=document.createElement('div');controls.className='carousel-controls';
+ controls.innerHTML='<button type="button" aria-label="Previous card">←</button><button type="button" aria-label="Next card">→</button>';
+ strip.before(controls);
+ const [prev,next]=controls.children;
+ const step=direction=>strip.scrollBy({left:direction*((strip.firstElementChild?.offsetWidth||280)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ const update=()=>{controls.hidden=strip.scrollWidth<=strip.clientWidth+4;};
+ const observer=new ResizeObserver(update);observer.observe(strip);update();
+ const prior=stopCarousel;stopCarousel=()=>{prior();observer.disconnect();};
+}
+function homeOverview(list,today){
+ const next=list[0],days=Array.from({length:8},(_,i)=>addDays(today,i));
+ return '<div class="home-overview"><div class="next-due"><small>Next due</small>'+(next?'<strong>'+esc(next.rule.form||next.rule.title)+'</strong><span>'+esc(fmt(next.due))+' · '+esc(dueText(next,today))+'</span>':'<strong>No covered deadlines in this window</strong>')+'</div><div class="week-strip" aria-label="Today and next seven days">'+days.map(day=>'<div class="week-day'+(day===today?' today':'')+'" aria-label="'+esc(fmt(day)+(list.some(x=>x.due===day)?', deadline':'') )+'"><small>'+esc(new Intl.DateTimeFormat('en-IN',{weekday:'short',timeZone:'UTC'}).format(new Date(day)))+'</small><strong>'+Number(day.slice(-2))+'</strong><span class="week-dot'+(list.some(x=>x.due===day)?' has-deadline':'')+'" aria-hidden="true"></span></div>').join('')+'</div></div>';
 }
 function home(today) {
   const end=addDays(today,7);
@@ -154,7 +174,7 @@ function home(today) {
     '<p class="hero-dates">'+fmt(today)+' – '+fmt(end)+'</p><p class="hero-copy">Your statutory obligations, in one place.</p><a class="primary-cta" href="#compliances">Explore compliances <span aria-hidden="true">→</span></a></div>'+
 
     '<section id="home-dates"><div class="section-head"><h2>Upcoming common compliances</h2>'+link('#compliances','View directory')+'</div>'+
-    (common.length?'<div class="deadline-strip" id="common" role="region" aria-label="Upcoming common compliance cards" tabindex="0">'+common.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No dates for covered common rules in this window.'))+'</section>'+
+    homeOverview([...list,...local].sort(compare),today)+(common.length?'<div class="deadline-strip" id="common" role="region" aria-label="Upcoming common compliance cards" tabindex="0">'+common.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No dates for covered common rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+
     (special.length?'<div class="deadline-strip" id="special" role="region" aria-label="Specialised deadline cards" tabindex="0">'+
       special.map(item=>deadlineCard(item,today)).join('')+
@@ -180,7 +200,7 @@ function compliances(today, target) {
     '<label><span id="state-label">State or UT</span><select name="state" aria-labelledby="state-label"><option value="">Any</option><option value="central">Central only</option>'+states.map(option).join('')+'</select></label></div>'+
     '<div class="tools"><button>Apply</button><button type="reset">Reset</button><label><input name="all" type="checkbox"> Show full directory</label></div></form>'+
     '<p class="muted">Matching industries, entity or state add records. Central only excludes state records. Search checks the full supported directory.</p>'+
-    '<p id="count" role="status"></p><p id="filter-coverage" class="muted"></p><div id="results"></div>'+categoryAccordion();
+    '<div id="directory-chips" class="filter-chips"></div><p id="count" role="status"></p><p id="filter-coverage" class="muted"></p><div id="results"></div><p class="muted">Filters show what may apply, not a personal determination.</p>'+categoryAccordion();
   const form=main.querySelector('form'), results=main.querySelector('#results'), count=main.querySelector('#count');
   const prefs=get('directory',{})||{};
   if(!target){
@@ -193,8 +213,8 @@ function compliances(today, target) {
   accordion.addEventListener('toggle',event=>{if(event.target.open)for(const panel of accordion.querySelectorAll('details'))if(panel!==event.target)panel.open=false;},true);
   function list(){
     const values=new FormData(form);
-    const matches=directory(data.rules,{query:values.get('query'),industries:values.getAll('industry'),
-      entity:directoryEntity(values.get('entity')),state:values.get('state'),all:values.has('all')});
+    const matches=sortDirectory(directory(data.rules,{query:values.get('query'),industries:values.getAll('industry'),
+      entity:directoryEntity(values.get('entity')),state:values.get('state'),all:values.has('all')}),nextByRule);
     const state=values.get('state'),entity=values.get('entity'),industries=values.getAll('industry');
     const warnings=[];
     if(state&&state!=='central'&&!data.rules.some(r=>r.state===state))warnings.push('No verified state-specific rules for '+state+' yet; central records may still appear.');
@@ -202,9 +222,14 @@ function compliances(today, target) {
     if(companyTypes.has(entity))warnings.push('General company obligations are shown; company subtype conditions still require verification.');
     for(const industry of industries)if(!data.rules.some(r=>r.industries.includes(industry)))warnings.push('No dedicated industry records for '+industry+' yet.');
     main.querySelector('#filter-coverage').textContent=warnings.join(' ');
-    count.textContent=matches.length+' obligations';
-    results.innerHTML=matches.length?matches.map(rule=>detail(rule,today)).join(''):empty('No matching records in the supported directory.');
+    count.textContent=matches.length+(matches.length===1?' compliance':' compliances');
+    const chips=[...industries.map(x=>['industry',x,x]),...(entity?[['entity',entity,entity]]:[]),...(state?[['state',state,state==='central'?'Central only':state]]:[]),...(values.get('query')?[['query',values.get('query'),values.get('query')]]:[]),...(values.has('all')?[['all','all','Full directory']]:[])];
+    main.querySelector('#directory-chips').innerHTML=chips.map(([key,value,label])=>'<button type="button" data-filter="'+key+'" data-value="'+esc(value)+'" aria-label="Remove '+esc(label)+'">'+esc(label)+' ×</button>').join('');
+    results.innerHTML=matches.length?matches.map(rule=>directoryRow(rule,today)).join(''):'<div class="empty"><p>Nothing matches. Remove a filter and try again.</p><button type="button" id="reset-empty">Reset</button></div>';
+    results.querySelector('#reset-empty')?.addEventListener('click',()=>form.reset());
   }
+  main.querySelector('#directory-chips').onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;const k=b.dataset.filter;if(k==='industry'){for(const el of form.querySelectorAll('[name="industry"]'))if(el.value===b.dataset.value)el.checked=false;}else if(k==='all')form.elements.all.checked=false;else form.elements[k].value='';form.requestSubmit();};
+  form.elements.query.oninput=()=>list();
   form.onsubmit=event=>{event.preventDefault();const values=new FormData(form);set('directory',{industries:values.getAll('industry'),entity:values.get('entity'),state:values.get('state'),all:values.has('all')});list();};
   form.onreset=event=>{event.preventDefault();for(const el of form.querySelectorAll('[name="industry"],[name="all"]'))el.checked=false;form.elements.entity.value='';form.elements.state.value='';form.elements.query.value='';form.querySelector('#industry-query').value='';set('directory',{});form.querySelector('#industry-query').dispatchEvent(new Event('input'));list();};
   main.querySelector('#industry-query').oninput=event=>{
@@ -302,6 +327,7 @@ function events(today) {
 function updates() {
   main.innerHTML=heading('Deadline updates','Official notices about filing deadlines, payment dates and time-limit changes. Confirm applicability using the original notice.')+
     '<p class="muted">Only deadline-related notices identified from monitored sources appear here. Dates change in the calendar only after legal review. '+link('#about','Source coverage')+'</p>'+
+    '<details class="rule"><summary>Official source availability</summary>'+sourceStatus()+'<p>Source failures or unmonitored authorities can mean missing announcements. Check official portals directly: '+link('https://www.incometax.gov.in/','Income Tax')+' · '+link('https://www.gst.gov.in/','GST')+' · '+link('https://www.mca.gov.in/','MCA')+'.</p></details>'+
     '<div class="filters"><label>Search notices<input id="update-query" type="search" placeholder="Title, authority or document number"></label>'+
     '<label><span id="type-label">Document type</span><select id="update-type" aria-labelledby="type-label"><option value="">All</option>'+
     [...new Set(deadlineItems().map(item=>item.type??'Unclassified'))].sort().map(option).join('')+
@@ -324,15 +350,11 @@ function updates() {
 }
 
 function about() {
-  main.innerHTML=heading('Coverage and methodology','Independent, open-source statutory reference for India. This website is unaffiliated with government and does not provide professional advice.')+
-    '<section><h2>Coverage register</h2><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+
-    esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
-    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">RBI and SEBI feeds are connected. CBDT has three configured adapters; consult each actual status above before relying on it. GST, MCA, labour and state adapters remain pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
-    ' tracked industries, conditional on the legal filer category. The industry list is a research taxonomy. It does not estimate how many businesses file a form.</p>'+
-    '<p>Source check timestamps indicate feed retrieval. Rule details carry the separate legal verification date. Published records cover only the obligations and periods listed.</p>'+
-    '<p>'+link(repo,'Repository')+' · '+link(repo+'/issues','Report a correction')+'</p></section>'+
-    '<section><h2>Browser data</h2><p>Saved events, directory filters and theme preferences are stored locally on this browser.</p>'+
-    '<button id="clear-data" type="button">Clear local events and preferences</button><p id="clear-status" role="status"></p></section>';
+ const latest=data.rules.map(r=>r.verifiedOn).sort().at(-1);
+ main.innerHTML=heading('About','Indian Compliance Engine is an independent, open-source reference for Indian statutory deadlines. It is not a government service or professional advice.')+
+ '<section><h2>What is covered</h2><p>'+data.rules.length+' source-linked records. The catalog is still partial; unsupported obligations are not necessarily inapplicable.</p><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
+ '<section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
+ '<section><h2>Browser data</h2><p>Saved events, filters and theme stay on this device.</p><button id="clear-data" type="button">Clear local data</button><p id="clear-status" role="status"></p></section>';
   main.querySelector('#clear-data').onclick=()=>{
     try{
       localStorage.removeItem('ice:events');
@@ -348,6 +370,7 @@ function about() {
 function render(focus=false){
   stopCarousel();stopCarousel=()=>{};
   lastDay=todayIST();
+  nextByRule=nextOccurrences(data,lastDay);
   const [requested,target]=location.hash.slice(1).split('/');
   const routes={home:()=>home(lastDay),compliances:()=>compliances(lastDay,target),events:()=>events(lastDay),updates,about};
   const page=Object.hasOwn(routes,requested)?requested:'home';
@@ -372,7 +395,7 @@ try{
   const refresh=()=>{
     const page=location.hash.slice(1);
     if(!page||page==='home'||page==='main')render();
-    else if(page==='about')render();
+    else if(page==='about'||page.startsWith('compliances'))render();
   };
   let syncing=false,lastSync=0;
   async function sync(){

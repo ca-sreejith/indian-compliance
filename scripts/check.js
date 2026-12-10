@@ -24,8 +24,14 @@ for(const rule of data.rules){
     assert.ok(string(rule[key]),rule.id+': '+key);
   }
   assert.match(rule.id,/^[a-z0-9-]+$/);
+  assert.ok(string(rule.appliesTo),rule.id+': appliesTo');
+  assert.ok(rule.reviewer===null||string(rule.reviewer));
+  assert.ok(rule.reviewedOn===null||validDate(rule.reviewedOn));
+  assert.ok(rule.status!=='reviewed'||(rule.reviewer&&rule.reviewedOn));
+  assert.ok(Array.isArray(rule.related)&&unique(rule.related)&&rule.related.every(id=>id!==rule.id&&data.rules.some(r=>r.id===id)));
+  for(const key of ['lateFee','tip','preparation'])assert.ok(rule[key]===null||string(rule[key]));
   assert.ok(['common','specialised','pending'].includes(rule.classification));
-  assert.ok(['verified','pending'].includes(rule.status));
+  assert.ok(['agent-checked','reviewed','pending'].includes(rule.status));
   for(const key of ['form','state','documents','consequences','portal']) assert.ok(rule[key]===null || string(rule[key]));
   for(const key of ['effectiveFrom','retrievedOn','verifiedOn']) assert.ok(validDate(rule[key]),rule.id+': '+key);
   assert.ok(rule.retrievedOn<=rule.verifiedOn);

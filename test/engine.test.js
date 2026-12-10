@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth,deadlineNotice} from '../site/engine.js';
+import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth,deadlineNotice,nextOccurrences,sortDirectory} from '../site/engine.js';
 const data=JSON.parse(readFileSync(new URL('../site/data/rules.json',import.meta.url)));
 const audited='2026-12-05';
 const find=id=>data.rules.find(rule=>rule.id===id);
@@ -147,4 +147,13 @@ test('Gazette rules 215, 218 and 219 added dates are route-specific',()=>{
  for(const [id,due] of [['it-cert-130','2027-06-15'],['it-statement-142','2027-01-31'],['it-statement-142','2027-05-31'],['it-form137-monthly','2026-12-15'],['it-form137-march','2027-04-30']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
  assert.ok(!calendar(data,'2027-04-15','2027-04-15').some(x=>x.rule.id==='it-form137-monthly'));
  assert.ok(!calendar(data,'2026-12-01','2026-12-31').some(x=>x.rule.id==='it-gov-book-adjustment'));
+});
+
+test('directory next-date sort is chronological, with undated event and ongoing records last',()=>{
+ const next=nextOccurrences(data,'2026-12-11');
+ const rows=sortDirectory(data.rules,next);
+ const dates=rows.filter(r=>next.has(r.id)).map(r=>next.get(r.id).due);
+ assert.deepEqual(dates,[...dates].sort());
+ assert.equal(rows.at(-1).formula.kind,'continuous');
+ assert.ok(data.rules.every(r=>r.status==='agent-checked'&&r.reviewer===null&&r.appliesTo));
 });
