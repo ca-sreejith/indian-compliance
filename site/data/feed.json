@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
-      "lastSuccess": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
+      "lastSuccess": "2026-12-10T19:30:32.350Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
-      "lastSuccess": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
+      "lastSuccess": "2026-12-10T19:30:32.350Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
-      "lastSuccess": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
+      "lastSuccess": "2026-12-10T19:30:32.350Z",
       "error": "6 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 1
+      "failureCount": 2
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 1
+      "failureCount": 2
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-10T19:20:03.630Z",
+      "lastAttempt": "2026-12-10T19:30:32.350Z",
       "lastSuccess": null,
       "error": "HTTP 403",
-      "failureCount": 1
+      "failureCount": 2
     }
   ],
   "items": [
