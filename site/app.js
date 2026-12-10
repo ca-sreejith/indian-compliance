@@ -110,7 +110,7 @@ function updateCards(items) {
   return items.length ? '<div class="grid">'+items.map(item=>'<article class="panel"><small>'+esc(item.authority)+
     ' · '+fmt(item.date)+' · '+esc(item.type ?? 'Unclassified')+'</small><h3>'+link(item.url,item.title)+'</h3>'+
     (item.number ? '<p>'+esc(item.number)+'</p>' : '')+
-    (item.candidate ? '<p class="muted">'+esc(item.candidate)+' · Awaiting legal review</p>' : '')+
+    (item.candidate ? '<p class="muted">'+esc(item.candidate)+' · Awaiting legal review</p><p><a href="'+repo+'/issues?q='+encodeURIComponent('"Deadline review: '+item.id+'"')+'">Find legal review record</a></p>' : '')+
     '<small>Retrieved '+esc(itm(item.retrievedAt))+(item.corrections.length ? ' · '+item.corrections.length+' metadata correction(s)' : '')+'</small>'+
     (item.corrections.length ? '<details><summary>Correction history</summary><ul>'+item.corrections.map(change=>
       '<li>'+esc(change.title)+' · '+fmt(change.date)+' · seen '+esc(itm(change.replacedAt))+'</li>').join('')+'</ul></details>' : '')+
@@ -344,7 +344,7 @@ function about() {
   main.innerHTML=heading('Coverage and methodology','Independent, open-source statutory reference for India. This website is unaffiliated with government and does not provide professional advice.')+
     '<section><h2>Coverage register</h2><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+
     esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
-    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">Only RBI and SEBI feeds are connected at present. CBDT, GST, MCA, labour and state source adapters are pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
+    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">RBI and SEBI feeds are connected. CBDT has three configured adapters; consult each actual status above before relying on it. GST, MCA, labour and state adapters remain pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
     ' tracked industries, conditional on the legal filer category. The industry list is a research taxonomy. It does not estimate how many businesses file a form.</p>'+
     '<p>Source check timestamps indicate feed retrieval. Rule details carry the separate legal verification date. Published records cover only the obligations and periods listed.</p>'+
     '<p>'+link(repo,'Repository')+' · '+link(repo+'/issues','Report a correction')+'</p></section>'+

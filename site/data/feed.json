@@ -24,6 +24,30 @@
       "lastSuccess": "2026-12-10T06:19:58.943Z",
       "error": "7 entries could not be verified and were withheld.",
       "failureCount": 0
+    },
+    {
+      "id": "cbdt-circulars",
+      "label": "CBDT circulars",
+      "lastAttempt": null,
+      "lastSuccess": null,
+      "error": null,
+      "failureCount": 0
+    },
+    {
+      "id": "cbdt-notifications",
+      "label": "CBDT notifications",
+      "lastAttempt": null,
+      "lastSuccess": null,
+      "error": null,
+      "failureCount": 0
+    },
+    {
+      "id": "cbdt-press",
+      "label": "Income Tax Department press releases",
+      "lastAttempt": null,
+      "lastSuccess": null,
+      "error": null,
+      "failureCount": 0
     }
   ],
   "items": [
