@@ -46,12 +46,16 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
       const year = Number(month.slice(0, 4));
       const next = new Date(month + '-01');
       next.setUTCMonth(next.getUTCMonth() + 1);
-      if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,addDays(iso(next),formula.day - 1));
+      if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,formula.offsetDays!==undefined?addDays(addDays(iso(next),-1),formula.offsetDays):addDays(iso(next),formula.day - 1));
       if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
-        emit(year+'-Q'+monthNumber/3,addDays(iso(next),formula.day - 1));
+        const dueMonth=new Date(next);
+        if(monthNumber===3 && formula.marchOffsetMonths) dueMonth.setUTCMonth(dueMonth.getUTCMonth()+formula.marchOffsetMonths-1);
+        const afterDueMonth=new Date(dueMonth);afterDueMonth.setUTCMonth(afterDueMonth.getUTCMonth()+1);
+        const dueDay=Math.min(formula.day,new Date(+afterDueMonth-day).getUTCDate());
+        emit(year+'-Q'+monthNumber/3,addDays(iso(dueMonth),dueDay - 1));
       }
       if (formula.kind === 'annual' && monthNumber === formula.anchorMonth) {
-        const period = formula.basis === 'financial-year' ? 'FY '+(year-1)+'–'+year : String(year);
+        const period = ['financial-year','tax-year'].includes(formula.basis) ? (formula.basis==='tax-year'?'TY ':'FY ')+(year-1)+'–'+year : String(year);
         const due = formula.offsetDays === undefined ?
           year+'-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0') :
           addDays(addDays(iso(next),-1),formula.offsetDays);
@@ -94,9 +98,9 @@ export function directory(rules, {query = '', industries = [], entity = '', stat
 }
 
 export function feedHealth(source, now = new Date()) {
-  if (source.error) return 'Failed';
+  if (source.error && !(source.failureCount===0 && source.lastSuccess)) return 'Failed';
   if (!source.lastSuccess) return 'Awaiting first check';
-  return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : 'Current';
+  return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : source.error ? 'Partial · entries withheld' : 'Current';
 }
 
 // Conservative title-based selection. A matching notice is not a verified amendment.

@@ -695,7 +695,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -740,7 +741,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -785,7 +787,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -1111,6 +1114,1104 @@
       "registrations": [
         "GST reconciliation applicable"
       ]
+    },
+    {
+      "id": "it-statement-138",
+      "title": "Form 138 · salary and specified senior-citizen deduction statement",
+      "form": "Form 138",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Section 392 other than subsection (7), and section 393(1) table serial 8(iii). Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement138Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form138-um"
+      ],
+      "scope": "it-statement-138",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 138 filer"
+      ]
+    },
+    {
+      "id": "it-statement-140",
+      "title": "Form 140 · other applicable TDS statement",
+      "form": "Form 140",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Sections 392(7), 393(1) except table serial 8(iii), and 393(3), for deductees other than the persons listed in rule 219(1) table row 2. Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement140Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form140-um"
+      ],
+      "scope": "it-statement-140",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 140 filer"
+      ]
+    },
+    {
+      "id": "it-statement-143",
+      "title": "Form 143 · TCS statement",
+      "form": "Form 143",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Collections under section 394(1). Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement143Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/from143-um"
+      ],
+      "scope": "it-statement-143",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 143 filer"
+      ]
+    },
+    {
+      "id": "it-statement-144",
+      "title": "Form 144 · nonresident and RNOR TDS statement",
+      "form": "Form 144",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Sections 392(7), 393(2) and 393(3), for nonresident individuals or other noncompany persons, foreign companies or resident but not ordinarily resident deductees as specified in rule 219(1) table row 2. Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement144Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form144-um"
+      ],
+      "scope": "it-statement-144",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 144 filer"
+      ]
+    },
+    {
+      "id": "gst-gstr-4",
+      "title": "GSTR-4 · Annual composition return",
+      "form": "GSTR-4",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "CGST Rule 62(1), Notification 12/2024–Central Tax, paragraph 13",
+      "purpose": "File the annual composition return.",
+      "conditions": "Registered persons required to file GSTR-4. Standard June deadline applies from FY 2024–25; this engine record begins FY 2026–27. Confirm composition status, part-year applicability and notified relief.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 6,
+        "dueDay": 30
+      },
+      "requires": {
+        "gstComposition": true
+      },
+      "sources": [
+        "https://gstcouncil.gov.in/sites/default/files/2024-09/central-tax-12-2024-11072024.pdf#page=5"
+      ],
+      "scope": "gst-gstr-4",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST composition"
+      ]
+    },
+    {
+      "id": "gst-pmt-06-qrmp",
+      "title": "PMT-06 · QRMP monthly deposit",
+      "form": "PMT-06",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Circular 143/13/2020-GST, paragraphs 6.1–6.3",
+      "purpose": "Deposit tax due for the first or second month of the quarter.",
+      "conditions": "QRMP filers only. Use the applicable fixed-sum or self-assessment method. No separate deposit where liability is nil or sufficient ledger balance is available under the applicable rules. Third month is settled with GSTR-3B.",
+      "formula": {
+        "kind": "monthly",
+        "day": 25,
+        "months": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11
+        ]
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "qrmpDepositRequired": true
+      },
+      "sources": [
+        "https://gstcouncil.gov.in/sites/default/files/2024-06/circular_refund_143_11_2020.pdf#page=4"
+      ],
+      "scope": "gst-pmt-06-qrmp",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional payment may apply across industries under QRMP.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable challan, liability and ledger records.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "llp-form-8",
+      "title": "Form 8 · LLP statement of account and solvency",
+      "form": "Form 8",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008",
+      "reference": "LLP Act section 34(2) and (3), LLP Rules rule 24; MCA Form 8 instruction kit, Part IV",
+      "purpose": "File annual statement of account and solvency.",
+      "conditions": "LLP with financial year ending 31 March. Standard deadline is 30 days after 30 September. Confirm first financial year and notified relief; signing and certification depend on circumstances.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 10,
+        "dueDay": 30
+      },
+      "requires": {
+        "entity": "LLP",
+        "financialYearCloses": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP%20Form%20No.%208.pdf"
+      ],
+      "scope": "llp-form-8",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Limited to the LLP entity category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Statement of account and solvency and applicable signatures/certification.",
+      "portal": "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "LLP"
+      ]
+    },
+    {
+      "id": "it-return-other",
+      "title": "Income return · other assessees",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 263(1)(c), table row 4 as amended by Finance Act, 2026",
+      "purpose": "File the original income return for the relevant tax year.",
+      "conditions": "Required filers under section 263(1)(a) outside table rows 1–3, including ordinary salaried filers where applicable. The standard statutory date is for tax years beginning on or after 1 April 2026, not AY 2026–27 under the old Act. Check official relief and any subsequent amendment.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 7,
+        "dueDay": 31
+      },
+      "requires": {
+        "returnRequired": true,
+        "returnDeadlineCategory": "other"
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-return-other",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Income computation and applicable return, tax credits and supporting records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Income return"
+      ]
+    },
+    {
+      "id": "it-return-business",
+      "title": "Income return · non-audit business and partners",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 263(1)(c), table row 3 as amended by Finance Act, 2026",
+      "purpose": "File the original income return for the relevant tax year.",
+      "conditions": "Business/profession income not requiring audit under this or another law, or partner of non-audit firm or spouse to whom section 10 applies; section 172 does not apply. The standard statutory date is for tax years beginning on or after 1 April 2026, not AY 2026–27 under the old Act. Check official relief and any subsequent amendment.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 8,
+        "dueDay": 31
+      },
+      "requires": {
+        "returnRequired": true,
+        "returnDeadlineCategory": "non-audit-business"
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-return-business",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Income computation and applicable return, tax credits and supporting records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Income return"
+      ]
+    },
+    {
+      "id": "it-return-audit",
+      "title": "Income return · companies and audit cases",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 263(1)(c), table row 2 as amended by Finance Act, 2026",
+      "purpose": "File the original income return for the relevant tax year.",
+      "conditions": "Companies, persons whose accounts require audit under this or another law, or partners of audited firms or qualifying spouses; section 172 does not apply. The standard statutory date is for tax years beginning on or after 1 April 2026, not AY 2026–27 under the old Act. Check official relief and any subsequent amendment.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 10,
+        "dueDay": 31
+      },
+      "requires": {
+        "returnRequired": true,
+        "returnDeadlineCategory": "audit-or-company"
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-return-audit",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Income computation and applicable return, tax credits and supporting records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Income return"
+      ]
+    },
+    {
+      "id": "it-return-tp",
+      "title": "Income return · transfer-pricing cases",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 263(1)(c), table row 1 as amended by Finance Act, 2026",
+      "purpose": "File the original income return for the relevant tax year.",
+      "conditions": "Section 172 applies, including covered partners or qualifying spouses. The standard statutory date is for tax years beginning on or after 1 April 2026, not AY 2026–27 under the old Act. Check official relief and any subsequent amendment.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 11,
+        "dueDay": 30
+      },
+      "requires": {
+        "returnRequired": true,
+        "returnDeadlineCategory": "section-172"
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-return-tp",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Income computation and applicable return, tax credits and supporting records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Income return"
+      ]
+    },
+    {
+      "id": "it-audit-ordinary",
+      "title": "Form 26 · tax audit (ordinary case)",
+      "form": "Form 26",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 63; Income-tax Rules, 2026, rule 47",
+      "purpose": "Furnish tax audit report and prescribed particulars.",
+      "conditions": "Only where section 63 tax audit is required. Standard deadline one month before applicable original return deadline; not every company or person subject to audit under another law requires a section 63 audit. Check official relief.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 9,
+        "dueDay": 30
+      },
+      "requires": {
+        "section63AuditRequired": true,
+        "returnDeadlineCategory": "audit-or-company"
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms?mobile-app=1",
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-audit-ordinary",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Books, financial statements and signed tax audit report.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Section 63 audit"
+      ]
+    },
+    {
+      "id": "it-audit-tp",
+      "title": "Form 26 · tax audit (section 172 case)",
+      "form": "Form 26",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Act, 2025, section 63; Income-tax Rules, 2026, rule 47",
+      "purpose": "Furnish tax audit report and prescribed particulars.",
+      "conditions": "Only where section 63 tax audit is required. Standard deadline one month before applicable original return deadline; not every company or person subject to audit under another law requires a section 63 audit. Check official relief.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 10,
+        "dueDay": 31
+      },
+      "requires": {
+        "section63AuditRequired": true,
+        "returnDeadlineCategory": "section-172"
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms?mobile-app=1",
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-audit-tp",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Return filing may apply across all industries; the deadline depends on the mutually exclusive statutory category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Books, financial statements and signed tax audit report.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Section 63 audit"
+      ]
+    },
+    {
+      "id": "it-form-141",
+      "title": "Form 141 · transaction-specific TDS payment and statement",
+      "form": "Form 141",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026; official Form 141 FAQ 11–12",
+      "purpose": "Pay and report TDS using the applicable challan-cum-statement schedule.",
+      "conditions": "Specified rent, property, contractor/professional and VDA transactions under section 393(1); Schedule E also applies from 1 October 2026 to specified nonresident property sellers and resident individual/HUF buyers under section 393(2). Payment within 30 days of deduction month end, together with the statement; confirm schedule eligibility and relief. Earlier of payment and filing constraints must be observed.",
+      "formula": {
+        "kind": "monthly",
+        "day": 30,
+        "offsetDays": 30
+      },
+      "requires": {
+        "form141Required": true
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-3932"
+      ],
+      "scope": "it-form-141",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Ordinary withholding obligations may apply across the tracked industries; not every person must deduct or collect tax.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "PAN and transaction records; applicable Form 141 schedule.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 141 eligible transactions"
+      ]
+    },
+    {
+      "id": "mca-aoc-4",
+      "title": "File adopted annual financial statements",
+      "form": "AOC-4 (applicable variant)",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act, 2013, section 137(1)",
+      "purpose": "File the applicable annual document with the Registrar.",
+      "conditions": "Ordinary company with financial statements adopted at actual AGM, excluding OPC and Producer Companies and other separately prescribed routes. Unadopted statements, no-AGM and adjourned-meeting routes are excluded.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Annual general meeting held",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "ordinaryAdoptedFinancialStatementRoute": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/pdf/CompaniesAct2013.pdf#page=95",
+        "https://www.mca.gov.in/content/mca/global/en/help-faq/annual-filing.html"
+      ],
+      "scope": "mca-aoc-4",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Applicable company annual filings calculated only from the actual event and confirmed route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Adopted financial statements, auditor report and applicable attachments.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Company"
+      ]
+    },
+    {
+      "id": "mca-mgt-7",
+      "title": "File annual return",
+      "form": "MGT-7 / MGT-7A as applicable",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act, 2013, section 92(4)",
+      "purpose": "File the applicable annual document with the Registrar.",
+      "conditions": "Company whose AGM was actually held and for which the normal AGM-based filing route applies. Confirm form variant, statutory exceptions and any notified relief. No-AGM route excluded.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Annual general meeting held",
+        "days": 60
+      },
+      "requires": {
+        "entity": "Company",
+        "ordinaryAnnualReturnRoute": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/pdf/CompaniesAct2013.pdf#page=70",
+        "https://www.mca.gov.in/content/mca/global/en/help-faq/annual-filing.html"
+      ],
+      "scope": "mca-mgt-7",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Applicable company annual filings calculated only from the actual event and confirmed route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Annual return information and applicable certification.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Company"
+      ]
+    },
+    {
+      "id": "gst-gstr-5a",
+      "title": "GSTR-5A · OIDAR monthly return",
+      "form": "GSTR-5A",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "CGST Rules, rule 64; GSTN Welcome Kit, p. 21",
+      "purpose": "Report applicable cross-border OIDAR supplies and pay tax.",
+      "conditions": "Only persons located outside India required to file GSTR-5A for supplies to non-taxable online recipients in India; confirm current registration category and relief. Other categories and special routes not represented.",
+      "formula": {
+        "kind": "monthly",
+        "day": 20
+      },
+      "requires": {
+        "gstr5aRequired": true
+      },
+      "sources": [
+        "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf#page=21"
+      ],
+      "scope": "gst-gstr-5a",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Specific cross-border registration category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable supply and tax records.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST GSTR-5A"
+      ]
+    },
+    {
+      "id": "mca-pas3-private",
+      "title": "PAS-3 · private placement return of allotment",
+      "form": "PAS-3",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(8); Companies (Prospectus and Allotment of Securities) Rules, rule 14(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Actual securities allotment under section 42 only. General allotment and separately regulated routes are outside this record. Check applicable relief and form requirements.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement allotment",
+        "days": 15
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46",
+        "https://www.mca.gov.in/Ministry/pdf/RuleProspectusSecurities07_08082018.pdf#page=9"
+      ],
+      "scope": "mca-pas3-private",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Allottee list and applicable PAS-3 attachments.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-private-allot",
+      "title": "Private placement · allot securities",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Actual receipt of application money under section 42; allot within 60 days. If allotment is not made within that period, separate refund requirements apply.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement application money received",
+        "days": 60
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46"
+      ],
+      "scope": "mca-private-allot",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Receipt and allotment records.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "mca-private-refund",
+      "title": "Private placement · refund if allotment not made",
+      "form": null,
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies Act section 42(6)",
+      "purpose": "Meet the specified statutory filing or allotment deadline.",
+      "conditions": "Only if the company was unable to allot within 60 days of receiving application money. Repay within the following 15 days; confirm the factual failure to allot and any applicable relief.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Private placement application money received",
+        "days": 75
+      },
+      "requires": {
+        "entity": "Company",
+        "section42PrivatePlacement": true,
+        "notAllottedWithin60Days": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf?v=20260616044204#page=46"
+      ],
+      "scope": "mca-private-refund",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Event-specific obligation, calculated only from supplied facts and applicable statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Application money receipt, allotment status and repayment records.",
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": []
+    },
+    {
+      "id": "it-cert-130",
+      "title": "Form 130 · annual TDS certificate",
+      "form": "Form 130",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 215(1), table row 1",
+      "purpose": "Issue the applicable annual withholding certificate to the recipient.",
+      "conditions": "Deduction/payment under section 392 (other than subsection 7) and section 393(1) table serial 8(iii). Furnish by 15 June after the tax year; check notified relief and multiple-employer rules.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 6,
+        "dueDay": 15
+      },
+      "requires": {
+        "certificate130Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=159",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=160"
+      ],
+      "scope": "it-cert-130",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Generated and downloaded certificate and underlying withholding records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 130 applicable"
+      ]
+    },
+    {
+      "id": "it-statement-142",
+      "title": "Form 142 · specified VDA exchange statement",
+      "form": "Form 142",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(2)–(4)",
+      "purpose": "Report qualifying VDA transactions where an exchange has agreed to pay tax as an alternative to buyer deduction.",
+      "conditions": "Only exchanges covered by the guidelines under section 400(2) read with section 393(1) table serial 8(vi) that have agreed to pay tax on transfers of VDA owned by them. Not every exchange or VDA investor.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement142Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163"
+      ],
+      "scope": "it-statement-142",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Specific exchange reporting route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Relevant exchange transaction and tax records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 142 applicable"
+      ]
+    },
+    {
+      "id": "it-form137-monthly",
+      "title": "Form 137 · government book-adjustment statement",
+      "form": "Form 137",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(5)–(6)",
+      "purpose": "Submit statement of government tax credited without challan.",
+      "conditions": "Responsible PAO, DDO, DTO or other specified officer for government book-adjustment payments. Other than March, furnish within 15 days after relevant month end.",
+      "formula": {
+        "kind": "monthly",
+        "day": 15,
+        "months": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "requires": {
+        "governmentForm137Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162"
+      ],
+      "scope": "it-form137-monthly",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment and AIN records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 137 applicable"
+      ]
+    },
+    {
+      "id": "it-form137-march",
+      "title": "Form 137 · March government book-adjustment statement",
+      "form": "Form 137",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(5)–(6)",
+      "purpose": "Submit statement of government tax credited without challan.",
+      "conditions": "Responsible officer for government book-adjustment payments for March only; standard deadline 30 April.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 4,
+        "dueDay": 30
+      },
+      "requires": {
+        "governmentForm137Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162"
+      ],
+      "scope": "it-form137-march",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment and AIN records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 137 applicable"
+      ]
+    },
+    {
+      "id": "it-gov-book-adjustment",
+      "title": "Government withholding · same-day credit without challan",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(1)(a)",
+      "purpose": "Credit government withholding to Central Government on the day of the deduction or collection when no challan is produced.",
+      "conditions": "Government office using the no-challan book-adjustment route. Same-day duty, not a universal recurring monthly date; separate Form 137 reporting applies to responsible officers.",
+      "formula": {
+        "kind": "continuous"
+      },
+      "requires": {
+        "governmentWithholdingWithoutChallan": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=161"
+      ],
+      "scope": "it-gov-book-adjustment",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Government no-challan route"
+      ]
     }
   ],
   "amendments": [
@@ -1200,19 +2301,19 @@
       "GST",
       "Central",
       "Partial",
-      "Regular monthly and QRMP returns; GSTR-6, 7, 8, CMP-08, GSTR-9 and GSTR-9C. Five historical extensions. Special categories, additional forms and relief history remain pending."
+      "Regular/QRMP returns, GSTR-6/7/8/9/9C, CMP-08, GSTR-4 and conditional PMT-06. Five historical extensions; special forms and relief history pending. GSTR-5A for covered OIDAR suppliers added."
     ],
     [
       "Companies Act / MCA",
       "Central",
       "Partial",
-      "Registered office and board appointment of first auditor. Filing variants, exceptions and remaining forms pending."
+      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added."
     ],
     [
       "LLP",
       "Central",
       "Partial",
-      "Form 11 annual filing. Check the first financial year. Form 8 and other filings pending."
+      "Forms 8 and 11 standard annual deadlines; first-year scope, event forms and relief history pending."
     ],
     [
       "DGFT",
@@ -1236,7 +2337,7 @@
       "Income Tax / CBDT",
       "Central",
       "Partial",
-      "Income-tax Act, 2025: ordinary TDS/TCS payment including March exception, government challan payments and advance tax instalments. Returns, certificates, special withholding cases and detailed transition rules pending."
+      "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending. Form 130 annual certificate, VDA exchange Form 142, government Form 137 and same-day credit added. Forms 131–133 and special routes remain open."
     ],
     [
       "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",

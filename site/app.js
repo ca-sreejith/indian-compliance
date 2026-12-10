@@ -73,8 +73,9 @@ function amendmentHistory(rule) {
 function formulaText(rule) {
   const formula = rule.formula;
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
+  if(formula.kind==='monthly'&&formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after month end';
   if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month'+(formula.months?' (for specified months only)':'');
-  if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end';
+  if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end'+(formula.marchOffsetMonths===2?' (March quarter: '+formula.day+' May)':'');
   if(formula.kind==='annual'){
     if(formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after financial year end';
     const date = new Date(Date.UTC(2024,formula.dueMonth-1,formula.dueDay));
@@ -109,7 +110,7 @@ function updateCards(items) {
   return items.length ? '<div class="grid">'+items.map(item=>'<article class="panel"><small>'+esc(item.authority)+
     ' · '+fmt(item.date)+' · '+esc(item.type ?? 'Unclassified')+'</small><h3>'+link(item.url,item.title)+'</h3>'+
     (item.number ? '<p>'+esc(item.number)+'</p>' : '')+
-    (item.candidate ? '<p class="muted">'+esc(item.candidate)+' · Awaiting legal review</p>' : '')+
+    (item.candidate ? '<p class="muted">'+esc(item.candidate)+' · Awaiting legal review</p><p><a href="'+repo+'/issues?q='+encodeURIComponent('"Deadline review: '+item.id+'"')+'">Find legal review record</a></p>' : '')+
     '<small>Retrieved '+esc(itm(item.retrievedAt))+(item.corrections.length ? ' · '+item.corrections.length+' metadata correction(s)' : '')+'</small>'+
     (item.corrections.length ? '<details><summary>Correction history</summary><ul>'+item.corrections.map(change=>
       '<li>'+esc(change.title)+' · '+fmt(change.date)+' · seen '+esc(itm(change.replacedAt))+'</li>').join('')+'</ul></details>' : '')+
@@ -138,13 +139,15 @@ function setupCarousel(strip,count){
       button.setAttribute('aria-label',(flipped?'Show deadline for ':'Show applicability for ')+card.querySelector('.flip-back h3').textContent);
     };
   });
-  if(count<=3)return;
+  if(count<=1)return;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const buttons=document.createElement('div');buttons.className='carousel-controls';
   buttons.innerHTML='<button type="button" aria-controls="special">← Previous card</button><button type="button" aria-controls="special">Next card →</button><button type="button" aria-controls="special" aria-pressed="false">Pause scrolling</button>';
   strip.before(buttons);
   const [previous,next,pause]=buttons.children;
-  let paused=motion.matches;
+  let paused=motion.matches||count<=3;
+  const refreshOverflow=()=>{buttons.hidden=strip.scrollWidth<=strip.clientWidth+4;};
+  const observer=new ResizeObserver(refreshOverflow);observer.observe(strip);refreshOverflow();
   const updatePause=()=>{pause.textContent=paused?'Resume scrolling':'Pause scrolling';pause.setAttribute('aria-pressed',String(paused));};
   const step=direction=>{const distance=strip.firstElementChild.getBoundingClientRect().width+12;
     if(direction>0&&strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4)strip.scrollTo({left:0,behavior:motion.matches?'instant':'smooth'});
@@ -154,8 +157,8 @@ function setupCarousel(strip,count){
   pause.onclick=()=>{paused=!paused;updatePause();};
   const onMotion=()=>{if(motion.matches){paused=true;updatePause();}};
   motion.addEventListener('change',onMotion);updatePause();
-  const timer=setInterval(()=>{if(!paused&&!motion.matches&&!document.hidden&&!strip.matches(':hover')&&!strip.contains(document.activeElement)&&!buttons.contains(document.activeElement)&&!strip.querySelector('[data-flipped="true"]'))step(1);},7000);
-  stopCarousel=()=>{clearInterval(timer);motion.removeEventListener('change',onMotion);};
+  const timer=setInterval(()=>{if(!paused&&!buttons.hidden&&!motion.matches&&!document.hidden&&!strip.matches(':hover')&&!strip.contains(document.activeElement)&&!buttons.contains(document.activeElement)&&!strip.querySelector('[data-flipped="true"]'))step(1);},7000);
+  stopCarousel=()=>{clearInterval(timer);observer.disconnect();motion.removeEventListener('change',onMotion);};
 }
 function home(today) {
   const end=addDays(today,7);
@@ -230,7 +233,7 @@ function compliances(today, target) {
 }
 
 function events(today) {
-  const triggers=['Company registration','Establishment starts work','Director appointment or resignation','Office change','Share allotment','Hiring','Crossing a threshold','Starting to import or export','Property purchase','Foreign investment','Business closure'];
+  const triggers=['Company registration','Establishment starts work','Annual general meeting held','Private placement allotment','Private placement application money received','Director appointment or resignation','Office change','Share allotment','Hiring','Crossing a threshold','Starting to import or export','Property purchase','Foreign investment','Business closure'];
   main.innerHTML=heading('Event-based deadlines','Check deadlines tied to an actual event. Saved dates stay in this browser.')+
     '<form class="panel"><div class="filters"><label><span id="event-label">Event</span><select aria-labelledby="event-label" name="trigger" required><option value="">Choose an event</option>'+
     triggers.map(value=>'<option value="'+esc(value)+'">'+esc(value)+(data.rules.some(rule=>rule.formula.trigger===value)?'':' — coverage pending')+'</option>').join('')+'</select></label><label>Actual date<input name="date" type="date" required min="1900-01-01" max="'+today+
@@ -238,12 +241,12 @@ function events(today) {
     '</select></label><label><span id="location-label">Location</span><select aria-labelledby="location-label" name="state"><option value="">Unknown</option><option>Kerala</option><option>Outside Kerala</option></select></label>'+
     '<label data-fact="Company registration"><span id="government-label">Government owned or controlled?</span><select aria-labelledby="government-label" name="governmentControlled"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
     '<label data-fact="Establishment starts work"><span id="shop-label">Covered under Kerala Shops Act?</span><select aria-labelledby="shop-label" name="coveredKeralaShop"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
-    '</div><div class="tools"><button>Calculate deadlines</button><button type="reset">Clear form</button></div><p id="event-coverage" class="muted" role="status"></p></form>'+
+    '<label data-fact="Annual general meeting held">Ordinary adopted financial statement route? (not OPC or Producer Company)<select name="ordinaryAdoptedFinancialStatementRoute"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '<label data-fact="Annual general meeting held">Ordinary annual return route?<select name="ordinaryAnnualReturnRoute"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '<label data-fact="Private placement allotment|Private placement application money received">Section 42 private placement?<select name="section42PrivatePlacement"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '<label data-fact="Private placement application money received">Not allotted within 60 days? (confirm only after that period)<select name="notAllottedWithin60Days"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '</div><div class="tools"><button>Calculate deadlines</button><button type="reset">Clear form</button></div><p id="event-coverage" class="muted" role="status"></p></form>'+
     '<div id="event-results" aria-live="polite"></div><section><h2>Saved events</h2><div id="saved"></div></section>';
   const form=main.querySelector('form'), output=main.querySelector('#event-results'), records=main.querySelector('#saved');
   let editing=null;
   function fields(){
-    for(const field of form.querySelectorAll('[data-fact]')) field.hidden=field.dataset.fact!==form.elements.trigger.value;
+    for(const field of form.querySelectorAll('[data-fact]')) field.hidden=!field.dataset.fact.split('|').includes(form.elements.trigger.value);
     const supported=data.rules.some(rule=>rule.formula.trigger===form.elements.trigger.value);
     main.querySelector('#event-coverage').textContent=form.elements.trigger.value&&!supported?'This event is not implemented yet. No statutory deadline can be calculated.':'';
     form.querySelector('button:not([type])').disabled=Boolean(form.elements.trigger.value)&&!supported;
@@ -264,10 +267,10 @@ function events(today) {
   form.onsubmit=event=>{
     event.preventDefault();
     const values=new FormData(form);
-    const bool=key=>values.get(key)===''?null:values.get(key)==='true';
+    const bool=key=>{const v=values.get(key);return v===''||v===null?null:v==='true';};
     const record={id:editing??crypto.randomUUID(),trigger:values.get('trigger'),date:values.get('date'),facts:{
       entity:values.get('entity')||null,state:values.get('state')||null,
-      governmentControlled:bool('governmentControlled'),coveredKeralaShop:bool('coveredKeralaShop')
+      governmentControlled:bool('governmentControlled'),coveredKeralaShop:bool('coveredKeralaShop'),ordinaryAdoptedFinancialStatementRoute:bool('ordinaryAdoptedFinancialStatementRoute'),ordinaryAnnualReturnRoute:bool('ordinaryAnnualReturnRoute'),section42PrivatePlacement:bool('section42PrivatePlacement'),notAllottedWithin60Days:bool('notAllottedWithin60Days')
     }};
     const matches=eventResults(data,record,today);
     output.innerHTML=matches.length?matches.map(result=>'<article class="row"><div><h3>'+
@@ -341,7 +344,7 @@ function about() {
   main.innerHTML=heading('Coverage and methodology','Independent, open-source statutory reference for India. This website is unaffiliated with government and does not provide professional advice.')+
     '<section><h2>Coverage register</h2><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+
     esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
-    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">Only RBI and SEBI feeds are connected at present. CBDT, GST, MCA, labour and state source adapters are pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
+    '<section><h2>Government source status</h2>'+sourceStatus()+'<p class="muted">RBI and SEBI feeds are connected. CBDT has three configured adapters; consult each actual status above before relying on it. GST, MCA, labour and state adapters remain pending. A successful check is not proof that all notices are covered.</p></section><section><h2>How dates are selected</h2><p>The dashboard includes today and the next seven calendar dates in IST. The common category uses a legal applicability heuristic across more than 60% of the '+data.industries.length+
     ' tracked industries, conditional on the legal filer category. The industry list is a research taxonomy. It does not estimate how many businesses file a form.</p>'+
     '<p>Source check timestamps indicate feed retrieval. Rule details carry the separate legal verification date. Published records cover only the obligations and periods listed.</p>'+
     '<p>'+link(repo,'Repository')+' · '+link(repo+'/issues','Report a correction')+'</p></section>'+

@@ -99,3 +99,52 @@ test('deadline notices exclude routine rate changes and proposals',()=>{
  assert.ok(!deadlineNotice({title:'Liquidity Adjustment Facility - Change in rates'}));
  assert.ok(!deadlineNotice({title:'Draft proposal to extend filing deadline'}));
 });
+
+
+test('new Act quarterly statements, including March quarter in May',()=>{
+ for(const n of [138,140,143,144])for(const due of ['2026-07-31','2026-10-31','2027-01-31','2027-05-31'])assert.ok(calendar(data,due,due).some(x=>x.rule.id==='it-statement-'+n));
+ assert.ok(!calendar(data,'2027-04-30','2027-04-30').some(x=>x.rule.id.startsWith('it-statement-')));
+});
+test('new GST and LLP rules and presumptive exclusions',()=>{
+ for(const [id,due] of [['gst-gstr-4','2027-06-30'],['gst-pmt-06-qrmp','2027-02-25'],['gst-pmt-06-qrmp','2027-03-25'],['llp-form-8','2027-10-30']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
+ assert.ok(!calendar(data,'2027-04-25','2027-04-25').some(x=>x.rule.id==='gst-pmt-06-qrmp'));
+ assert.equal(applicability(find('gst-pmt-06-qrmp'),{quarterlyRegularGST:true,qrmpDepositRequired:false}),'outside-scope');
+ assert.equal(applicability(find('it-advance-6'),{advanceTaxLiable:true,presumptiveSection58SingleInstalment:true}),'outside-scope');
+ assert.equal(applicability(find('it-advance-3'),{advanceTaxLiable:true,presumptiveSection58SingleInstalment:true}),'confirmed');
+});
+test('partial extraction is not a total source failure',()=>{
+ const s={lastSuccess:'2026-12-10T06:00:00Z',failureCount:0,error:'7 entries withheld'};
+ assert.equal(feedHealth(s,new Date('2026-12-10T07:00:00Z')),'Partial · entries withheld');
+ assert.equal(feedHealth(s,new Date('2026-12-10T12:00:00Z')),'Stale');
+});
+
+
+test('new Act section 263 categories and tax year labels',()=>{
+ for(const [id,due] of [['other','2027-07-31'],['business','2027-08-31'],['audit','2027-10-31'],['tp','2027-11-30']]){const item=calendar(data,due,due).find(x=>x.rule.id==='it-return-'+id);assert.equal(item.period,'TY 2026–2027');}
+ assert.ok(!calendar(data,'2026-07-31','2026-07-31').some(x=>x.rule.id.startsWith('it-return-')));
+ for(const [id,due] of [['ordinary','2027-09-30'],['tp','2027-10-31']])assert.ok(calendar(data,due,due).some(x=>x.rule.id==='it-audit-'+id));
+});
+test('Form 141 uses 30 calendar days after month end, not 30th of next month',()=>{
+ for(const [due,period] of [['2027-03-02','2027-01'],['2027-03-30','2027-02'],['2027-04-30','2027-03']])assert.equal(calendar(data,due,due).find(x=>x.rule.id==='it-form-141').period,period);
+});
+test('AGM rules require route confirmation',()=>{
+ const event={trigger:'Annual general meeting held',date:'2026-09-30',facts:{entity:'Company'}};
+ assert.ok(eventResults(data,event).every(x=>x.item===null));
+ const confirmed=eventResults(data,{...event,facts:{entity:'Company',ordinaryAdoptedFinancialStatementRoute:true,ordinaryAnnualReturnRoute:true}});
+ assert.equal(confirmed.find(x=>x.rule.id==='mca-aoc-4').item.due,'2026-10-30');assert.equal(confirmed.find(x=>x.rule.id==='mca-mgt-7').item.due,'2026-11-29');
+});
+
+
+test('section 42 private placement routes and conditional refund',()=>{
+ const e={trigger:'Private placement application money received',date:'2026-09-01',facts:{entity:'Company',section42PrivatePlacement:true}};
+ const rows=eventResults(data,e);assert.equal(rows.find(x=>x.rule.id==='mca-private-allot').item.due,'2026-10-31');assert.equal(rows.find(x=>x.rule.id==='mca-private-refund').item,null);
+ const refund=eventResults(data,{...e,facts:{...e.facts,notAllottedWithin60Days:true}});assert.equal(refund.find(x=>x.rule.id==='mca-private-refund').item.due,'2026-11-15');
+ const pas=eventResults(data,{...e,trigger:'Private placement allotment'});assert.equal(pas.find(x=>x.rule.id==='mca-pas3-private').item.due,'2026-09-16');
+});
+
+
+test('Gazette rules 215, 218 and 219 added dates are route-specific',()=>{
+ for(const [id,due] of [['it-cert-130','2027-06-15'],['it-statement-142','2027-01-31'],['it-statement-142','2027-05-31'],['it-form137-monthly','2026-12-15'],['it-form137-march','2027-04-30']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
+ assert.ok(!calendar(data,'2027-04-15','2027-04-15').some(x=>x.rule.id==='it-form137-monthly'));
+ assert.ok(!calendar(data,'2026-12-01','2026-12-31').some(x=>x.rule.id==='it-gov-book-adjustment'));
+});

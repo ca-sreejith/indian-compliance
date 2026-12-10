@@ -61,11 +61,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for source in rbi-notifications rbi-press sebi-publications; do
+          for source in $(jq -r '.sources[].id' site/data/feed.json); do
             failures=$(jq -r --arg id "$source" '.sources[] | select(.id == $id) | .failureCount' site/data/feed.json)
             title="Official feed failure: $source"
             if [ "$failures" -ge 3 ] && [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json title --jq ".[] | select(.title == \"$title\") | .title")" ]; then
               gh issue create --title "$title" --body "Three or more consecutive checks failed. Inspect the workflow logs and source status before retrying."
+            fi
+          done
+      - name: Open deadline review records for newly identified candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only stable, validated IDs enter issue titles; no feed content executes as shell.
+          jq -r '.items[] | select(.candidate == "Possible timing change" or .candidate == "Possible waiver or fee relief") | .id' site/data/feed.json | while IFS= read -r id; do
+            case "$id" in
+              *[!a-z0-9-]*|'') continue ;;
+            esac
+            title="Deadline review: $id"
+            existing=$(gh issue list --state all --search "in:title \"$title\"" --json title --jq ".[] | select(.title == \"$title\") | .title")
+            if [ -z "$existing" ]; then
+              body=$(jq -r --arg id "$id" '.items[] | select(.id == $id) | "Official evidence: " + .url + "\n\nPublication date: " + .date + "\n\nCandidate type: " + .candidate + "\n\nReview the instrument, affected rule and period, jurisdiction, applicability, effective date and whether this is a deadline extension or only fee relief. No automatic change to calendar dates. Submit reviewed evidence and tests in a separate PR."' site/data/feed.json)
+              gh issue create --title "$title" --body "$body"
             fi
           done
   deploy:

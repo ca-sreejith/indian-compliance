@@ -1,0 +1,33 @@
+name: Read-only source integration probe
+on:
+  pull_request:
+    paths:
+      - 'scripts/sources.js'
+      - 'site/data/feed.json'
+      - '.github/workflows/source-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run monitor
+      - run: npm run check
+      - name: Verify current retrieval status (no publishing)
+        run: |
+          jq -r '.sources[] | [.id, (.lastSuccess // "never"), (.error // "ok")] | @tsv' site/data/feed.json
+          jq -e 'all(.sources[]; .failureCount == 0 and .lastSuccess != null)' site/data/feed.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: read-only-source-probe
+          path: site/data/feed.json
+          retention-days: 7

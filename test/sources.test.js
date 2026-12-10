@@ -67,3 +67,19 @@ test('SEBI adapter keeps regulatory releases and excludes enforcement and malfor
   assert.equal(result.invalid,0);
   assert.deepEqual(result.articles.map(article=>[article.id,article.type,article.date]),[['sebi-123','Circular','2026-12-04']]);
 });
+
+
+test('CBDT adapter accepts official content but rejects cross-authority and arbitrary links',()=>{
+ const cbdt=sources.find(s=>s.id==='cbdt-circulars');
+ const link='https://www.incometaxindia.gov.in/w/test-only-circular';
+ const parsed=parseFeed(rss(item('Extension of filing deadline (test-only)',link)),cbdt,time);
+ assert.equal(parsed.articles[0].authority,'Central Board of Direct Taxes');assert.match(parsed.articles[0].id,/^cbdt-[a-f0-9]{32}$/);assert.equal(parsed.articles[0].candidate,'Possible timing change');
+ assert.deepEqual(officialDocument(parsed.articles[0].url),{id:parsed.articles[0].id,url:parsed.articles[0].url});
+ assert.throws(()=>parseFeed(rss(item('Wrong authority',link)),source,time));
+ for(const url of ['https://www.incometaxindia.gov.in.evil.test/w/test-only','https://www.incometaxindia.gov.in/home','https://www.incometaxindia.gov.in/w/../home'])assert.throws(()=>officialDocument(url));
+});
+
+
+test('CBDT canonical document path includes notice-number year and punctuation',()=>{
+ for(const url of ['https://wm.incometaxindia.gov.in/w/notification-no.-47/2026-f.-no.-370142/7/2026-tpl-/-g.s.r.-228-e-','https://www.incometaxindia.gov.in/w/circular-no.-7/2026-extension-of-timelines-for-filing-of-various-reports-of-audit-and-income-tax-returns-itrs-for-the-assessment-year-2026-27']){const result=officialDocument(url);assert.ok(result.id.startsWith('cbdt-'));assert.equal(result.url,url);}
+});

@@ -478,3 +478,7 @@ form .tools button:first-child:disabled{opacity:.5}
 footer .shell{font-size:.8rem;color:var(--muted)}
 @media(max-width:650px){.shell{width:calc(100% - 1.5rem)}.hero{padding:2.1rem .25rem 1.5rem}.dashboard-summary>div{padding:.65rem .55rem;border-radius:14px}.dashboard-summary strong{font-size:1.45rem}.dashboard-summary small{font-size:.72rem}.mast nav{gap:0}.mast nav a{padding:.42rem .48rem;font-size:.78rem}.row{padding:.9rem}.section-head h2{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){.flip-card::before{transition:none}}
+
+/* Preserve original interactions; support manual navigation on small screens. */
+@media(max-width:650px){.scroller{grid-auto-columns:min(86%,300px)}.carousel-controls button{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){.primary-cta,.flip-toggle,.dashboard-summary>div{transition:background .18s ease,box-shadow .18s ease,transform .18s ease}.primary-cta:hover,.primary-cta:focus-visible{transform:translateY(-2px)}.dashboard-summary>div:hover{box-shadow:0 8px 24px #00000012}}

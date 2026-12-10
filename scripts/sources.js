@@ -1,14 +1,25 @@
 import {SaxesParser} from 'saxes';
+import {createHash} from 'node:crypto';
 import {validDate} from '../site/engine.js';
 
 export const sources = [
   {id:'rbi-notifications',label:'RBI notifications',type:'Notification',authority:'Reserve Bank of India',url:'https://rbi.org.in/notifications_rss.xml'},
   {id:'rbi-press',label:'RBI press releases',type:'Press release',authority:'Reserve Bank of India',url:'https://rbi.org.in/pressreleases_rss.xml'},
-  {id:'sebi-publications',label:'SEBI circulars and press releases',authority:'Securities and Exchange Board of India',url:'https://www.sebi.gov.in/sebirss.xml'}
+  {id:'sebi-publications',label:'SEBI circulars and press releases',authority:'Securities and Exchange Board of India',url:'https://www.sebi.gov.in/sebirss.xml'},
+  {"id":"cbdt-circulars","label":"CBDT circulars","type":"Circular","authority":"Central Board of Direct Taxes","url":"https://wm.incometaxindia.gov.in/circular-rss-feed/-/asset_publisher/bxhj/rss"},
+  {"id":"cbdt-notifications","label":"CBDT notifications","type":"Notification","authority":"Central Board of Direct Taxes","url":"https://wm.incometaxindia.gov.in/notification-rss-feed/-/asset_publisher/bxhj/rss"},
+  {"id":"cbdt-press","label":"Income Tax Department press releases","type":"Press release","authority":"Central Board of Direct Taxes","url":"https://www.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss"}
 ];
 export function officialDocument(value) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.username || url.password || url.port) throw new Error('Invalid document URL');
+  if (['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in','wmstatic-prd.incometaxindia.gov.in'].includes(url.hostname)) {
+    const path=url.pathname;
+    // Allow official content entries and individual document URLs only; never follow arbitrary links.
+    if(!/^\/(?:en\/|web\/guest\/)?w\/[a-z0-9_.%-]+(?:\/[a-z0-9_.%-]+)*\/?$/i.test(path)&&!/^\/documents\/(?:d\/guest\/[a-z0-9_-]+|\d+\/\d+\/[a-z0-9_.%-]+\/[a-f0-9-]+)\/?$/i.test(path)&&!/^\/(?:en\/)?(?:circular|notification|press-release)-rss-feed\/-\/asset_publisher\/[a-z0-9]+\/content\/[a-z0-9_-]+\/?$/i.test(path))throw new Error('Unrecognised CBDT document link');
+    const canonical=url.origin+path.replace(/\/$/,'');
+    return {id:'cbdt-'+createHash('sha256').update(canonical).digest('hex').slice(0,32),url:canonical};
+  }
   if (url.hostname === 'www.sebi.gov.in') {
     const match = /^\/(legal\/(?:master-circulars|circulars|regulations)|media-and-notifications\/press-releases)\/[a-z]{3}-\d{4}\/[a-z0-9_-]+_(\d+)\.html$/.exec(url.pathname);
     if (!match) throw new Error('Unrecognised SEBI document link');
@@ -69,7 +80,8 @@ export function parseFeed(xml, source, retrievedAt) {
           excluded++;
         } else {
           const document = officialDocument(href);
-          if (sebi !== document.id.startsWith('sebi-')) throw new Error('Feed authority mismatch');
+          const expected=sebi?'sebi-':source.id.startsWith('cbdt-')?'cbdt-':'rbi-';
+          if (!document.id.startsWith(expected)) throw new Error('Feed authority mismatch');
           const title = fields.title?.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
           if (!title || title.length > 1000 || /\b[A-Z]{5}\d{4}[A-Z]\b/i.test(title+' '+href)) {
             throw new Error('Invalid or unsupported title');
