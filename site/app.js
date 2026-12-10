@@ -117,6 +117,16 @@ function updateCards(items) {
     '</article>').join('')+'</div>' : empty('No deadline-related announcements found in the monitored sources. Other authorities may have issued changes.');
 }
 
+// Common card adapted from Smit-Prajapati's Uiverse glass/3D card (MIT).
+function commonCard(item,today){
+  const rule=item.rule;
+  return '<article class="common-parent"><div class="common-glass-card">'+
+    '<div class="common-glass" aria-hidden="true"></div>'+
+    '<div class="common-logo" aria-hidden="true"><span class="common-circle common-circle1"></span><span class="common-circle common-circle2"></span><span class="common-circle common-circle3"></span><span class="common-circle common-circle4"></span><span class="common-circle common-circle5">▤</span></div>'+
+    '<div class="common-content"><p class="common-authority">'+esc(rule.authority)+'</p><h3>'+link('#compliances/'+rule.id,rule.title)+'</h3>'+
+    dateLabel(item,today)+'<p class="common-period">'+esc(periodLabel(item))+'</p></div>'+
+    '<div class="common-bottom"><div class="common-labels">'+pills(rule)+'</div>'+link('#compliances/'+rule.id,'View details →')+'</div></div></article>';
+}
 function specialisedCard(item,today){
   const rule=item.rule, days=daysBetween(today,item.due);
   const tone=days<=2?'urgent':days<=5?'soon':'later';
@@ -169,10 +179,9 @@ function home(today) {
     .filter(item=>item && inWindow(item.due,today)).map(item=>({...item,id:item.id+event.id}))).sort(compare);
   main.innerHTML='<div class="hero"><p class="eyebrow">INDIA · COMPLIANCE CALENDAR</p><h1>Stay ahead of deadlines.</h1>'+
     '<p class="hero-dates">'+fmt(today)+' – '+fmt(end)+'</p><p class="hero-copy">Your statutory obligations, in one place.</p><a class="primary-cta" href="#compliances">Explore compliances <span aria-hidden="true">→</span></a></div>'+
-    '<div class="dashboard-summary" aria-label="Upcoming deadlines summary"><div><small>Common</small><strong>'+common.length+'</strong></div><div><small>Specialised</small><strong>'+special.length+'</strong></div><div><small>Saved events</small><strong>'+local.length+'</strong></div></div>'+
-    '<p class="notice">Coverage is still expanding. Check applicability and official extensions before filing. <a href="#about">View coverage</a>.</p>'+
+
     '<section id="home-dates"><div class="section-head"><h2>Upcoming common compliances</h2>'+link('#compliances','View directory')+'</div>'+
-    (common.length?common.map(item=>row(item,today)).join(''):empty('No dates for covered common rules in this window.'))+'</section>'+
+    (common.length?'<div class="common-strip" role="region" aria-label="Upcoming common compliance cards" tabindex="0">'+common.map(item=>commonCard(item,today)).join('')+'</div>':empty('No dates for covered common rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+
     (special.length?'<div class="scroller" id="special" role="region" aria-label="Specialised deadline cards" tabindex="0" data-overflow="'+(special.length>3)+'">'+
       special.map(item=>specialisedCard(item,today)).join('')+

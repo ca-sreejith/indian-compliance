@@ -9,3 +9,16 @@ Official announcement metadata and linked publications are attributed to the iss
 Browser quality checks use Playwright Core (Apache-2.0) and axe-core packages (MPL-2.0). These tools are development dependencies and are outside the static artifact.
 
 The UI alignment change implements original CSS/JS inspired by ElSombrero2 (https://uiverse.io/ElSombrero2/tricky-robin-67), ashwin_5681 (user-supplied scrolling carousel), and joe-watson-sbf (https://uiverse.io/joe-watson-sbf/rude-shrimp-21). The public favourites-sorted gallery is https://uiverse.io/elements?orderBy=favorites. No component source code was directly copied.
+
+## Common compliance glass cards
+Adapted from Smit-Prajapati (Smit Prajapati), https://uiverse.io/Smit-Prajapati/smart-liger-5, CSS supplied by the repository owner. The MIT-licensed card is adapted with scoped names, deadline data, responsive scrolling, accessible contrast and reduced-motion support. Earlier no-copy statements apply only to earlier versions.
+
+MIT License
+
+Copyright - 2026 Smit-Prajapati (Smit Prajapati)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
