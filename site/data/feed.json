@@ -4,29 +4,65 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-09T15:07:27.856Z",
-      "lastSuccess": "2026-12-09T15:07:27.856Z",
+      "lastAttempt": "2026-12-10T06:19:58.943Z",
+      "lastSuccess": "2026-12-10T06:19:58.943Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-09T15:07:27.856Z",
-      "lastSuccess": "2026-12-09T15:07:27.856Z",
+      "lastAttempt": "2026-12-10T06:19:58.943Z",
+      "lastSuccess": "2026-12-10T06:19:58.943Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-09T15:07:27.856Z",
-      "lastSuccess": "2026-12-09T15:07:27.856Z",
+      "lastAttempt": "2026-12-10T06:19:58.943Z",
+      "lastSuccess": "2026-12-10T06:19:58.943Z",
       "error": "7 entries could not be verified and were withheld.",
       "failureCount": 0
     }
   ],
   "items": [
+    {
+      "id": "rbi-id-13781",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13781",
+      "authority": "Reserve Bank of India",
+      "title": "Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district",
+      "date": "2026-12-10",
+      "retrievedAt": "2026-12-10T06:19:58.943Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/326",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64163",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64163",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 09, 2026",
+      "date": "2026-12-10",
+      "retrievedAt": "2026-12-10T06:19:58.943Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64164",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64164",
+      "authority": "Reserve Bank of India",
+      "title": "Underwriting Auction for sale of Government Security for &#8377;34,000 crore on December 11, 2026",
+      "date": "2026-12-10",
+      "retrievedAt": "2026-12-10T06:19:58.943Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64153",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64153",
