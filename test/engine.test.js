@@ -99,3 +99,21 @@ test('deadline notices exclude routine rate changes and proposals',()=>{
  assert.ok(!deadlineNotice({title:'Liquidity Adjustment Facility - Change in rates'}));
  assert.ok(!deadlineNotice({title:'Draft proposal to extend filing deadline'}));
 });
+
+
+test('new Act quarterly statements, including March quarter in May',()=>{
+ for(const n of [138,140,143,144])for(const due of ['2026-07-31','2026-10-31','2027-01-31','2027-05-31'])assert.ok(calendar(data,due,due).some(x=>x.rule.id==='it-statement-'+n));
+ assert.ok(!calendar(data,'2027-04-30','2027-04-30').some(x=>x.rule.id.startsWith('it-statement-')));
+});
+test('new GST and LLP rules and presumptive exclusions',()=>{
+ for(const [id,due] of [['gst-gstr-4','2027-06-30'],['gst-pmt-06-qrmp','2027-02-25'],['gst-pmt-06-qrmp','2027-03-25'],['llp-form-8','2027-10-30']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
+ assert.ok(!calendar(data,'2027-04-25','2027-04-25').some(x=>x.rule.id==='gst-pmt-06-qrmp'));
+ assert.equal(applicability(find('gst-pmt-06-qrmp'),{quarterlyRegularGST:true,qrmpDepositRequired:false}),'outside-scope');
+ assert.equal(applicability(find('it-advance-6'),{advanceTaxLiable:true,presumptiveSection58SingleInstalment:true}),'outside-scope');
+ assert.equal(applicability(find('it-advance-3'),{advanceTaxLiable:true,presumptiveSection58SingleInstalment:true}),'confirmed');
+});
+test('partial extraction is not a total source failure',()=>{
+ const s={lastSuccess:'2026-12-10T06:00:00Z',failureCount:0,error:'7 entries withheld'};
+ assert.equal(feedHealth(s,new Date('2026-12-10T07:00:00Z')),'Partial · entries withheld');
+ assert.equal(feedHealth(s,new Date('2026-12-10T12:00:00Z')),'Stale');
+});

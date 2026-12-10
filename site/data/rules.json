@@ -695,7 +695,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -740,7 +741,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -785,7 +787,8 @@
         "dueDay": 15
       },
       "requires": {
-        "advanceTaxLiable": true
+        "advanceTaxLiable": true,
+        "presumptiveSection58SingleInstalment": false
       },
       "sources": [
         "https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-408-6",
@@ -1111,6 +1114,310 @@
       "registrations": [
         "GST reconciliation applicable"
       ]
+    },
+    {
+      "id": "it-statement-138",
+      "title": "Form 138 · Salary, pension and specified bank interest TDS statement",
+      "form": "Form 138",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026; official Form 138 user manual",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Applies to the prescribed Form 138 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement138Required": true
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form138-um"
+      ],
+      "scope": "it-statement-138",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 138 filer"
+      ]
+    },
+    {
+      "id": "it-statement-140",
+      "title": "Form 140 · Non-salary resident TDS statement",
+      "form": "Form 140",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026; official Form 140 user manual",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Applies to the prescribed Form 140 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement140Required": true
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form140-um"
+      ],
+      "scope": "it-statement-140",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 140 filer"
+      ]
+    },
+    {
+      "id": "it-statement-143",
+      "title": "Form 143 · Tax collected at source statement",
+      "form": "Form 143",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026; official Form 143 user manual",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Applies to the prescribed Form 143 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement143Required": true
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/from143-um"
+      ],
+      "scope": "it-statement-143",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 143 filer"
+      ]
+    },
+    {
+      "id": "it-statement-144",
+      "title": "Form 144 · Non-salary non-resident TDS statement",
+      "form": "Form 144",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026; official Form 144 user manual",
+      "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
+      "conditions": "Applies to the prescribed Form 144 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement144Required": true
+      },
+      "sources": [
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form144-um"
+      ],
+      "scope": "it-statement-144",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable deduction/collection records, challans and quarterly statement data.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Applicable Form 144 filer"
+      ]
+    },
+    {
+      "id": "gst-gstr-4",
+      "title": "GSTR-4 · Annual composition return",
+      "form": "GSTR-4",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "CGST Rule 62(1), Notification 12/2024–Central Tax, paragraph 13",
+      "purpose": "File the annual composition return.",
+      "conditions": "Registered persons required to file GSTR-4. Standard June deadline applies from FY 2024–25; this engine record begins FY 2026–27. Confirm composition status, part-year applicability and notified relief.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 6,
+        "dueDay": 30
+      },
+      "requires": {
+        "gstComposition": true
+      },
+      "sources": [
+        "https://gstcouncil.gov.in/sites/default/files/2024-09/central-tax-12-2024-11072024.pdf#page=5"
+      ],
+      "scope": "gst-gstr-4",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; listed separately to avoid implying universal applicability.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": "Late fee or interest may apply under the relevant statutory provisions; verify applicable relief.",
+      "documents": "Relevant transaction records and GST return details.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST composition"
+      ]
+    },
+    {
+      "id": "gst-pmt-06-qrmp",
+      "title": "PMT-06 · QRMP monthly deposit",
+      "form": "PMT-06",
+      "authority": "CBIC / GST Network",
+      "law": "CGST Act, 2017 and CGST Rules, 2017",
+      "reference": "Circular 143/13/2020-GST, paragraphs 6.1–6.3",
+      "purpose": "Deposit tax due for the first or second month of the quarter.",
+      "conditions": "QRMP filers only. Use the applicable fixed-sum or self-assessment method. No separate deposit where liability is nil or sufficient ledger balance is available under the applicable rules. Third month is settled with GSTR-3B.",
+      "formula": {
+        "kind": "monthly",
+        "day": 25,
+        "months": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11
+        ]
+      },
+      "requires": {
+        "quarterlyRegularGST": true,
+        "qrmpDepositRequired": true
+      },
+      "sources": [
+        "https://gstcouncil.gov.in/sites/default/files/2024-06/circular_refund_143_11_2020.pdf#page=4"
+      ],
+      "scope": "gst-pmt-06-qrmp",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional payment may apply across industries under QRMP.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Applicable challan, liability and ledger records.",
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "GST QRMP"
+      ]
+    },
+    {
+      "id": "llp-form-8",
+      "title": "Form 8 · LLP statement of account and solvency",
+      "form": "Form 8",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008",
+      "reference": "LLP Act section 34(2) and (3), LLP Rules rule 24; MCA Form 8 instruction kit, Part IV",
+      "purpose": "File annual statement of account and solvency.",
+      "conditions": "LLP with financial year ending 31 March. Standard deadline is 30 days after 30 September. Confirm first financial year and notified relief; signing and certification depend on circumstances.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 10,
+        "dueDay": 30
+      },
+      "requires": {
+        "entity": "LLP",
+        "financialYearCloses": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP%20Form%20No.%208.pdf"
+      ],
+      "scope": "llp-form-8",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Limited to the LLP entity category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Statement of account and solvency and applicable signatures/certification.",
+      "portal": "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "LLP"
+      ]
     }
   ],
   "amendments": [
@@ -1200,7 +1507,7 @@
       "GST",
       "Central",
       "Partial",
-      "Regular monthly and QRMP returns; GSTR-6, 7, 8, CMP-08, GSTR-9 and GSTR-9C. Five historical extensions. Special categories, additional forms and relief history remain pending."
+      "Regular/QRMP returns, GSTR-6/7/8/9/9C, CMP-08, GSTR-4 and conditional PMT-06. Five historical extensions; special forms and relief history pending."
     ],
     [
       "Companies Act / MCA",
@@ -1212,7 +1519,7 @@
       "LLP",
       "Central",
       "Partial",
-      "Form 11 annual filing. Check the first financial year. Form 8 and other filings pending."
+      "Forms 8 and 11 standard annual deadlines; first-year scope, event forms and relief history pending."
     ],
     [
       "DGFT",
@@ -1236,7 +1543,7 @@
       "Income Tax / CBDT",
       "Central",
       "Partial",
-      "Income-tax Act, 2025: ordinary TDS/TCS payment including March exception, government challan payments and advance tax instalments. Returns, certificates, special withholding cases and detailed transition rules pending."
+      "Ordinary withholding payments and advance tax; quarterly Forms 138/140/143/144. Returns, certificates, special cases, transition and relief history pending."
     ],
     [
       "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",

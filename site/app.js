@@ -74,7 +74,7 @@ function formulaText(rule) {
   const formula = rule.formula;
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
   if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month'+(formula.months?' (for specified months only)':'');
-  if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end';
+  if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end'+(formula.marchOffsetMonths===2?' (March quarter: '+formula.day+' May)':'');
   if(formula.kind==='annual'){
     if(formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after financial year end';
     const date = new Date(Date.UTC(2024,formula.dueMonth-1,formula.dueDay));
@@ -138,13 +138,15 @@ function setupCarousel(strip,count){
       button.setAttribute('aria-label',(flipped?'Show deadline for ':'Show applicability for ')+card.querySelector('.flip-back h3').textContent);
     };
   });
-  if(count<=3)return;
+  if(count<=1)return;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const buttons=document.createElement('div');buttons.className='carousel-controls';
   buttons.innerHTML='<button type="button" aria-controls="special">← Previous card</button><button type="button" aria-controls="special">Next card →</button><button type="button" aria-controls="special" aria-pressed="false">Pause scrolling</button>';
   strip.before(buttons);
   const [previous,next,pause]=buttons.children;
-  let paused=motion.matches;
+  let paused=motion.matches||count<=3;
+  const refreshOverflow=()=>{buttons.hidden=strip.scrollWidth<=strip.clientWidth+4;};
+  const observer=new ResizeObserver(refreshOverflow);observer.observe(strip);refreshOverflow();
   const updatePause=()=>{pause.textContent=paused?'Resume scrolling':'Pause scrolling';pause.setAttribute('aria-pressed',String(paused));};
   const step=direction=>{const distance=strip.firstElementChild.getBoundingClientRect().width+12;
     if(direction>0&&strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4)strip.scrollTo({left:0,behavior:motion.matches?'instant':'smooth'});
@@ -154,8 +156,8 @@ function setupCarousel(strip,count){
   pause.onclick=()=>{paused=!paused;updatePause();};
   const onMotion=()=>{if(motion.matches){paused=true;updatePause();}};
   motion.addEventListener('change',onMotion);updatePause();
-  const timer=setInterval(()=>{if(!paused&&!motion.matches&&!document.hidden&&!strip.matches(':hover')&&!strip.contains(document.activeElement)&&!buttons.contains(document.activeElement)&&!strip.querySelector('[data-flipped="true"]'))step(1);},7000);
-  stopCarousel=()=>{clearInterval(timer);motion.removeEventListener('change',onMotion);};
+  const timer=setInterval(()=>{if(!paused&&!buttons.hidden&&!motion.matches&&!document.hidden&&!strip.matches(':hover')&&!strip.contains(document.activeElement)&&!buttons.contains(document.activeElement)&&!strip.querySelector('[data-flipped="true"]'))step(1);},7000);
+  stopCarousel=()=>{clearInterval(timer);observer.disconnect();motion.removeEventListener('change',onMotion);};
 }
 function home(today) {
   const end=addDays(today,7);

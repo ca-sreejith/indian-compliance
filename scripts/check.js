@@ -39,7 +39,8 @@ for(const rule of data.rules){
   assert.ok(Object.values(rule.requires).every(value=>typeof value==='boolean'||string(value)));
   const formula=rule.formula;
   assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
-  if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=28);
+  if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'?31:28));
+  if(formula.marchOffsetMonths!==undefined)assert.ok(formula.kind==='quarterly'&&Number.isInteger(formula.marchOffsetMonths)&&formula.marchOffsetMonths>=1&&formula.marchOffsetMonths<=12);
   if(formula.months!==undefined)assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
   if(formula.kind==='annual'){
     assert.ok(['financial-year','calendar-year'].includes(formula.basis));
