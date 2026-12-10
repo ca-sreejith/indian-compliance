@@ -44,7 +44,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
         .waitFor();
       assert.match(
         await page.locator(".hero").innerText(),
-        /Sat,? 5 Dec 2026 – Sat,? 12 Dec 2026/,
+        /Sat,? 5 Dec,? 2026 – Sat,? 12 Dec,? 2026/,
       );
       assert.equal(
         await page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"}).count(),
