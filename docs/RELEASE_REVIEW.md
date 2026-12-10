@@ -1,0 +1,3 @@
+# Final interface release review
+
+50 existing rules retained. Chronological directory, removable filter chips, compact records, weekday dates, agent-checked status, Home flip cards with calendar downloads, Next due and today-plus-seven-days strip, About and footer. Existing classification retained on Home and monitoring architecture retained. Human reviewer fields intentionally blank. Practical preparation/tip drafts for 15 priority records; no unverified late-fee amounts published. Remaining national coverage and live CBDT source reliability are not resolved by the interface release. User review is required before claiming independent statutory verification.
