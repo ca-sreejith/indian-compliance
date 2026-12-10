@@ -10,3 +10,6 @@ Three CBDT RSS adapters added using the department's published https://www.incom
 
 ## Third batch — source validation and section 42
 45 records. Section 42(6)/(8) and MCA rule 14(6) checked against India Code and official Gazette text; screenshots were attempted but blocked. Section 42 allotment and refund require explicit route facts; refund is conditional. CBDT canonical URL patterns were corrected against actual official search results, and circular/notification subscription endpoints use the published wm host. Added a PR-only source probe, which never commits or deploys and fails on unsuccessful retrieval. Live source validation is still required. Full national/sector inventory, remaining source adapters and independent professional review remain open; no merge authorised.
+
+## Withholding cross-check
+50 records. Official Income-tax Rules, 2026 Gazette PDF pages 159–163: rule 215 Form 130; rule 218 government same-day payment, Form 137 monthly and March; rule 219 Form 142 and corrected statutory categories for Forms 138/140/143/144. Screenshots for pages 160–162 examined; relevant text for surrounding pages checked. Standard deadlines only; dependent certificate dates and full relief history still need implementation. No independent professional approval.

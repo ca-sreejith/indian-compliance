@@ -1117,13 +1117,13 @@
     },
     {
       "id": "it-statement-138",
-      "title": "Form 138 · Salary, pension and specified bank interest TDS statement",
+      "title": "Form 138 · salary and specified senior-citizen deduction statement",
       "form": "Form 138",
       "authority": "Income Tax Department / CBDT",
       "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
-      "reference": "Income-tax Rules, 2026; official Form 138 user manual",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
       "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
-      "conditions": "Applies to the prescribed Form 138 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "conditions": "Section 392 other than subsection (7), and section 393(1) table serial 8(iii). Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
       "formula": {
         "kind": "quarterly",
         "day": 31,
@@ -1133,6 +1133,8 @@
         "statement138Required": true
       },
       "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
         "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form138-um"
       ],
       "scope": "it-statement-138",
@@ -1158,13 +1160,13 @@
     },
     {
       "id": "it-statement-140",
-      "title": "Form 140 · Non-salary resident TDS statement",
+      "title": "Form 140 · other applicable TDS statement",
       "form": "Form 140",
       "authority": "Income Tax Department / CBDT",
       "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
-      "reference": "Income-tax Rules, 2026; official Form 140 user manual",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
       "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
-      "conditions": "Applies to the prescribed Form 140 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "conditions": "Sections 392(7), 393(1) except table serial 8(iii), and 393(3), for deductees other than the persons listed in rule 219(1) table row 2. Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
       "formula": {
         "kind": "quarterly",
         "day": 31,
@@ -1174,6 +1176,8 @@
         "statement140Required": true
       },
       "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
         "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form140-um"
       ],
       "scope": "it-statement-140",
@@ -1199,13 +1203,13 @@
     },
     {
       "id": "it-statement-143",
-      "title": "Form 143 · Tax collected at source statement",
+      "title": "Form 143 · TCS statement",
       "form": "Form 143",
       "authority": "Income Tax Department / CBDT",
       "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
-      "reference": "Income-tax Rules, 2026; official Form 143 user manual",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
       "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
-      "conditions": "Applies to the prescribed Form 143 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "conditions": "Collections under section 394(1). Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
       "formula": {
         "kind": "quarterly",
         "day": 31,
@@ -1215,6 +1219,8 @@
         "statement143Required": true
       },
       "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
         "https://www.incometax.gov.in/iec/foportal/newformpage/forms/from143-um"
       ],
       "scope": "it-statement-143",
@@ -1240,13 +1246,13 @@
     },
     {
       "id": "it-statement-144",
-      "title": "Form 144 · Non-salary non-resident TDS statement",
+      "title": "Form 144 · nonresident and RNOR TDS statement",
       "form": "Form 144",
       "authority": "Income Tax Department / CBDT",
       "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
-      "reference": "Income-tax Rules, 2026; official Form 144 user manual",
+      "reference": "Income-tax Rules, 2026, rule 219(1) and (4)",
       "purpose": "Submit the quarterly statement for the applicable deduction or collection category.",
-      "conditions": "Applies to the prescribed Form 144 reporting category under the Income-tax Act, 2025. Check form applicability, special cases and notified relief. Standard quarter deadlines: 31 July, 31 October, 31 January and 31 May.",
+      "conditions": "Sections 392(7), 393(2) and 393(3), for nonresident individuals or other noncompany persons, foreign companies or resident but not ordinarily resident deductees as specified in rule 219(1) table row 2. Subject to special challan-cum-statement routes and applicable relief. Standard quarter deadlines 31 July, 31 October, 31 January and 31 May.",
       "formula": {
         "kind": "quarterly",
         "day": 31,
@@ -1256,6 +1262,8 @@
         "statement144Required": true
       },
       "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163",
         "https://www.incometax.gov.in/iec/foportal/newformpage/forms/form144-um"
       ],
       "scope": "it-statement-144",
@@ -1983,6 +1991,227 @@
       "legalEffectiveTo": null,
       "localAuthority": null,
       "registrations": []
+    },
+    {
+      "id": "it-cert-130",
+      "title": "Form 130 · annual TDS certificate",
+      "form": "Form 130",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 215(1), table row 1",
+      "purpose": "Issue the applicable annual withholding certificate to the recipient.",
+      "conditions": "Deduction/payment under section 392 (other than subsection 7) and section 393(1) table serial 8(iii). Furnish by 15 June after the tax year; check notified relief and multiple-employer rules.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 6,
+        "dueDay": 15
+      },
+      "requires": {
+        "certificate130Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=159",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=160"
+      ],
+      "scope": "it-cert-130",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional reporting duties may apply across industries; applicability depends on the specific withholding category.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Generated and downloaded certificate and underlying withholding records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 130 applicable"
+      ]
+    },
+    {
+      "id": "it-statement-142",
+      "title": "Form 142 · specified VDA exchange statement",
+      "form": "Form 142",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 219(2)–(4)",
+      "purpose": "Report qualifying VDA transactions where an exchange has agreed to pay tax as an alternative to buyer deduction.",
+      "conditions": "Only exchanges covered by the guidelines under section 400(2) read with section 393(1) table serial 8(vi) that have agreed to pay tax on transfers of VDA owned by them. Not every exchange or VDA investor.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 31,
+        "marchOffsetMonths": 2
+      },
+      "requires": {
+        "statement142Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162",
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=163"
+      ],
+      "scope": "it-statement-142",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Specific exchange reporting route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Relevant exchange transaction and tax records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 142 applicable"
+      ]
+    },
+    {
+      "id": "it-form137-monthly",
+      "title": "Form 137 · government book-adjustment statement",
+      "form": "Form 137",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(5)–(6)",
+      "purpose": "Submit statement of government tax credited without challan.",
+      "conditions": "Responsible PAO, DDO, DTO or other specified officer for government book-adjustment payments. Other than March, furnish within 15 days after relevant month end.",
+      "formula": {
+        "kind": "monthly",
+        "day": 15,
+        "months": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "requires": {
+        "governmentForm137Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162"
+      ],
+      "scope": "it-form137-monthly",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment and AIN records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 137 applicable"
+      ]
+    },
+    {
+      "id": "it-form137-march",
+      "title": "Form 137 · March government book-adjustment statement",
+      "form": "Form 137",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(5)–(6)",
+      "purpose": "Submit statement of government tax credited without challan.",
+      "conditions": "Responsible officer for government book-adjustment payments for March only; standard deadline 30 April.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 4,
+        "dueDay": 30
+      },
+      "requires": {
+        "governmentForm137Required": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=162"
+      ],
+      "scope": "it-form137-march",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment and AIN records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Form 137 applicable"
+      ]
+    },
+    {
+      "id": "it-gov-book-adjustment",
+      "title": "Government withholding · same-day credit without challan",
+      "form": null,
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Income-tax Rules, 2026, rule 218(1)(a)",
+      "purpose": "Credit government withholding to Central Government on the day of the deduction or collection when no challan is produced.",
+      "conditions": "Government office using the no-challan book-adjustment route. Same-day duty, not a universal recurring monthly date; separate Form 137 reporting applies to responsible officers.",
+      "formula": {
+        "kind": "continuous"
+      },
+      "requires": {
+        "governmentWithholdingWithoutChallan": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=161"
+      ],
+      "scope": "it-gov-book-adjustment",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Limited to government offices using a challan.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "verified",
+      "retrievedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "consequences": null,
+      "documents": "Book-adjustment records.",
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [
+        "Government no-challan route"
+      ]
     }
   ],
   "amendments": [
@@ -2108,7 +2337,7 @@
       "Income Tax / CBDT",
       "Central",
       "Partial",
-      "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending."
+      "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending. Form 130 annual certificate, VDA exchange Form 142, government Form 137 and same-day credit added. Forms 131–133 and special routes remain open."
     ],
     [
       "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",

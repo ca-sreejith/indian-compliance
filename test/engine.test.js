@@ -141,3 +141,10 @@ test('section 42 private placement routes and conditional refund',()=>{
  const refund=eventResults(data,{...e,facts:{...e.facts,notAllottedWithin60Days:true}});assert.equal(refund.find(x=>x.rule.id==='mca-private-refund').item.due,'2026-11-15');
  const pas=eventResults(data,{...e,trigger:'Private placement allotment'});assert.equal(pas.find(x=>x.rule.id==='mca-pas3-private').item.due,'2026-09-16');
 });
+
+
+test('Gazette rules 215, 218 and 219 added dates are route-specific',()=>{
+ for(const [id,due] of [['it-cert-130','2027-06-15'],['it-statement-142','2027-01-31'],['it-statement-142','2027-05-31'],['it-form137-monthly','2026-12-15'],['it-form137-march','2027-04-30']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
+ assert.ok(!calendar(data,'2027-04-15','2027-04-15').some(x=>x.rule.id==='it-form137-monthly'));
+ assert.ok(!calendar(data,'2026-12-01','2026-12-31').some(x=>x.rule.id==='it-gov-book-adjustment'));
+});
