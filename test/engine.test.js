@@ -117,3 +117,19 @@ test('partial extraction is not a total source failure',()=>{
  assert.equal(feedHealth(s,new Date('2026-12-10T07:00:00Z')),'Partial · entries withheld');
  assert.equal(feedHealth(s,new Date('2026-12-10T12:00:00Z')),'Stale');
 });
+
+
+test('new Act section 263 categories and tax year labels',()=>{
+ for(const [id,due] of [['other','2027-07-31'],['business','2027-08-31'],['audit','2027-10-31'],['tp','2027-11-30']]){const item=calendar(data,due,due).find(x=>x.rule.id==='it-return-'+id);assert.equal(item.period,'TY 2026–2027');}
+ assert.ok(!calendar(data,'2026-07-31','2026-07-31').some(x=>x.rule.id.startsWith('it-return-')));
+ for(const [id,due] of [['ordinary','2027-09-30'],['tp','2027-10-31']])assert.ok(calendar(data,due,due).some(x=>x.rule.id==='it-audit-'+id));
+});
+test('Form 141 uses 30 calendar days after month end, not 30th of next month',()=>{
+ for(const [due,period] of [['2027-03-02','2027-01'],['2027-03-30','2027-02'],['2027-04-30','2027-03']])assert.equal(calendar(data,due,due).find(x=>x.rule.id==='it-form-141').period,period);
+});
+test('AGM rules require route confirmation',()=>{
+ const event={trigger:'Annual general meeting held',date:'2026-09-30',facts:{entity:'Company'}};
+ assert.ok(eventResults(data,event).every(x=>x.item===null));
+ const confirmed=eventResults(data,{...event,facts:{entity:'Company',ordinaryAdoptedFinancialStatementRoute:true,ordinaryAnnualReturnRoute:true}});
+ assert.equal(confirmed.find(x=>x.rule.id==='mca-aoc-4').item.due,'2026-10-30');assert.equal(confirmed.find(x=>x.rule.id==='mca-mgt-7').item.due,'2026-11-29');
+});

@@ -73,6 +73,7 @@ function amendmentHistory(rule) {
 function formulaText(rule) {
   const formula = rule.formula;
   if(formula.kind==='event') return formula.days+' calendar days after '+formula.trigger.toLowerCase();
+  if(formula.kind==='monthly'&&formula.offsetDays!==undefined) return formula.offsetDays+' calendar days after month end';
   if(formula.kind==='monthly') return 'Day '+formula.day+' of the following month'+(formula.months?' (for specified months only)':'');
   if(formula.kind==='quarterly') return 'Day '+formula.day+' of the month after quarter end'+(formula.marchOffsetMonths===2?' (March quarter: '+formula.day+' May)':'');
   if(formula.kind==='annual'){
@@ -232,7 +233,7 @@ function compliances(today, target) {
 }
 
 function events(today) {
-  const triggers=['Company registration','Establishment starts work','Director appointment or resignation','Office change','Share allotment','Hiring','Crossing a threshold','Starting to import or export','Property purchase','Foreign investment','Business closure'];
+  const triggers=['Company registration','Establishment starts work','Annual general meeting held','Director appointment or resignation','Office change','Share allotment','Hiring','Crossing a threshold','Starting to import or export','Property purchase','Foreign investment','Business closure'];
   main.innerHTML=heading('Event-based deadlines','Check deadlines tied to an actual event. Saved dates stay in this browser.')+
     '<form class="panel"><div class="filters"><label><span id="event-label">Event</span><select aria-labelledby="event-label" name="trigger" required><option value="">Choose an event</option>'+
     triggers.map(value=>'<option value="'+esc(value)+'">'+esc(value)+(data.rules.some(rule=>rule.formula.trigger===value)?'':' — coverage pending')+'</option>').join('')+'</select></label><label>Actual date<input name="date" type="date" required min="1900-01-01" max="'+today+
@@ -240,7 +241,7 @@ function events(today) {
     '</select></label><label><span id="location-label">Location</span><select aria-labelledby="location-label" name="state"><option value="">Unknown</option><option>Kerala</option><option>Outside Kerala</option></select></label>'+
     '<label data-fact="Company registration"><span id="government-label">Government owned or controlled?</span><select aria-labelledby="government-label" name="governmentControlled"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
     '<label data-fact="Establishment starts work"><span id="shop-label">Covered under Kerala Shops Act?</span><select aria-labelledby="shop-label" name="coveredKeralaShop"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+
-    '</div><div class="tools"><button>Calculate deadlines</button><button type="reset">Clear form</button></div><p id="event-coverage" class="muted" role="status"></p></form>'+
+    '<label data-fact="Annual general meeting held">Ordinary adopted financial statement route? (not OPC or Producer Company)<select name="ordinaryAdoptedFinancialStatementRoute"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '<label data-fact="Annual general meeting held">Ordinary annual return route?<select name="ordinaryAnnualReturnRoute"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></label>'+ '</div><div class="tools"><button>Calculate deadlines</button><button type="reset">Clear form</button></div><p id="event-coverage" class="muted" role="status"></p></form>'+
     '<div id="event-results" aria-live="polite"></div><section><h2>Saved events</h2><div id="saved"></div></section>';
   const form=main.querySelector('form'), output=main.querySelector('#event-results'), records=main.querySelector('#saved');
   let editing=null;
@@ -269,7 +270,7 @@ function events(today) {
     const bool=key=>values.get(key)===''?null:values.get(key)==='true';
     const record={id:editing??crypto.randomUUID(),trigger:values.get('trigger'),date:values.get('date'),facts:{
       entity:values.get('entity')||null,state:values.get('state')||null,
-      governmentControlled:bool('governmentControlled'),coveredKeralaShop:bool('coveredKeralaShop')
+      governmentControlled:bool('governmentControlled'),coveredKeralaShop:bool('coveredKeralaShop'),ordinaryAdoptedFinancialStatementRoute:bool('ordinaryAdoptedFinancialStatementRoute'),ordinaryAnnualReturnRoute:bool('ordinaryAnnualReturnRoute')
     }};
     const matches=eventResults(data,record,today);
     output.innerHTML=matches.length?matches.map(result=>'<article class="row"><div><h3>'+

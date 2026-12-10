@@ -46,7 +46,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
       const year = Number(month.slice(0, 4));
       const next = new Date(month + '-01');
       next.setUTCMonth(next.getUTCMonth() + 1);
-      if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,addDays(iso(next),formula.day - 1));
+      if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,formula.offsetDays!==undefined?addDays(addDays(iso(next),-1),formula.offsetDays):addDays(iso(next),formula.day - 1));
       if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
         const dueMonth=new Date(next);
         if(monthNumber===3 && formula.marchOffsetMonths) dueMonth.setUTCMonth(dueMonth.getUTCMonth()+formula.marchOffsetMonths-1);
@@ -55,7 +55,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
         emit(year+'-Q'+monthNumber/3,addDays(iso(dueMonth),dueDay - 1));
       }
       if (formula.kind === 'annual' && monthNumber === formula.anchorMonth) {
-        const period = formula.basis === 'financial-year' ? 'FY '+(year-1)+'–'+year : String(year);
+        const period = ['financial-year','tax-year'].includes(formula.basis) ? (formula.basis==='tax-year'?'TY ':'FY ')+(year-1)+'–'+year : String(year);
         const due = formula.offsetDays === undefined ?
           year+'-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0') :
           addDays(addDays(iso(next),-1),formula.offsetDays);

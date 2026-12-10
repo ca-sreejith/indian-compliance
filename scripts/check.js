@@ -39,11 +39,12 @@ for(const rule of data.rules){
   assert.ok(Object.values(rule.requires).every(value=>typeof value==='boolean'||string(value)));
   const formula=rule.formula;
   assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
-  if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'?31:28));
+  if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'||formula.offsetDays!==undefined?31:28));
   if(formula.marchOffsetMonths!==undefined)assert.ok(formula.kind==='quarterly'&&Number.isInteger(formula.marchOffsetMonths)&&formula.marchOffsetMonths>=1&&formula.marchOffsetMonths<=12);
+  if(formula.kind==='monthly'&&formula.offsetDays!==undefined)assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=1&&formula.offsetDays<=60);
   if(formula.months!==undefined)assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
   if(formula.kind==='annual'){
-    assert.ok(['financial-year','calendar-year'].includes(formula.basis));
+    assert.ok(['financial-year','calendar-year','tax-year'].includes(formula.basis));
     assert.ok(Number.isInteger(formula.anchorMonth)&&formula.anchorMonth>=1&&formula.anchorMonth<=12);
     if(formula.offsetDays===undefined){
       assert.ok(formula.dueMonth>=formula.anchorMonth&&formula.dueMonth<=12);
@@ -62,7 +63,7 @@ for(const change of data.amendments){
   for(const key of ['due','published','effective','original','reviewedOn'])assert.ok(validDate(change[key]));
   assert.ok(change.original<change.due&&change.published<=change.reviewedOn);
   official(change.source);
-  const pattern={monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/,annual:/^(FY \d{4}–\d{4}|\d{4})$/,event:/^\d{4}-\d{2}-\d{2}$/}[rule.formula.kind];
+  const pattern={monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/,annual:/^((?:FY|TY) \d{4}–\d{4}|\d{4})$/,event:/^\d{4}-\d{2}-\d{2}$/}[rule.formula.kind];
   assert.ok(pattern?.test(change.period));
 }
 assert.deepEqual(feed.sources.map(item=>item.id),sources.map(item=>item.id));
