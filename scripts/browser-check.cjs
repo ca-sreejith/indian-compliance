@@ -52,6 +52,11 @@ const { AxeBuilder } = require("@axe-core/playwright");
           .count(),
         1,
       );
+      assert.equal(await page.locator(".dashboard-summary").count(),0);
+      assert.equal(await page.getByText("Coverage is still expanding.",{exact:false}).count(),0);
+      assert.equal(await page.locator(".hero + #home-dates").count(),1);
+      assert.ok(await page.locator(".common-glass-card").count()>=1);
+      assert.equal(await page.locator(".common-glass-card .common-circle5").count(),await page.locator(".common-glass-card").count());
       await page.keyboard.press("Tab");
       assert.equal(
         await page.evaluate(() => document.activeElement.textContent),
