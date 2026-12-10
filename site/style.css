@@ -521,3 +521,31 @@ footer .shell{font-size:.8rem;color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce){.common-glass-card,.common-logo .common-circle,.common-bottom>a{transition:none;transform:none}.common-glass,.common-content,.common-bottom{transform:none}}
 @media(max-width:650px){.common-strip{gap:15px;padding-inline:10px;grid-auto-columns:min(290px,calc(100% - 20px));scroll-padding-inline:10px}}
+
+/* Corner expansion card — interaction inspired by eslam-hany's owner-supplied Uiverse reference. */
+.deadline-strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(220px,100%);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:2px;padding:5px 2px 14px;overscroll-behavior-inline:contain}
+.deadline-card{min-width:0;min-height:320px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:15px;scroll-snap-align:start;overflow:hidden}
+.deadline-reveal-surface{position:relative;isolation:isolate;flex:1;min-height:218px;border-radius:14px 14px 0 0;display:grid;align-items:center;justify-items:center;text-align:center;background:#83d7d2;color:#103d40;overflow:hidden}
+.deadline-reveal-surface::before,.deadline-reveal-surface::after{position:absolute;content:"";width:20%;height:20%;background:#c5e5f5;transition:width .5s,height .5s,border-radius .5s;pointer-events:none;z-index:1}
+.deadline-reveal-surface::before{top:0;right:0;border-radius:0 15px 0 100%}
+.deadline-reveal-surface::after{bottom:0;left:0;border-radius:0 100% 0 15px}
+.deadline-card-front{grid-area:1/1;position:relative;z-index:0;padding:26px 16px;min-width:0;overflow-wrap:anywhere;width:100%;transition:opacity .2s}
+.deadline-category{font-size:.8rem;font-weight:750;letter-spacing:.03em;margin:0 0 .5rem}
+.deadline-card-front h3{font-size:1.15rem;line-height:1.25;margin:.45rem 0 .75rem;color:inherit}
+.deadline-due{font-size:1rem;font-weight:700;margin:.35rem 0}
+.deadline-period{font-size:.76rem;margin:.25rem 0}
+.deadline-countdown{grid-area:1/1;position:relative;z-index:2;opacity:0;pointer-events:none;transition:opacity .22s;text-align:center;padding:18px;color:#123d52}
+.deadline-countdown strong{font-size:1.7rem;line-height:1.1;letter-spacing:-.035em}
+.deadline-card.urgent .deadline-countdown{color:#86232a}
+.deadline-card.soon .deadline-countdown{color:#654000}
+.deadline-card[data-revealed=true] .deadline-reveal-surface::before,.deadline-card[data-revealed=true] .deadline-reveal-surface::after{width:100%;height:100%;border-radius:0}
+.deadline-card[data-revealed=true] .deadline-card-front{opacity:0}
+.deadline-card[data-revealed=true] .deadline-countdown{opacity:1}
+@media(hover:hover) and (pointer:fine){.deadline-reveal-surface:hover::before,.deadline-reveal-surface:hover::after{width:100%;height:100%;border-radius:0}.deadline-reveal-surface:hover .deadline-card-front{opacity:0}.deadline-reveal-surface:hover .deadline-countdown{opacity:1}}
+.deadline-card-labels{padding:8px 10px 2px;min-width:0;overflow-wrap:anywhere}
+.deadline-card-labels .tag{white-space:normal;font-size:.67rem}
+.deadline-card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:4px 10px 10px}
+.deadline-card-actions button,.deadline-card-actions a{font-size:.76rem;min-height:44px;display:inline-flex;align-items:center}
+.deadline-card-actions button{padding:.35rem .55rem}
+.deadline-revision{padding:5px 10px;margin:0;font-size:.75rem;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.deadline-reveal-surface::before,.deadline-reveal-surface::after,.deadline-card-front,.deadline-countdown{transition:none}}

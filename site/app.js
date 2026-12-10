@@ -117,58 +117,31 @@ function updateCards(items) {
     '</article>').join('')+'</div>' : empty('No deadline-related announcements found in the monitored sources. Other authorities may have issued changes.');
 }
 
-// Common card adapted from Smit-Prajapati's Uiverse glass/3D card (MIT).
-function commonCard(item,today){
-  const rule=item.rule;
-  return '<article class="common-parent"><div class="common-glass-card">'+
-    '<div class="common-glass" aria-hidden="true"></div>'+
-    '<div class="common-logo" aria-hidden="true"><span class="common-circle common-circle1"></span><span class="common-circle common-circle2"></span><span class="common-circle common-circle3"></span><span class="common-circle common-circle4"></span><span class="common-circle common-circle5">▤</span></div>'+
-    '<div class="common-content"><p class="common-authority">'+esc(rule.authority)+'</p><h3>'+link('#compliances/'+rule.id,rule.title)+'</h3>'+
-    dateLabel(item,today)+'<p class="common-period">'+esc(periodLabel(item))+'</p></div>'+
-    '<div class="common-bottom"><div class="common-labels">'+pills(rule)+'</div>'+link('#compliances/'+rule.id,'View details →')+'</div></div></article>';
+// Corner expansion inspired by the owner-supplied Uiverse CSS by eslam-hany.
+function shortAuthority(rule){
+  return ({'CBIC / GST Network':'GST','Income Tax Department / CBDT':'Income Tax','Ministry of Corporate Affairs':'MCA','Kerala Labour Commissionerate':'Kerala Labour','Directorate General of Foreign Trade':'DGFT'})[rule.authority]||rule.authority;
 }
-function specialisedCard(item,today){
-  const rule=item.rule, days=daysBetween(today,item.due);
+function deadlineCard(item,today){
+  const rule=item.rule,days=daysBetween(today,item.due);
+  const label=days===0?'Due today':days===1?'1 day left':days<0?'Past date':days+' days left';
   const tone=days<=2?'urgent':days<=5?'soon':'later';
-  return '<article class="flip-card '+tone+'" data-flipped="false"><div class="flip-stage"><div class="flip-inner">'+
-    '<div class="flip-face flip-front"><p class="card-kicker">'+esc(rule.authority)+'</p><h3>'+link('#compliances/'+rule.id,rule.title)+'</h3>'+
-    dateLabel(item,today)+'<p class="muted card-period">'+esc(periodLabel(item))+'</p><div class="scope-footer">'+pills(rule)+'</div></div>'+
-    '<div class="flip-face flip-back" inert aria-hidden="true"><p class="card-kicker">Who must comply?</p><h3>'+esc(rule.title)+'</h3><p>'+esc(rule.conditions)+'</p><div class="scope-footer">'+dateLabel(item,today)+link('#compliances/'+rule.id,'Full compliance details')+'</div></div>'+
-    '</div></div><button type="button" class="flip-toggle" aria-pressed="false" aria-label="Show applicability for '+esc(rule.title)+'">Show applicability <span aria-hidden="true">↻</span></button></article>';
+  return '<article class="deadline-card '+tone+'" data-revealed="false">'+
+    '<div class="deadline-reveal-surface"><div class="deadline-card-front"><p class="deadline-category">'+esc(shortAuthority(rule))+'</p><h3>'+esc(rule.title)+'</h3>'+
+    '<p class="deadline-due">'+esc(fmt(item.due))+'</p><p class="deadline-period">'+esc(periodLabel(item))+'</p></div>'+
+    '<div class="deadline-countdown" aria-hidden="true"><strong>'+esc(label)+'</strong></div></div>'+
+    (item.history.length?'<p class="deadline-revision">Original: <s>'+esc(fmt(item.original))+'</s> · '+link(item.history.at(-1).source,'Extension notice')+'</p>':'')+
+    '<div class="deadline-card-labels">'+pills(rule)+'</div><div class="deadline-card-actions"><button type="button" class="deadline-reveal-toggle" aria-pressed="false" aria-label="Show days remaining for '+esc(rule.title)+': '+esc(label)+'">Days left</button>'+link('#compliances/'+rule.id,'View details →')+'</div></article>';
 }
 function setupCarousel(strip,count){
   if(!strip)return;
-  strip.querySelectorAll('.flip-card').forEach(card=>{
-    const button=card.querySelector('.flip-toggle'),front=card.querySelector('.flip-front'),back=card.querySelector('.flip-back');
+  strip.querySelectorAll('.deadline-card').forEach(card=>{
+    const button=card.querySelector('.deadline-reveal-toggle');
     button.onclick=()=>{
-      const flipped=card.dataset.flipped!=='true';
-      card.dataset.flipped=String(flipped);button.setAttribute('aria-pressed',String(flipped));
-      front.inert=flipped;back.inert=!flipped;
-      front.setAttribute('aria-hidden',String(flipped));back.setAttribute('aria-hidden',String(!flipped));
-      button.innerHTML=(flipped?'Show deadline':'Show applicability')+' <span aria-hidden="true">↻</span>';
-      button.setAttribute('aria-label',(flipped?'Show deadline for ':'Show applicability for ')+card.querySelector('.flip-back h3').textContent);
+      const active=card.dataset.revealed!=='true';
+      card.dataset.revealed=String(active);button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'Show date':'Days left';
     };
   });
-  if(count<=1)return;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const buttons=document.createElement('div');buttons.className='carousel-controls';
-  buttons.innerHTML='<button type="button" aria-controls="special">← Previous card</button><button type="button" aria-controls="special">Next card →</button><button type="button" aria-controls="special" aria-pressed="false">Pause scrolling</button>';
-  strip.before(buttons);
-  const [previous,next,pause]=buttons.children;
-  let paused=motion.matches||count<=3;
-  const refreshOverflow=()=>{buttons.hidden=strip.scrollWidth<=strip.clientWidth+4;};
-  const observer=new ResizeObserver(refreshOverflow);observer.observe(strip);refreshOverflow();
-  const updatePause=()=>{pause.textContent=paused?'Resume scrolling':'Pause scrolling';pause.setAttribute('aria-pressed',String(paused));};
-  const step=direction=>{const distance=strip.firstElementChild.getBoundingClientRect().width+12;
-    if(direction>0&&strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4)strip.scrollTo({left:0,behavior:motion.matches?'instant':'smooth'});
-    else if(direction<0&&strip.scrollLeft<=4)strip.scrollTo({left:strip.scrollWidth,behavior:motion.matches?'instant':'smooth'});
-    else strip.scrollBy({left:direction*distance,behavior:motion.matches?'instant':'smooth'});};
-  previous.onclick=()=>{paused=true;updatePause();step(-1);};next.onclick=()=>{paused=true;updatePause();step(1);};
-  pause.onclick=()=>{paused=!paused;updatePause();};
-  const onMotion=()=>{if(motion.matches){paused=true;updatePause();}};
-  motion.addEventListener('change',onMotion);updatePause();
-  const timer=setInterval(()=>{if(!paused&&!buttons.hidden&&!motion.matches&&!document.hidden&&!strip.matches(':hover')&&!strip.contains(document.activeElement)&&!buttons.contains(document.activeElement)&&!strip.querySelector('[data-flipped="true"]'))step(1);},7000);
-  stopCarousel=()=>{clearInterval(timer);observer.disconnect();motion.removeEventListener('change',onMotion);};
 }
 function home(today) {
   const end=addDays(today,7);
@@ -181,14 +154,15 @@ function home(today) {
     '<p class="hero-dates">'+fmt(today)+' – '+fmt(end)+'</p><p class="hero-copy">Your statutory obligations, in one place.</p><a class="primary-cta" href="#compliances">Explore compliances <span aria-hidden="true">→</span></a></div>'+
 
     '<section id="home-dates"><div class="section-head"><h2>Upcoming common compliances</h2>'+link('#compliances','View directory')+'</div>'+
-    (common.length?'<div class="common-strip" role="region" aria-label="Upcoming common compliance cards" tabindex="0">'+common.map(item=>commonCard(item,today)).join('')+'</div>':empty('No dates for covered common rules in this window.'))+'</section>'+
+    (common.length?'<div class="deadline-strip" id="common" role="region" aria-label="Upcoming common compliance cards" tabindex="0">'+common.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No dates for covered common rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+
-    (special.length?'<div class="scroller" id="special" role="region" aria-label="Specialised deadline cards" tabindex="0" data-overflow="'+(special.length>3)+'">'+
-      special.map(item=>specialisedCard(item,today)).join('')+
+    (special.length?'<div class="deadline-strip" id="special" role="region" aria-label="Specialised deadline cards" tabindex="0">'+
+      special.map(item=>deadlineCard(item,today)).join('')+
       '</div>':empty('No dates for covered specialised rules in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+
     (local.length?local.map(item=>row(item,today)).join(''):empty('No saved event deadlines in this window.'))+'</section>'+
     '<section><div class="section-head"><h2>Deadline updates</h2>'+link('#updates','View all')+'</div>'+updateCards(deadlineItems().slice(0,3))+'</section>';
+  setupCarousel(main.querySelector('#common'),common.length);
   setupCarousel(main.querySelector('#special'),special.length);
 }
 

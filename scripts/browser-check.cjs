@@ -55,8 +55,17 @@ const { AxeBuilder } = require("@axe-core/playwright");
       assert.equal(await page.locator(".dashboard-summary").count(),0);
       assert.equal(await page.getByText("Coverage is still expanding.",{exact:false}).count(),0);
       assert.equal(await page.locator(".hero + #home-dates").count(),1);
-      assert.ok(await page.locator(".common-glass-card").count()>=1);
-      assert.equal(await page.locator(".common-glass-card .common-circle5").count(),await page.locator(".common-glass-card").count());
+      assert.ok(await page.locator("#common .deadline-card").count()>=1);
+      assert.equal(await page.locator(".deadline-category").filter({hasText:"CBIC / GST Network"}).count(),0);
+      const gstCard=page.locator("#common .deadline-card").filter({has:page.getByRole("heading",{name:"GSTR-1 monthly filing",exact:true})});
+      assert.equal(await gstCard.locator(".deadline-category").innerText(),"GST");
+      assert.equal(await gstCard.locator(".deadline-countdown").innerText(),"6 days left");
+      await gstCard.locator(".deadline-reveal-toggle").click();
+      assert.equal(await gstCard.getAttribute("data-revealed"),"true");
+      await gstCard.locator(".deadline-reveal-toggle").click();
+      assert.equal(await gstCard.getAttribute("data-revealed"),"false");
+      await page.reload();
+      await page.getByRole("heading", {name:"Stay ahead of deadlines."}).waitFor();
       await page.keyboard.press("Tab");
       assert.equal(
         await page.evaluate(() => document.activeElement.textContent),
@@ -127,7 +136,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
           .click();
         await page.getByRole("link", { name: "Home", exact: true }).click();
         assert.equal(
-          await page.getByText("Due today", { exact: true }).count(),
+          await page.locator(".row").getByText("Due today", { exact: true }).count(),
           2,
         );
         await page
@@ -173,19 +182,18 @@ const { AxeBuilder } = require("@axe-core/playwright");
     specialPage.on("pageerror",error=>errors.push(error.message));
     await specialPage.clock.setFixedTime(new Date("2027-05-25T05:30:00Z"));
     await specialPage.goto(base);
-    const cards=specialPage.locator(".flip-card");
+    const cards=specialPage.locator("#special .deadline-card");
     await cards.first().waitFor();
     assert.ok(await cards.count()>=2);
     const first=cards.first();
-    await first.getByRole("button",{name:/Show applicability for/}).click();
-    assert.equal(await first.getAttribute("data-flipped"),"true");
-    assert.equal(await first.locator(".flip-front").getAttribute("aria-hidden"),"true");
-    assert.equal(await first.locator(".flip-back").getAttribute("aria-hidden"),"false");
-    await first.getByRole("button",{name:/Show deadline for/}).click();
-    assert.equal(await first.getAttribute("data-flipped"),"false");
+    await first.getByRole("button",{name:/Show days remaining for/}).click();
+    assert.equal(await first.getAttribute("data-revealed"),"true");
+    assert.equal(await first.locator(".deadline-countdown").evaluate(el=>getComputedStyle(el).opacity),"1");
+    await first.getByRole("button",{name:/Show days remaining for/}).click();
+    assert.equal(await first.getAttribute("data-revealed"),"false");
     assert.equal(await specialPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await specialContext.close();
-    console.log("PASS specialised deadline cards and intentional flip on mobile viewport");
+    console.log("PASS specialised deadline countdown reveal on mobile viewport");
     assert.deepEqual(errors, []);
   } finally {
     server.kill();
