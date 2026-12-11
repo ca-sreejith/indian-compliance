@@ -4,53 +4,173 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
-      "lastSuccess": "2026-12-10T23:14:46.642Z",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastSuccess": "2026-12-11T15:27:36.699Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
-      "lastSuccess": "2026-12-10T23:14:46.642Z",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastSuccess": "2026-12-11T15:27:36.699Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
-      "lastSuccess": "2026-12-10T23:14:46.642Z",
-      "error": "6 entries could not be verified and were withheld.",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastSuccess": "2026-12-11T15:27:36.699Z",
+      "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 4
+      "failureCount": 5
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 4
+      "failureCount": 5
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-10T23:14:46.642Z",
+      "lastAttempt": "2026-12-11T15:27:36.699Z",
       "lastSuccess": null,
       "error": "HTTP 403",
-      "failureCount": 4
+      "failureCount": 5
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64180",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64181",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64182",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64183",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64184",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64185",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64185",
+      "authority": "Reserve Bank of India",
+      "title": "27 NBFCs surrender their Certificate of Registration to the RBI",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64186",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
+      "authority": "Reserve Bank of India",
+      "title": "RBI cancels Certificate of Registration of 36 NBFCs",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64187",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+      "authority": "Reserve Bank of India",
+      "title": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64188",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64188",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of State Government Securities",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64189",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 14, 2026",
+      "date": "2026-12-11",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-id-13781",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13781",
@@ -69,11 +189,19 @@
       "authority": "Reserve Bank of India",
       "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
       "date": "2026-12-10",
-      "retrievedAt": "2026-12-10T19:20:03.630Z",
+      "retrievedAt": "2026-12-11T15:27:36.699Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/327",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+          "date": "2026-12-10",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-11T15:27:36.699Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13783",
