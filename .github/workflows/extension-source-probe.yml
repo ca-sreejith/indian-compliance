@@ -1,0 +1,76 @@
+name: Candidate extension source connectivity probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/extension-source-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check candidate official sources without publishing
+        run: |
+          node --input-type=module <<'NODE'
+          import {SaxesParser} from 'saxes';
+          // Single diagnostic request per public endpoint; no recursive crawling.
+          // No redirects, credentials, raw response logging or calendar writes.
+          const candidates = [
+            {id:'pib-rss',url:'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1',kind:'rss'},
+            {id:'income-tax-news',url:'https://www.incometax.gov.in/iec/foportal/latest-news',kind:'html'}
+          ];
+          async function probe(source) {
+            try {
+              const response=await fetch(source.url,{
+                redirect:'manual',signal:AbortSignal.timeout(20000),
+                headers:{accept:source.kind==='rss'?'application/rss+xml, application/xml, text/xml':'text/html'}
+              });
+              const type=(response.headers.get('content-type')??'').split(';')[0].trim().toLowerCase();
+              const kind=['application/rss+xml','application/xml','text/xml'].includes(type)?'xml':type==='text/html'?'html':'other';
+              if(!response.ok) return {id:source.id,http:response.status,kind,ok:false,reason:'HTTP response not successful; redirects not followed'};
+              if(!response.body) return {id:source.id,http:response.status,kind,ok:false,reason:'Empty response'};
+              const decoder=new TextDecoder();let size=0,body='';
+              for await(const chunk of response.body){
+                size+=chunk.length;
+                if(size>5000000) throw Error('Size limit exceeded');
+                body+=decoder.decode(chunk,{stream:true});
+              }
+              body+=decoder.decode();
+              if(source.kind==='rss'){
+                let count=0,channel=false,path=[];
+                const parser=new SaxesParser();
+                parser.on('doctype',()=>{throw Error('Forbidden XML document type');});
+                parser.on('opentag',({name})=>{
+                  path.push(name);
+                  if(path.join('/')==='rss/channel') channel=true;
+                  if(path.join('/')==='rss/channel/item') count++;
+                });
+                parser.on('closetag',()=>path.pop());
+                parser.write(body).close();
+                return {id:source.id,http:response.status,kind,items:count,ok:channel&&count>0,reason:'RSS shape check only'};
+              }
+              // This checks only that news-like HTML is available, not whether any
+              // particular notice or deadline is current or legally applicable.
+              const hasNews=/Latest\s+News/i.test(body);
+              const hasDate=/\b\d{1,2}[-\s](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[-\s]\d{4}\b/i.test(body);
+              return {id:source.id,http:response.status,kind,hasNews,hasDate,ok:kind==='html'&&hasNews&&hasDate,reason:'News markup check only'};
+            }catch{
+              return {id:source.id,ok:false,reason:'Network, size or parsing failure'};
+            }
+          }
+          let failed=false;
+          for(const source of candidates){
+            const result=await probe(source);
+            console.log(JSON.stringify(result));
+            if(!result.ok) failed=true;
+          }
+          if(failed) process.exitCode=1;
+          NODE
