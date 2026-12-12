@@ -8,7 +8,7 @@ export const sources = [
   {id:'sebi-publications',label:'SEBI circulars and press releases',authority:'Securities and Exchange Board of India',url:'https://www.sebi.gov.in/sebirss.xml'},
   {"id":"cbdt-circulars","label":"CBDT circulars","type":"Circular","authority":"Central Board of Direct Taxes","url":"https://wm.incometaxindia.gov.in/circular-rss-feed/-/asset_publisher/bxhj/rss"},
   {"id":"cbdt-notifications","label":"CBDT notifications","type":"Notification","authority":"Central Board of Direct Taxes","url":"https://wm.incometaxindia.gov.in/notification-rss-feed/-/asset_publisher/bxhj/rss"},
-  {"id":"cbdt-press","label":"Income Tax Department press releases","type":"Press release","authority":"Central Board of Direct Taxes","url":"https://www.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss"}
+  {"id":"cbdt-press","label":"Income Tax Department press releases","type":"Press release","authority":"Central Board of Direct Taxes","url":"https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss"}
 ];
 export function officialDocument(value) {
   const url = new URL(value);
@@ -122,32 +122,83 @@ export function mergeArticles(previous, incoming, timestamp) {
   return [...items.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
 
-export async function readFeed(url, fetcher = fetch) {
-  const response = await fetcher(url,{redirect:'error',signal:AbortSignal.timeout(20_000),
-    headers:{accept:'application/rss+xml, application/xml, text/xml'}});
-  if (!response.ok) throw new Error('HTTP '+response.status);
-  if (!response.body) throw new Error('Empty response');
+// Publish bounded diagnostic categories, never raw response bodies or exceptions.
+class FeedFailure extends Error {}
+function transportFailure(cause) {
+  const code=cause?.cause?.code ?? cause?.code;
+  if (cause?.name === 'TimeoutError' || cause?.name === 'AbortError') return 'Request timed out or aborted';
+  const known=['ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_SOCKET','CERT_HAS_EXPIRED','UNABLE_TO_VERIFY_LEAF_SIGNATURE','SELF_SIGNED_CERT_IN_CHAIN','ERR_TLS_CERT_ALTNAME_INVALID'];
+  return known.includes(code) ? 'Network or TLS failure ('+code+')' : 'Network request failed';
+}
+
+function contentKind(response) {
+  const type=(response.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type === 'text/html') return 'HTML';
+  if (['application/rss+xml','application/atom+xml','application/xml','text/xml'].includes(type)) return 'XML';
+  if (type === 'text/plain') return 'plain text';
+  return type ? 'other' : 'missing';
+}
+
+function redirectKind(url, location) {
+  if (!location) return 'missing destination';
+  try {
+    const target=new URL(location,url);
+    if (target.protocol !== 'https:' || target.username || target.password || target.port) return 'unsafe destination';
+    if (target.hostname === new URL(url).hostname) return 'same host';
+    if (['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in','wmstatic-prd.incometaxindia.gov.in'].includes(target.hostname)) return 'CBDT host';
+    return 'different host';
+  } catch { return 'invalid destination'; }
+}
+
+export async function readFeed(url, fetcher = fetch, onResponse = () => {}) {
+  let response;
+  try {
+    // Inspect redirect metadata without following any redirect.
+    response = await fetcher(url,{redirect:'manual',signal:AbortSignal.timeout(20_000),
+      headers:{accept:'application/rss+xml, application/xml, text/xml'}});
+  } catch(cause) { throw new FeedFailure(transportFailure(cause)); }
+  onResponse('HTTP '+response.status+'; content type '+contentKind(response));
+  if ([301,302,303,307,308].includes(response.status)) {
+    throw new FeedFailure('HTTP '+response.status+' redirect blocked ('+redirectKind(url,response.headers.get('location'))+')');
+  }
+  if (!response.ok) throw new FeedFailure('HTTP '+response.status);
+  if (!response.body) throw new FeedFailure('Empty response');
   let size = 0;
   const decoder = new TextDecoder(), chunks = [];
-  for await (const chunk of response.body) {
-    size += chunk.length;
-    if (size > 10_000_000) throw new Error('Feed exceeds size limit');
-    chunks.push(decoder.decode(chunk,{stream:true}));
+  try {
+    for await (const chunk of response.body) {
+      size += chunk.length;
+      if (size > 10_000_000) throw new FeedFailure('Feed exceeds size limit');
+      chunks.push(decoder.decode(chunk,{stream:true}));
+    }
+  } catch(cause) {
+    if (cause instanceof FeedFailure) throw cause;
+    throw new FeedFailure('Response body read failed: '+transportFailure(cause));
   }
   return chunks.join('')+decoder.decode();
 }
 
-export async function collect(source, previous, {read = readFeed, now = new Date(), pause = ms => new Promise(resolve => setTimeout(resolve,ms))} = {}) {
+export async function collect(source, previous, {read = (url, report) => readFeed(url,fetch,report), now = new Date(), pause = ms => new Promise(resolve => setTimeout(resolve,ms))} = {}) {
   const lastAttempt = now.toISOString();
   let error;
   for(let attempt=0;attempt<3;attempt++){
+    let phase='fetch', responseInfo='';
     try{
-      const result = parseFeed(await read(source.url),source,lastAttempt);
+      const xml=await read(source.url, info => {responseInfo=info;});
+      phase='parse';
+      const result = parseFeed(xml,source,lastAttempt);
       return {status:{id:source.id,label:source.label,lastAttempt,lastSuccess:lastAttempt,
         error:result.invalid ? result.invalid+' entries could not be verified and were withheld.' : null,
         failureCount:0},articles:result.articles};
     }catch(cause){
-      error = /^HTTP \d{3}$/.test(cause.message) ? cause.message : 'Fetch or validation failed';
+      if (phase === 'parse') {
+        const reason=cause?.message === 'No valid announcements parsed' ? 'No valid announcements parsed' :
+          cause?.message === 'DOCTYPE is forbidden' ? 'Forbidden XML document type' : 'XML parsing failed';
+        error=reason+(responseInfo ? ' ('+responseInfo+')' : '');
+      } else {
+        error=cause instanceof FeedFailure || /^HTTP \d{3}$/.test(cause?.message ?? '') ? cause.message : transportFailure(cause);
+        if (responseInfo) error+=' ('+responseInfo+')';
+      }
       if (attempt<2) await pause(1000 * 2**attempt);
     }
   }
