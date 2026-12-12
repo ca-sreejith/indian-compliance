@@ -51,7 +51,7 @@ test('failed retrieval retries with backoff and keeps last successful check',asy
 test('fetch rejects HTTP error and requests no redirects',async()=>{
   await assert.rejects(readFeed(source.url,async (url,options)=>{
     assert.equal(url,source.url);
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     return new Response('unavailable',{status:403});
   }),/HTTP 403/);
 });
@@ -82,4 +82,42 @@ test('CBDT adapter accepts official content but rejects cross-authority and arbi
 
 test('CBDT canonical document path includes notice-number year and punctuation',()=>{
  for(const url of ['https://wm.incometaxindia.gov.in/w/notification-no.-47/2026-f.-no.-370142/7/2026-tpl-/-g.s.r.-228-e-','https://www.incometaxindia.gov.in/w/circular-no.-7/2026-extension-of-timelines-for-filing-of-various-reports-of-audit-and-income-tax-returns-itrs-for-the-assessment-year-2026-27']){const result=officialDocument(url);assert.ok(result.id.startsWith('cbdt-'));assert.equal(result.url,url);}
+});
+
+test('all CBDT subscription URLs use the published wm host',()=>{
+  const cbdt=sources.filter(s=>s.id.startsWith('cbdt-'));
+  assert.equal(cbdt.length,3);
+  for(const s of cbdt) assert.equal(new URL(s.url).hostname,'wm.incometaxindia.gov.in');
+});
+test('redirect diagnostic never follows or discloses the raw destination',async()=>{
+  let calls=0;
+  await assert.rejects(readFeed(source.url,async(url,options)=>{
+    calls++;
+    assert.equal(options.redirect,'manual');
+    return new Response(null,{status:302,headers:{location:'https://untrusted.example/private?token=secret'}});
+  }),{message:'HTTP 302 redirect blocked (different host)'});
+  assert.equal(calls,1);
+});
+test('network diagnostics use bounded known codes and no raw messages',async()=>{
+  await assert.rejects(readFeed(source.url,async()=>{
+    throw new TypeError('private response body',{cause:{code:'ENOTFOUND'}});
+  }),{message:'Network or TLS failure (ENOTFOUND)'});
+  await assert.rejects(readFeed(source.url,async()=>{
+    throw new Error('private response body');
+  }),{message:'Network request failed'});
+});
+test('invalid RSS and malformed XML are distinguishable without leaking response text',async()=>{
+  const options={now:new Date(time),pause:async()=>{}};
+  for(const [payload,expected] of [
+    ['<html>private challenge</html>','No valid announcements parsed (HTTP 200; content type HTML)'],
+    ['<rss><channel>private','XML parsing failed (HTTP 200; content type HTML)'],
+    ['<!DOCTYPE rss><rss/>','Forbidden XML document type (HTTP 200; content type HTML)']
+  ]){
+    const result=await collect(source,{lastSuccess:time,failureCount:2},{...options,
+      read:(url,report)=>readFeed(url,async()=>new Response(payload,{headers:{'content-type':'text/html'}}),report)});
+    assert.equal(result.status.error,expected);
+    assert.equal(result.status.failureCount,3);
+    assert.equal(result.status.lastSuccess,time);
+    assert.deepEqual(result.articles,[]);
+  }
 });
