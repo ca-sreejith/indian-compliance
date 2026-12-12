@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
       "lastSuccess": "2026-12-11T15:27:36.699Z",
-      "error": "Fetch or validation failed",
-      "failureCount": 1
+      "error": "No valid announcements parsed (HTTP 200; content type XML)",
+      "failureCount": 2
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
       "lastSuccess": "2026-12-12T08:18:24.635Z",
-      "error": null,
-      "failureCount": 0
+      "error": "No valid announcements parsed (HTTP 200; content type XML)",
+      "failureCount": 1
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
-      "lastSuccess": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
+      "lastSuccess": "2026-12-12T18:31:44.058Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
       "lastSuccess": null,
-      "error": "Fetch or validation failed",
-      "failureCount": 6
+      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
+      "failureCount": 7
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
       "lastSuccess": null,
-      "error": "Fetch or validation failed",
-      "failureCount": 6
+      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
+      "failureCount": 7
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastAttempt": "2026-12-12T18:31:44.058Z",
       "lastSuccess": null,
-      "error": "HTTP 403",
-      "failureCount": 6
+      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
+      "failureCount": 7
     }
   ],
   "items": [
