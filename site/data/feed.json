@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
       "lastSuccess": "2026-12-11T15:27:36.699Z",
-      "error": null,
-      "failureCount": 0
+      "error": "Fetch or validation failed",
+      "failureCount": 1
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
-      "lastSuccess": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastSuccess": "2026-12-12T08:18:24.635Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
-      "lastSuccess": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
+      "lastSuccess": "2026-12-12T08:18:24.635Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 5
+      "failureCount": 6
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
       "lastSuccess": null,
       "error": "Fetch or validation failed",
-      "failureCount": 5
+      "failureCount": 6
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-11T15:27:36.699Z",
+      "lastAttempt": "2026-12-12T08:18:24.635Z",
       "lastSuccess": null,
       "error": "HTTP 403",
-      "failureCount": 5
+      "failureCount": 6
     }
   ],
   "items": [
@@ -1087,6 +1087,126 @@
       "date": "2026-11-30",
       "retrievedAt": "2026-12-04T21:24:11.926Z",
       "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64021",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64021",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 2-day Variable Rate Repo (VRR) auction held on November 23, 2026",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64022",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64022",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on November 21, 2026",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64023",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64023",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on November 22, 2026",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64024",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64024",
+      "authority": "Reserve Bank of India",
+      "title": "Result of Yield/Price Based Auction of State Government Securities",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64025",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025",
+      "authority": "Reserve Bank of India",
+      "title": "RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64026",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026",
+      "authority": "Reserve Bank of India",
+      "title": "RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64027",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64027",
+      "authority": "Reserve Bank of India",
+      "title": "State Government Securities - Full Auction Result",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64028",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64028",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64029",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64029",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of Government of India Dated Securities",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64030",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64030",
+      "authority": "Reserve Bank of India",
+      "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series I due on November 25, 2026",
+      "date": "2026-11-23",
+      "retrievedAt": "2026-12-12T08:18:24.635Z",
+      "type": "Press release",
       "number": null,
       "candidate": null,
       "corrections": []
