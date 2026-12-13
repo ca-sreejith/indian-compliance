@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
       "lastSuccess": "2026-12-13T00:18:37.097Z",
-      "error": null,
-      "failureCount": 0
+      "error": "No valid announcements parsed (HTTP 200; content type XML)",
+      "failureCount": 1
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
       "lastSuccess": "2026-12-13T00:18:37.097Z",
-      "error": null,
-      "failureCount": 0
+      "error": "No valid announcements parsed (HTTP 200; content type XML)",
+      "failureCount": 1
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
-      "lastSuccess": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
+      "lastSuccess": "2026-12-13T13:39:19.659Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 8
+      "failureCount": 9
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 8
+      "failureCount": 9
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-13T00:18:37.097Z",
+      "lastAttempt": "2026-12-13T13:39:19.659Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 8
+      "failureCount": 9
     }
   ],
   "items": [
