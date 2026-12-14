@@ -4,53 +4,77 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
-      "lastSuccess": "2026-12-13T00:18:37.097Z",
-      "error": "No valid announcements parsed (HTTP 200; content type XML)",
-      "failureCount": 1
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastSuccess": "2026-12-14T05:10:44.033Z",
+      "error": null,
+      "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
-      "lastSuccess": "2026-12-13T00:18:37.097Z",
-      "error": "No valid announcements parsed (HTTP 200; content type XML)",
-      "failureCount": 1
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastSuccess": "2026-12-14T05:10:44.033Z",
+      "error": null,
+      "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
-      "lastSuccess": "2026-12-13T13:39:19.659Z",
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastSuccess": "2026-12-14T05:10:44.033Z",
       "error": "5 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 9
+      "failureCount": 10
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 9
+      "failureCount": 10
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-13T13:39:19.659Z",
+      "lastAttempt": "2026-12-14T05:10:44.033Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 9
+      "failureCount": 10
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64190",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64190",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 11, 2026",
+      "date": "2026-12-14",
+      "retrievedAt": "2026-12-14T05:10:44.033Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64191",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64191",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 14, 2026",
+      "date": "2026-12-14",
+      "retrievedAt": "2026-12-14T05:10:44.033Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64180",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180",
