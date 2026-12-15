@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
-      "lastSuccess": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
+      "lastSuccess": "2026-12-15T02:16:32.041Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
-      "lastSuccess": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
+      "lastSuccess": "2026-12-15T02:16:32.041Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
       "lastSuccess": "2026-12-14T05:10:44.033Z",
-      "error": "5 entries could not be verified and were withheld.",
-      "failureCount": 0
+      "error": "No valid announcements parsed (HTTP 200; content type XML)",
+      "failureCount": 1
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 10
+      "failureCount": 11
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 10
+      "failureCount": 11
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-14T05:10:44.033Z",
+      "lastAttempt": "2026-12-15T02:16:32.041Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 10
+      "failureCount": 11
     }
   ],
   "items": [
@@ -70,6 +70,42 @@
       "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 14, 2026",
       "date": "2026-12-14",
       "retrievedAt": "2026-12-14T05:10:44.033Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64192",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64192",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 12, 2026",
+      "date": "2026-12-14",
+      "retrievedAt": "2026-12-15T02:16:32.041Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64193",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64193",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 13, 2026",
+      "date": "2026-12-14",
+      "retrievedAt": "2026-12-15T02:16:32.041Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64194",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64194",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of Government of India Dated Securities",
+      "date": "2026-12-14",
+      "retrievedAt": "2026-12-15T02:16:32.041Z",
       "type": "Press release",
       "number": null,
       "candidate": null,
