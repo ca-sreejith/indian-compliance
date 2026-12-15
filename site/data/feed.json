@@ -4,53 +4,257 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
-      "lastSuccess": "2026-12-15T02:16:32.041Z",
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
+      "lastSuccess": "2026-12-15T21:54:04.352Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
-      "lastSuccess": "2026-12-15T02:16:32.041Z",
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
+      "lastSuccess": "2026-12-15T21:54:04.352Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
-      "lastSuccess": "2026-12-14T05:10:44.033Z",
-      "error": "No valid announcements parsed (HTTP 200; content type XML)",
-      "failureCount": 1
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
+      "lastSuccess": "2026-12-15T21:54:04.352Z",
+      "error": "3 entries could not be verified and were withheld.",
+      "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 11
+      "failureCount": 12
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 11
+      "failureCount": 12
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-15T02:16:32.041Z",
+      "lastAttempt": "2026-12-15T21:54:04.352Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 11
+      "failureCount": 12
     }
   ],
   "items": [
+    {
+      "id": "rbi-id-13786",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786",
+      "authority": "Reserve Bank of India",
+      "title": "Swap Facility for FCNR (B) Deposits",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": "RBI/2026-27/331",
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13787",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13787",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13788",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13788",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13789",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13789",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13790",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13790",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13791",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13791",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13792",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13792",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-id-13793",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64195",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64195",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 14, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64196",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64196",
+      "authority": "Reserve Bank of India",
+      "title": "Scheduled Banks’ Statement of Position in India as on November 30, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64197",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64197",
+      "authority": "Reserve Bank of India",
+      "title": "Result of Yield/Price Based Auction of State Government Securities",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64198",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64198",
+      "authority": "Reserve Bank of India",
+      "title": "State Government Securities - Full Auction Result",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64199",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64199",
+      "authority": "Reserve Bank of India",
+      "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series III due on December 16, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64200",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64200",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 16, 2026",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64201",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201",
+      "authority": "Reserve Bank of India",
+      "title": "RBI Issues Amendment Directions on ‘Branch Authorisation’",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106292",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Rationalisation and harmonisation of disclosures relating to executive remuneration by AMCs",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106293",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Review of Periodic Reporting format for Credit Rating Agencies",
+      "date": "2026-12-15",
+      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64190",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64190",
