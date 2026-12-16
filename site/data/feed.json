@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
-      "lastSuccess": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastSuccess": "2026-12-16T19:58:20.095Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
-      "lastSuccess": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastSuccess": "2026-12-16T19:58:20.095Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
-      "lastSuccess": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastSuccess": "2026-12-16T19:58:20.095Z",
       "error": "3 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 13
+      "failureCount": 14
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 13
+      "failureCount": 14
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-16T09:53:50.972Z",
+      "lastAttempt": "2026-12-16T19:58:20.095Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 13
+      "failureCount": 14
     }
   ],
   "items": [
@@ -100,6 +100,30 @@
       "corrections": []
     },
     {
+      "id": "rbi-prid-64206",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64206",
+      "authority": "Reserve Bank of India",
+      "title": "Conversion/Switch of Government of India Dated Securities",
+      "date": "2026-12-16",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106309",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-electronic-gold-receipts-and-standard-operating-procedures-for-providing-vaulting-services-for-bullion-underlying-the-bullion-related-instruments_106309.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Framework for Electronic Gold Receipts and Standard Operating Procedures for providing Vaulting Services for bullion underlying the bullion related instruments",
+      "date": "2026-12-16",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
       "id": "rbi-id-13786",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786",
       "authority": "Reserve Bank of India",
@@ -117,11 +141,19 @@
       "authority": "Reserve Bank of India",
       "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026",
       "date": "2026-12-15",
-      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/332",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026",
+          "date": "2026-12-15",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-16T19:58:20.095Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13788",
@@ -129,11 +161,19 @@
       "authority": "Reserve Bank of India",
       "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
       "date": "2026-12-15",
-      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/333",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
+          "date": "2026-12-15",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-16T19:58:20.095Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13789",
@@ -161,11 +201,19 @@
       "authority": "Reserve Bank of India",
       "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
       "date": "2026-12-15",
-      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/335",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
+          "date": "2026-12-15",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-16T19:58:20.095Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13791",
@@ -193,11 +241,19 @@
       "authority": "Reserve Bank of India",
       "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
       "date": "2026-12-15",
-      "retrievedAt": "2026-12-15T21:54:04.352Z",
+      "retrievedAt": "2026-12-16T19:58:20.095Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/337",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+          "date": "2026-12-15",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-16T19:58:20.095Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13793",
