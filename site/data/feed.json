@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
-      "lastSuccess": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
+      "lastSuccess": "2026-12-17T22:17:51.747Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
-      "lastSuccess": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
+      "lastSuccess": "2026-12-17T22:17:51.747Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
-      "lastSuccess": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
+      "lastSuccess": "2026-12-17T22:17:51.747Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 17
+      "failureCount": 18
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 17
+      "failureCount": 18
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastAttempt": "2026-12-17T22:17:51.747Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 17
+      "failureCount": 18
     }
   ],
   "items": [
