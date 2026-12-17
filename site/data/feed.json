@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
-      "lastSuccess": "2026-12-17T08:38:31.792Z",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastSuccess": "2026-12-17T16:44:00.671Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
-      "lastSuccess": "2026-12-17T08:38:31.792Z",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastSuccess": "2026-12-17T16:44:00.671Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
-      "lastSuccess": "2026-12-17T08:38:31.792Z",
-      "error": "3 entries could not be verified and were withheld.",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
+      "lastSuccess": "2026-12-17T16:44:00.671Z",
+      "error": null,
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 16
+      "failureCount": 17
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 16
+      "failureCount": 17
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastAttempt": "2026-12-17T16:44:00.671Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 16
+      "failureCount": 17
     }
   ],
   "items": [
@@ -109,6 +109,42 @@
       "type": "Press release",
       "number": null,
       "candidate": "Possible timing change",
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64212",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64212",
+      "authority": "Reserve Bank of India",
+      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Gauhati Co-operative Urban Bank Ltd., Guwahati – Extension of period",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T16:44:00.671Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": "Possible timing change",
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64213",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64213",
+      "authority": "Reserve Bank of India",
+      "title": "RBI imposes monetary penalty on Sai Sanjivani Co-operative Bank Ltd",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T16:44:00.671Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64214",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64214",
+      "authority": "Reserve Bank of India",
+      "title": "Governor’s Interaction with MSMEs and Banks",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T16:44:00.671Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
       "corrections": []
     },
     {
