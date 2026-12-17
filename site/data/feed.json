@@ -4,53 +4,113 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
-      "lastSuccess": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastSuccess": "2026-12-17T08:38:31.792Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
-      "lastSuccess": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastSuccess": "2026-12-17T08:38:31.792Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
-      "lastSuccess": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
+      "lastSuccess": "2026-12-17T08:38:31.792Z",
       "error": "3 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 15
+      "failureCount": 16
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 15
+      "failureCount": 16
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastAttempt": "2026-12-17T08:38:31.792Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 15
+      "failureCount": 16
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64207",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 16, 2026",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T08:38:31.792Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64208",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T08:38:31.792Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64209",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T08:38:31.792Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64210",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64210",
+      "authority": "Reserve Bank of India",
+      "title": "Underwriting Auction for sale of Government Securities for &#8377;33,000 crore on December 18, 2026",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T08:38:31.792Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64211",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64211",
+      "authority": "Reserve Bank of India",
+      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Valsad Mahila Nagrik Sahakari Bank Ltd., Valsad Gujarat– Extension of period",
+      "date": "2026-12-17",
+      "retrievedAt": "2026-12-17T08:38:31.792Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": "Possible timing change",
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64202",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64202",
