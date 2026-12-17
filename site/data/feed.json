@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
-      "lastSuccess": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastSuccess": "2026-12-17T01:28:26.629Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
-      "lastSuccess": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastSuccess": "2026-12-17T01:28:26.629Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
-      "lastSuccess": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
+      "lastSuccess": "2026-12-17T01:28:26.629Z",
       "error": "3 entries could not be verified and were withheld.",
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 14
+      "failureCount": 15
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 14
+      "failureCount": 15
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-16T19:58:20.095Z",
+      "lastAttempt": "2026-12-17T01:28:26.629Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 14
+      "failureCount": 15
     }
   ],
   "items": [
