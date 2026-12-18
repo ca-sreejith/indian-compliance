@@ -4,53 +4,89 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
-      "lastSuccess": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
+      "lastSuccess": "2026-12-18T08:30:18.985Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
-      "lastSuccess": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
+      "lastSuccess": "2026-12-18T08:30:18.985Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
-      "lastSuccess": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
+      "lastSuccess": "2026-12-18T08:30:18.985Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 19
+      "failureCount": 20
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 19
+      "failureCount": 20
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-18T01:34:41.111Z",
+      "lastAttempt": "2026-12-18T08:30:18.985Z",
       "lastSuccess": null,
       "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 19
+      "failureCount": 20
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64215",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 17, 2026",
+      "date": "2026-12-18",
+      "retrievedAt": "2026-12-18T08:30:18.985Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64216",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64216",
+      "authority": "Reserve Bank of India",
+      "title": "Result of Underwriting Auction conducted on December 18, 2026",
+      "date": "2026-12-18",
+      "retrievedAt": "2026-12-18T08:30:18.985Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64217",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64217",
+      "authority": "Reserve Bank of India",
+      "title": "626th Meeting of Central Board of the Reserve Bank of India",
+      "date": "2026-12-18",
+      "retrievedAt": "2026-12-18T08:30:18.985Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64207",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207",
