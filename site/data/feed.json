@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-19T08:10:43.269Z",
-      "lastSuccess": "2026-12-19T08:10:43.269Z",
+      "lastAttempt": "2026-12-19T14:23:41.376Z",
+      "lastSuccess": "2026-12-19T14:23:41.376Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-19T08:10:43.269Z",
-      "lastSuccess": "2026-12-19T08:10:43.269Z",
+      "lastAttempt": "2026-12-19T14:23:41.376Z",
+      "lastSuccess": "2026-12-19T14:23:41.376Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-19T08:10:43.269Z",
-      "lastSuccess": "2026-12-19T08:10:43.269Z",
+      "lastAttempt": "2026-12-19T14:23:41.376Z",
+      "lastSuccess": "2026-12-19T14:23:41.376Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,18 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64225",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225",
+      "authority": "Reserve Bank of India",
+      "title": "171st Special SLBC Meeting for the State of Rajasthan",
+      "date": "2026-12-19",
+      "retrievedAt": "2026-12-19T14:23:41.376Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64215",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215",
