@@ -160,7 +160,12 @@ function redirectKind(url, location) {
       if (/^\/(?:en\/?|web\/guest\/?|home\/?|)$/i.test(target.pathname)) return 'CBDT landing page';
       if (/login|sign.?in|auth|challenge|captcha/i.test(target.pathname)) return 'CBDT authentication or challenge path';
       if (target.search || target.hash) return 'CBDT URL with query or fragment';
-      return 'CBDT host, unrecognised or repeated feed path';
+      // Report only known static path components; never expose arbitrary path
+      // strings, tokens, queries, fragments or raw Location headers.
+      const allowed = new Set(['en','web','guest','group','public','portal','c','o','rss','rss-feed','circular-rss-feed',
+        'notification-rss-feed','press-release-rss-feed','-','asset_publisher','bxhj','home','tax-feeds','circulars','notifications','press-release']);
+      const path = target.pathname.split('/').filter(Boolean).slice(0,12).map(part=>allowed.has(part)?part:'[redacted]').join('/');
+      return 'CBDT host, unrecognised or repeated feed path ('+target.hostname+' /'+path+')';
     }
     if (target.hostname === new URL(url).hostname) return 'same host';
     return 'different host';
@@ -183,7 +188,7 @@ function cbdtFeedRedirect(url, location) {
 }
 
 export async function readFeed(url, fetcher = fetch, onResponse = () => {}) {
-  let response;
+  let response, relocated=false;
   try {
     // Inspect redirect metadata; follow only one exact, allowlisted CBDT RSS relocation.
     const options = {redirect:'manual',signal:AbortSignal.timeout(20_000),
@@ -194,11 +199,12 @@ export async function readFeed(url, fetcher = fetch, onResponse = () => {}) {
       if (next) {
         await response.body?.cancel();
         url = next;
+        relocated = true;
         response = await fetcher(url,options);
       }
     }
   } catch(cause) { throw new FeedFailure(transportFailure(cause)); }
-  onResponse('HTTP '+response.status+'; content type '+contentKind(response));
+  onResponse('HTTP '+response.status+'; content type '+contentKind(response)+(relocated?'; after one approved RSS relocation':''));
   if ([301,302,303,307,308].includes(response.status)) {
     throw new FeedFailure('HTTP '+response.status+' redirect blocked ('+redirectKind(url,response.headers.get('location'))+')');
   }

@@ -168,3 +168,15 @@ test('CBDT RSS redirect never follows authentication, different feeds, unrelated
   await assert.rejects(readFeed(cbdt.url,async()=>{count++;return new Response(null,{status:302,headers:{location:valid}});}),/redirect blocked/);
   assert.equal(count,2);
 });
+
+
+test('CBDT redirect diagnostics reveal no query values or unrecognised sensitive path segments',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-circulars');
+  for (const path of ['/arbitrary-sensitive-value/test-secret','/web/guest?token=private-secret']) {
+    await assert.rejects(readFeed(cbdt.url,async()=>new Response(null,{status:302,headers:{location:'https://www.incometaxindia.gov.in'+path}})),error=>{
+      assert.match(error.message,/redirect blocked/);
+      assert.doesNotMatch(error.message,/arbitrary-sensitive-value|test-secret|private-secret/);
+      return true;
+    });
+  }
+});
