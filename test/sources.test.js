@@ -121,3 +121,74 @@ test('invalid RSS and malformed XML are distinguishable without leaking response
     assert.deepEqual(result.articles,[]);
   }
 });
+
+
+test('RBI bank-specific supervisory period extensions are not calendar candidates',()=>{
+  const bank='Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Test-only Co-operative Bank Ltd. – Extension of period';
+  const rbi=sources.find(s=>s.id==='rbi-press');
+  const testLink='https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=123';
+  const [notice]=parseFeed(rss(item(bank,testLink)),rbi,time).articles;
+  assert.equal(notice.candidate,null);
+  assert.equal(parseFeed(rss(item('Extension of deadline for submission of reports',testLink)),rbi,time).articles[0].candidate,'Possible timing change');
+  assert.equal(parseFeed(rss(item('Extension of period for filing returns',testLink)),rbi,time).articles[0].candidate,'Possible timing change');
+  const old={...notice,candidate:'Possible timing change'};
+  assert.deepEqual(mergeArticles([old],[],time),[notice]);
+  assert.deepEqual(mergeArticles([old],[notice],time),[notice]);
+});
+
+test('CBDT RSS redirects may relocate the exact advertised feed once to an official host',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-circulars'), endpoint=new URL(cbdt.url);
+  const target='https://www.incometaxindia.gov.in/en'+endpoint.pathname;
+  const seen=[];
+  const payload=rss(item('Test-only notification','https://www.incometaxindia.gov.in/w/test-only'));
+  const xml=await readFeed(cbdt.url,async(url,options)=>{
+    seen.push(url);
+    assert.equal(options.redirect,'manual');
+    return url===cbdt.url ? new Response(null,{status:302,headers:{location:target}}) :
+      new Response(payload,{headers:{'content-type':'application/rss+xml'}});
+  });
+  assert.deepEqual(seen,[cbdt.url,target]);
+  assert.equal(parseFeed(xml,cbdt,time).articles.length,1);
+});
+
+test('CBDT RSS redirect never follows authentication, different feeds, unrelated paths or a second redirect',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-circulars'), endpoint=new URL(cbdt.url);
+  const valid='https://www.incometaxindia.gov.in'+endpoint.pathname;
+  for(const location of [
+    'https://www.incometaxindia.gov.in/login','https://www.incometaxindia.gov.in/',
+    valid+'?token=secret',valid+'#fragment','https://www.incometaxindia.gov.in.evil.test'+endpoint.pathname,
+    valid.replace('circular-rss-feed','notification-rss-feed'),
+    valid.replace('https://','http://'),valid.replace('https://','https://x@')
+  ]){
+    let count=0;
+    await assert.rejects(readFeed(cbdt.url,async()=>{count++;return new Response(null,{status:302,headers:{location}});}),/redirect blocked/);
+    assert.equal(count,1);
+  }
+  let count=0;
+  await assert.rejects(readFeed(cbdt.url,async()=>{count++;return new Response(null,{status:302,headers:{location:valid}});}),/redirect blocked/);
+  assert.equal(count,2);
+});
+
+
+test('CBDT redirect diagnostics reveal no query values or unrecognised sensitive path segments',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-circulars');
+  for (const path of ['/arbitrary-sensitive-value/test-secret','/web/guest?token=private-secret']) {
+    await assert.rejects(readFeed(cbdt.url,async()=>new Response(null,{status:302,headers:{location:'https://www.incometaxindia.gov.in'+path}})),error=>{
+      assert.match(error.message,/redirect blocked/);
+      assert.doesNotMatch(error.message,/arbitrary-sensitive-value|test-secret|private-secret/);
+      return true;
+    });
+  }
+});
+
+
+test('ordinary CBDT feed relocation with duplicate separators stays on the exact equivalent path',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-notifications'), endpoint=new URL(cbdt.url);
+  const target='https://www.incometaxindia.gov.in/'+endpoint.pathname;
+  const seen=[];
+  await readFeed(cbdt.url,async url=>{
+    seen.push(url);
+    return url===cbdt.url?new Response(null,{status:302,headers:{location:target}}):new Response('<rss/>');
+  });
+  assert.deepEqual(seen,[cbdt.url,target]);
+});
