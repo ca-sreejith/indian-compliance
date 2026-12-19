@@ -165,7 +165,7 @@ function redirectKind(url, location) {
       const allowed = new Set(['en','web','guest','group','public','portal','c','o','rss','rss-feed','circular-rss-feed',
         'notification-rss-feed','press-release-rss-feed','-','asset_publisher','bxhj','home','tax-feeds','circulars','notifications','press-release']);
       const path = target.pathname.split('/').filter(Boolean).slice(0,12).map(part=>allowed.has(part)?part:'[redacted]').join('/');
-      return 'CBDT host, unrecognised or repeated feed path ('+target.hostname+' /'+path+')';
+      return 'CBDT host, unrecognised or repeated feed path ('+target.hostname+' /'+path+(target.pathname.includes('//')?'; duplicated separators':'')+')';
     }
     if (target.hostname === new URL(url).hostname) return 'same host';
     return 'different host';
@@ -181,7 +181,9 @@ function cbdtFeedRedirect(url, location) {
     if (!location || !sources.some(source=>source.id.startsWith('cbdt-') && source.url === origin.href)) return null;
     if (target.protocol !== 'https:' || target.username || target.password || target.port || target.search || target.hash) return null;
     if (!['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in'].includes(target.hostname)) return null;
-    const normalized = target.pathname.replace(/^\/(?:en\/|web\/guest\/)/, '/').replace(/\/$/, '');
+    // The publisher may emit duplicated slash separators. Compare only the
+    // normalized path, while fetching the exact Location from the official host.
+    const normalized = target.pathname.replace(/\/{2,}/g,'/').replace(/^\/(?:en\/|web\/guest\/)/, '/').replace(/\/$/, '');
     if (normalized !== origin.pathname || target.href === origin.href) return null;
     return target.href;
   } catch { return null; }

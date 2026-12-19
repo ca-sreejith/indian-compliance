@@ -180,3 +180,15 @@ test('CBDT redirect diagnostics reveal no query values or unrecognised sensitive
     });
   }
 });
+
+
+test('ordinary CBDT feed relocation with duplicate separators stays on the exact equivalent path',async()=>{
+  const cbdt=sources.find(s=>s.id==='cbdt-notifications'), endpoint=new URL(cbdt.url);
+  const target='https://www.incometaxindia.gov.in/'+endpoint.pathname;
+  const seen=[];
+  await readFeed(cbdt.url,async url=>{
+    seen.push(url);
+    return url===cbdt.url?new Response(null,{status:302,headers:{location:target}}):new Response('<rss/>');
+  });
+  assert.deepEqual(seen,[cbdt.url,target]);
+});
