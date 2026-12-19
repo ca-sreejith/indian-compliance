@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-19T19:54:07.624Z",
-      "lastSuccess": "2026-12-19T19:54:07.624Z",
+      "lastAttempt": "2026-12-19T23:12:42.167Z",
+      "lastSuccess": "2026-12-19T23:12:42.167Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-19T19:54:07.624Z",
-      "lastSuccess": "2026-12-19T19:54:07.624Z",
+      "lastAttempt": "2026-12-19T23:12:42.167Z",
+      "lastSuccess": "2026-12-19T23:12:42.167Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-19T19:54:07.624Z",
-      "lastSuccess": "2026-12-19T19:54:07.624Z",
+      "lastAttempt": "2026-12-19T23:12:42.167Z",
+      "lastSuccess": "2026-12-19T23:12:42.167Z",
       "error": null,
       "failureCount": 0
     },
