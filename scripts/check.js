@@ -46,9 +46,10 @@ for(const rule of data.rules){
   const formula=rule.formula;
   assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
   if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'||formula.offsetDays!==undefined?31:28));
+  if(formula.offsetMonths!==undefined)assert.ok(formula.kind==='quarterly'&&Number.isInteger(formula.offsetMonths)&&formula.offsetMonths>=1&&formula.offsetMonths<=12);
   if(formula.marchOffsetMonths!==undefined)assert.ok(formula.kind==='quarterly'&&Number.isInteger(formula.marchOffsetMonths)&&formula.marchOffsetMonths>=1&&formula.marchOffsetMonths<=12);
   if(formula.kind==='monthly'&&formula.offsetDays!==undefined)assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=1&&formula.offsetDays<=60);
-  if(formula.months!==undefined)assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
+  if(formula.months!==undefined && formula.kind!=='event')assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));
   if(formula.kind==='annual'){
     assert.ok(['financial-year','calendar-year','tax-year'].includes(formula.basis));
     assert.ok(Number.isInteger(formula.anchorMonth)&&formula.anchorMonth>=1&&formula.anchorMonth<=12);
@@ -57,7 +58,7 @@ for(const rule of data.rules){
       assert.ok(validDate('2027-'+String(formula.dueMonth).padStart(2,'0')+'-'+String(formula.dueDay).padStart(2,'0')));
     }else assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=0&&formula.offsetDays<=60);
   }
-  if(formula.kind==='event')assert.ok(Number.isInteger(formula.days)&&formula.days>=0&&string(formula.trigger));
+  if(formula.kind==='event')assert.ok(string(formula.trigger)&&((Number.isInteger(formula.days)&&formula.days>=0&&formula.months===undefined)||(formula.days===undefined&&Number.isInteger(formula.months)&&formula.months>=1&&formula.months<=12)));
 }
 assert.ok(unique(data.amendments.map(item=>item.id)));
 assert.ok(unique(data.amendments.map(item=>JSON.stringify([item.ruleId,item.scope,item.period,item.sequence]))));

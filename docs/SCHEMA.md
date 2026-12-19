@@ -17,3 +17,6 @@ Rule status is agent-checked (source research, not independent signoff), reviewe
 
 
 Source status may include `paused: true` and a nonempty `pauseReason`. Pause is a policy state, not success or failure: last attempt/success, last error and failure count remain historical. No retrieval is attempted. UI and monitor share the policy in the pure engine; active-source probes and alerts skip explicitly paused statuses only after the monitor runs.
+
+## Phase 2 formula extensions
+Quarterly `offsetMonths` defaults to 1 (month after quarter end); `marchOffsetMonths` overrides it for the March quarter. `day` clamps to the target month's last day. Event formulas use exactly one of `days` or `months`; month addition preserves the day if possible, otherwise clamps to month end. GSTR-10 uses the actual later of the cancellation date and cancellation order date, with confirmed standard-route applicability. Half-year MSME records use separate stable IDs and annual calendar-year keys; October–March denotes the period ending in the displayed year.

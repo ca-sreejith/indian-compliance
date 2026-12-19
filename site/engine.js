@@ -3,6 +3,15 @@ export const iso = date => date.toISOString().slice(0, 10);
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) && iso(new Date(value)) === value;
 export const addDays = (value, days) => iso(new Date(Date.parse(value) + days * day));
+// Calendar-month addition clamps to the last day when the target month is shorter.
+export function addMonths(value, months) {
+  const date = new Date(value), originalDay = date.getUTCDate();
+  date.setUTCDate(1);
+  date.setUTCMonth(date.getUTCMonth()+months);
+  const after = new Date(date); after.setUTCMonth(after.getUTCMonth()+1);
+  date.setUTCDate(Math.min(originalDay, new Date(+after-day).getUTCDate()));
+  return iso(date);
+}
 export const daysBetween = (start, end) => (Date.parse(end) - Date.parse(start)) / day;
 export const todayIST = (now = new Date()) => iso(new Date(+now + 330 * 60_000));
 export const inWindow = (due, today) => due >= today && due <= addDays(today, 7);
@@ -49,7 +58,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
       if (formula.kind === 'monthly' && (!formula.months || formula.months.includes(monthNumber))) emit(month,formula.offsetDays!==undefined?addDays(addDays(iso(next),-1),formula.offsetDays):addDays(iso(next),formula.day - 1));
       if (formula.kind === 'quarterly' && monthNumber % 3 === 0) {
         const dueMonth=new Date(next);
-        if(monthNumber===3 && formula.marchOffsetMonths) dueMonth.setUTCMonth(dueMonth.getUTCMonth()+formula.marchOffsetMonths-1);
+        dueMonth.setUTCMonth(dueMonth.getUTCMonth()+(monthNumber===3?(formula.marchOffsetMonths??formula.offsetMonths??1):(formula.offsetMonths??1))-1);
         const afterDueMonth=new Date(dueMonth);afterDueMonth.setUTCMonth(afterDueMonth.getUTCMonth()+1);
         const dueDay=Math.min(formula.day,new Date(+afterDueMonth-day).getUTCDate());
         emit(year+'-Q'+monthNumber/3,addDays(iso(dueMonth),dueDay - 1));
@@ -80,7 +89,7 @@ export function eventResults(dataset, event, asOf = todayIST()) {
     .map(rule => {
       const status = applicability(rule, event.facts);
       return {rule, status, item: status === 'confirmed' ?
-        occurrence(rule, event.date, addDays(event.date, rule.formula.days), dataset.amendments, asOf) : null};
+        occurrence(rule, event.date, rule.formula.months!==undefined?addMonths(event.date,rule.formula.months):addDays(event.date, rule.formula.days), dataset.amendments, asOf) : null};
     }).filter(result => result.status !== 'outside-scope');
 }
 
