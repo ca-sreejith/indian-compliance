@@ -12,3 +12,8 @@
 - Added an IST deadline dashboard, compliance directory, browser-local event calculator and coverage register.
 - Added twelve statutory rules, five historical GST revisions and the first validated RBI announcement snapshot.
 - Added a scheduled official-feed monitor, failure reporting, validation, CI and gated GitHub Pages deployment.
+
+## 2026-12-19 — Phase 2 statutory coverage tranche
+- Added 14 source-linked agent-checked records (64 total) covering withholding certificates, TP report, company/LLP event filings, MSME reporting, FEMA reporting and GST final return.
+- Added quarterly month offsets, calendar-month event arithmetic, route-confirmation controls and regression tests.
+- Updated coverage register; labour transition, local and additional sector obligations remain pending. No independent review or automatic CBDT coverage claimed.

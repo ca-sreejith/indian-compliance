@@ -5,7 +5,7 @@ An independent, open-source statutory deadline reference for India, designed and
 ## Features
 - Home: upcoming common and other obligations, accessible flip cards, next due, IST today-plus-seven-day strip, local event deadlines and downloadable calendar reminders.
 - Directory: search and industry, entity and state filters; removable chips; chronological results with frequency and urgency; compact record details with official sources.
-- 50 source-linked rule records, existing scoped extensions, event-based calculator and a coverage register. No nationwide completeness or independent professional signoff is claimed.
+- 64 source-linked rule records, existing scoped extensions, event-based calculator and a coverage register. Phase 2 adds certified withholding, transfer pricing, MSME, LLP, FEMA and GST cancellation routes; labour-code transition and local laws remain under research. No nationwide completeness or independent professional signoff is claimed.
 - RBI and SEBI metadata adapters are active. All three CBDT adapters are paused after HTTP 403; Income Tax rules remain available as standard source-checked defaults but later relief may be missing. Updates displays actual source status; absence of notices is not proof of absence of changes. The monitor cannot alter legal rules.
 - No accounts, paid services, analytics, sensitive uploads or credentials. Theme, filter and event data are stored locally.
 

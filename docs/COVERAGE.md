@@ -38,3 +38,15 @@ The feed stores public metadata only. A failed fetch preserves the last success 
 
 ## Monitoring status — Phase 1, 19 December 2026
 RBI notifications, RBI press releases and SEBI publications remain active. CBDT circulars, notifications and press releases are deliberately paused after a verified HTTP 403 response. No automatic Income Tax extension monitoring is claimed; users must check official notices. Existing Income Tax statutory rules are retained. GST and MCA monitoring and nationwide statutory coverage remain incomplete. Historical coverage and evidence above are preserved as research snapshots.
+
+## Phase 2 statutory expansion — 19 December 2026
+14 new agent-checked records (64 total). Income Tax period coverage begins 1 April 2026; other new records start with December 2026 periods/events rather than claiming verified historical completeness. These are standard deadlines, not guarantees against later relief. All records link to exact primary evidence; no independent reviewer is recorded.
+| Scope | Added | Primary evidence |
+| --- | --- | --- |
+| Income Tax | Forms 131, 132, 133; section 172 Form 48 | [Rule 215 certificates](https://www.incometaxindia.gov.in/documents/d/guest/fn-130-131-132-133), [Form 48 FAQ](https://www.incometaxindia.gov.in/documents/d/guest/form-48-faqs#page=1) |
+| MCA | MGT-14 reportable special resolution | [Companies Act, section 117](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=78) |
+| LLP | Initial and amended agreement Form 3; partner appointment/cessation and name/address change Form 4 | [MCA incorporation guidance](https://www.mca.gov.in/LLP/pdf/HowToIncorporateLLP.pdf#page=3), [Form 4 instruction kit](https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP_Form_No_%204.pdf#page=3) |
+| MSME | Half-yearly MSME Form I, both periods; only qualifying pending payments | [2019 order](https://www.mca.gov.in/Ministry/pdf/MSMESpecifiedCompanies_22012019.pdf#page=4), [2024 amendment](https://www.mca.gov.in/bin/dms/getdocument?mds=5d6WlpyCZCPzZo0CHi%252B7oA%253D%253D&type=open#page=5) |
+| FEMA | FC-GPR and LLP-I | [RBI list of returns](https://www.rbi.org.in/Scripts/BS_ListOfAllReturns.aspx) |
+| GST | Standard section 45 GSTR-10 post-cancellation route; input later of dates | [CGST Act section 45](https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf#page=51), [GSTN FAQ](https://tutorial.gst.gov.in/userguide/returns/FAQs_GSTR-10.htm) |
+Pending: EPF/ESI current contribution scheme and regulation transition; old date sources exist but current transitional applicability is not established. Kerala renewals and professional tax require current legislation and local-scope/expiry logic; other states, local bodies, SEBI, AS/Ind AS and remaining sectors remain pending. Historical Income Tax rules and broader extensions are not backfilled. CBDT automatic feed remains paused per Phase 1.

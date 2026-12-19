@@ -2653,6 +2653,707 @@
       "lateFee": null,
       "tip": null,
       "preparation": null
+    },
+    {
+      "id": "it-cert-131",
+      "title": "Form 131 · quarterly TDS certificate",
+      "form": "Form 131",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Section 395(4); rule 215(1), rule 219",
+      "purpose": "Issue the prescribed certificate to the deductee or collectee.",
+      "conditions": "Only where certificate 131 is required against Forms 140 and 144. Standard due date is 15 days after the corresponding quarterly statement due date; verify any official relief.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 15,
+        "offsetMonths": 2,
+        "marchOffsetMonths": 3
+      },
+      "requires": {
+        "certificate131Required": true
+      },
+      "sources": [
+        "https://wm.incometaxindia.gov.in/w/rule-215-1",
+        "https://www.incometaxindia.gov.in/documents/d/guest/fn-130-131-132-133#page=3"
+      ],
+      "scope": "it-cert-131",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Withholding or reporting duties may apply across industries, subject to the specific statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only where certificate 131 is required against Forms 140 and 144. Standard due date is 15 days after the corresponding quarterly statement due date; verify any official relief.",
+      "related": [
+        "it-statement-140",
+        "it-statement-144"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "it-cert-133",
+      "title": "Form 133 · quarterly TCS certificate",
+      "form": "Form 133",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Section 395(4); rule 215(1), rule 219",
+      "purpose": "Issue the prescribed certificate to the deductee or collectee.",
+      "conditions": "Only where certificate 133 is required against Form 143. Standard due date is 15 days after the corresponding quarterly statement due date; verify any official relief.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 15,
+        "offsetMonths": 2,
+        "marchOffsetMonths": 3
+      },
+      "requires": {
+        "certificate133Required": true
+      },
+      "sources": [
+        "https://wm.incometaxindia.gov.in/w/rule-215-1",
+        "https://www.incometaxindia.gov.in/documents/d/guest/fn-130-131-132-133#page=4"
+      ],
+      "scope": "it-cert-133",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Withholding or reporting duties may apply across industries, subject to the specific statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only where certificate 133 is required against Form 143. Standard due date is 15 days after the corresponding quarterly statement due date; verify any official relief.",
+      "related": [
+        "it-statement-143"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "it-cert-132",
+      "title": "Form 132 · transaction-specific TDS certificate",
+      "form": "Form 132",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Section 395(4); rule 215(1)",
+      "purpose": "Issue TDS certificate for a covered Form 141 transaction.",
+      "conditions": "Only for covered Form 141 transactions. Standard certificate deadline is 15 days after the Form 141 due date (30 days after deduction month-end), not the date actually filed. Check relief.",
+      "formula": {
+        "kind": "monthly",
+        "day": 30,
+        "offsetDays": 45
+      },
+      "requires": {
+        "certificate132Required": true
+      },
+      "sources": [
+        "https://wm.incometaxindia.gov.in/w/rule-215-1",
+        "https://www.incometaxindia.gov.in/documents/d/guest/fn-130-131-132-133#page=3",
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-3932"
+      ],
+      "scope": "it-cert-132",
+      "state": null,
+      "classification": "common",
+      "industries": [],
+      "entities": [],
+      "rationale": "Withholding or reporting duties may apply across industries, subject to the specific statutory route.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only for covered Form 141 transactions. Standard certificate deadline is 15 days after the Form 141 due date (30 days after deduction month-end), not the date actually filed. Check relief.",
+      "related": [
+        "it-form-141"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "it-tp-report48",
+      "title": "Form 48 · transfer pricing accountant report",
+      "form": "Form 48",
+      "authority": "Income Tax Department / CBDT",
+      "law": "Income-tax Act, 2025 and Income-tax Rules, 2026",
+      "reference": "Sections 172, 173 and 263(1)(c); rule 85",
+      "purpose": "Furnish the accountant report on international or specified domestic transactions.",
+      "conditions": "Only section 172 cases, including international or specified domestic transactions. Standard date one month before the 30 November return deadline; check official relief.",
+      "formula": {
+        "kind": "annual",
+        "basis": "tax-year",
+        "anchorMonth": 3,
+        "dueMonth": 10,
+        "dueDay": 31
+      },
+      "requires": {
+        "section172ReportRequired": true
+      },
+      "sources": [
+        "https://www.incometaxindia.gov.in/documents/d/guest/form-48-faqs#page=1",
+        "https://www.incometaxindia.gov.in/documents/d/guest/income-tax-document-income-tax-rules-2026_2026-04-18_10-56-56_45638f_en#page=102",
+        "https://www.incometaxindia.gov.in/documents/20117/42998/Section-263_2026-05-06_02-04-23_affd3b_en.pdf/31062086-cbf9-1b8e-1623-9a0cb768ae20?t=1779519582807&version=2.0#page=1"
+      ],
+      "scope": "it-tp-report48",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.incometax.gov.in/",
+      "legalEffectiveFrom": "2026-04-01",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only section 172 cases, including international or specified domestic transactions. Standard date one month before the 30 November return deadline; check official relief.",
+      "related": [
+        "it-return-tp"
+      ],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-mgt14-special",
+      "title": "MGT-14 · reportable special resolution",
+      "form": "MGT-14",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 117(1), (3)(a); Companies (Management and Administration) Rules, rule 24",
+      "purpose": "File a reportable special resolution with the Registrar.",
+      "conditions": "Only a special resolution reportable under section 117(3)(a); other resolution categories and exemptions require separate review.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Reportable special resolution passed",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "reportableSpecialResolution": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf#page=78"
+      ],
+      "scope": "mca-mgt14-special",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only a special resolution reportable under section 117(3)(a); other resolution categories and exemptions require separate review.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "llp-form3-initial",
+      "title": "Form 3 · initial LLP agreement",
+      "form": "Form 3",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008 and LLP Rules, 2009",
+      "reference": "LLP Rules, 2009, rule 21; MCA Form 3 FAQ",
+      "purpose": "File information about the initial LLP agreement.",
+      "conditions": "Applicable LLP agreement filing; calculate from incorporation for initial filing or the date of change for amendment.",
+      "formula": {
+        "kind": "event",
+        "trigger": "LLP incorporated",
+        "days": 30
+      },
+      "requires": {
+        "entity": "LLP"
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf#page=1",
+        "https://www.mca.gov.in/LLP/pdf/HowToIncorporateLLP.pdf#page=3"
+      ],
+      "scope": "llp-form3-initial",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Applicable LLP agreement filing; calculate from incorporation for initial filing or the date of change for amendment.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "llp-form3-change",
+      "title": "Form 3 · LLP agreement change",
+      "form": "Form 3",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008 and LLP Rules, 2009",
+      "reference": "LLP Rules, 2009, rule 21; MCA Form 3 FAQ",
+      "purpose": "File particulars of a change to the LLP agreement.",
+      "conditions": "Applicable LLP agreement filing; calculate from incorporation for initial filing or the date of change for amendment.",
+      "formula": {
+        "kind": "event",
+        "trigger": "LLP agreement changed",
+        "days": 30
+      },
+      "requires": {
+        "entity": "LLP"
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf#page=1",
+        "https://www.mca.gov.in/LLP/pdf/HowToIncorporateLLP.pdf#page=3"
+      ],
+      "scope": "llp-form3-change",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Applicable LLP agreement filing; calculate from incorporation for initial filing or the date of change for amendment.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "llp-form4-partner",
+      "title": "Form 4 · partner appointment or cessation",
+      "form": "Form 4",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008 and LLP Rules, 2009",
+      "reference": "LLP Act, section 25(2); LLP Rules, rule 22",
+      "purpose": "Notify the Registrar of the applicable partner change.",
+      "conditions": "Only the LLP's Registrar filing. Separate partner-to-LLP notification duty is not covered.",
+      "formula": {
+        "kind": "event",
+        "trigger": "LLP partner appointed or ceased",
+        "days": 30
+      },
+      "requires": {
+        "entity": "LLP"
+      },
+      "sources": [
+        "https://upload.indiacode.nic.in/view-casepdf?id=AC_CEN_22_29_00007_200906_1517807325904&type=act#page=13",
+        "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP_Form_No_%204.pdf#page=3"
+      ],
+      "scope": "llp-form4-partner",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only the LLP's Registrar filing. Separate partner-to-LLP notification duty is not covered.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "llp-form4-details",
+      "title": "Form 4 · partner name or address change",
+      "form": "Form 4",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Limited Liability Partnership Act, 2008 and LLP Rules, 2009",
+      "reference": "LLP Act, section 25(2); LLP Rules, rule 22",
+      "purpose": "Notify the Registrar of the applicable partner change.",
+      "conditions": "Only the LLP's Registrar filing. Separate partner-to-LLP notification duty is not covered.",
+      "formula": {
+        "kind": "event",
+        "trigger": "LLP partner name or address changed",
+        "days": 30
+      },
+      "requires": {
+        "entity": "LLP"
+      },
+      "sources": [
+        "https://upload.indiacode.nic.in/view-casepdf?id=AC_CEN_22_29_00007_200906_1517807325904&type=act#page=13",
+        "https://www.mca.gov.in/content/mca/global/en/mca/llp-e-filling.html",
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP_Form_No_%204.pdf#page=3"
+      ],
+      "scope": "llp-form4-details",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only the LLP's Registrar filing. Separate partner-to-LLP notification duty is not covered.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-msme-i-apr-sep",
+      "title": "MSME Form I · April–September",
+      "form": "MSME Form I",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013; MSMED Act, 2006",
+      "reference": "Specified Companies Order 2019, para 3, amended by S.O. 2751(E), 15 July 2024",
+      "purpose": "Report outstanding payments to micro and small enterprise suppliers.",
+      "conditions": "Only specified companies with amounts pending to micro or small enterprise suppliers beyond 45 days from acceptance or deemed acceptance of goods/services. This record covers the April–September half-year; it is not a nil-filing obligation.",
+      "formula": {
+        "kind": "annual",
+        "basis": "calendar-year",
+        "anchorMonth": 9,
+        "dueMonth": 10,
+        "dueDay": 31
+      },
+      "requires": {
+        "entity": "Company",
+        "msmeFormIRequired": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/Ministry/pdf/MSMESpecifiedCompanies_22012019.pdf#page=4",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=5d6WlpyCZCPzZo0CHi%252B7oA%253D%253D&type=open#page=5",
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_MSME%20Form%20I.pdf#page=3"
+      ],
+      "scope": "mca-msme-i-apr-sep",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": "2024-07-15",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only specified companies with amounts pending to micro or small enterprise suppliers beyond 45 days from acceptance or deemed acceptance of goods/services. This record covers the April–September half-year; it is not a nil-filing obligation.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-msme-i-oct-mar",
+      "title": "MSME Form I · October–March",
+      "form": "MSME Form I",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013; MSMED Act, 2006",
+      "reference": "Specified Companies Order 2019, para 3, amended by S.O. 2751(E), 15 July 2024",
+      "purpose": "Report outstanding payments to micro and small enterprise suppliers.",
+      "conditions": "Only specified companies with amounts pending to micro or small enterprise suppliers beyond 45 days from acceptance or deemed acceptance of goods/services. This record covers the October–March half-year; it is not a nil-filing obligation.",
+      "formula": {
+        "kind": "annual",
+        "basis": "calendar-year",
+        "anchorMonth": 3,
+        "dueMonth": 4,
+        "dueDay": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "msmeFormIRequired": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/Ministry/pdf/MSMESpecifiedCompanies_22012019.pdf#page=4",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=5d6WlpyCZCPzZo0CHi%252B7oA%253D%253D&type=open#page=5",
+        "https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_MSME%20Form%20I.pdf#page=3"
+      ],
+      "scope": "mca-msme-i-oct-mar",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": "2024-07-15",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only specified companies with amounts pending to micro or small enterprise suppliers beyond 45 days from acceptance or deemed acceptance of goods/services. This record covers the October–March half-year; it is not a nil-filing obligation.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "fema-fcgpr",
+      "title": "FC-GPR · report FDI equity issue",
+      "form": "FC-GPR",
+      "authority": "Reserve Bank of India",
+      "law": "FEMA (Mode of Payment and Reporting of Non-Debt Instruments) Regulations, 2019",
+      "reference": "Reporting regulations, regulation 4(1); RBI list of returns, FC-GPR",
+      "purpose": "Report an equity instrument issue that qualifies as FDI.",
+      "conditions": "Indian company issuing equity instruments to a nonresident where FC-GPR is required. Not all foreign investment or share transfers qualify.",
+      "formula": {
+        "kind": "event",
+        "trigger": "FDI equity instruments issued",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "fcgprRequired": true
+      },
+      "sources": [
+        "https://www.rbi.org.in/Scripts/BS_ListOfAllReturns.aspx"
+      ],
+      "scope": "fema-fcgpr",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://firms.rbi.org.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Indian company issuing equity instruments to a nonresident where FC-GPR is required. Not all foreign investment or share transfers qualify.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "fema-llpi",
+      "title": "LLP-I · foreign capital contribution or profit share",
+      "form": "LLP-I",
+      "authority": "Reserve Bank of India",
+      "law": "FEMA (Mode of Payment and Reporting of Non-Debt Instruments) Regulations, 2019",
+      "reference": "Reporting regulations, regulation 4; RBI list of returns, LLP-I",
+      "purpose": "Report receipt of eligible foreign investment in an LLP.",
+      "conditions": "Only when LLP-I is required for foreign capital contribution or acquisition of profit share; use the date of remittance.",
+      "formula": {
+        "kind": "event",
+        "trigger": "LLP foreign investment remittance",
+        "days": 30
+      },
+      "requires": {
+        "entity": "LLP",
+        "llpiRequired": true
+      },
+      "sources": [
+        "https://www.rbi.org.in/Scripts/BS_ListOfAllReturns.aspx"
+      ],
+      "scope": "fema-llpi",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "LLP"
+      ],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://firms.rbi.org.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only when LLP-I is required for foreign capital contribution or acquisition of profit share; use the date of remittance.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "gst-gstr10",
+      "title": "GSTR-10 · final return after cancellation",
+      "form": "GSTR-10",
+      "authority": "GSTN / CBIC",
+      "law": "Central Goods and Services Tax Act, 2017 and CGST Rules, 2017",
+      "reference": "Section 45; rule 81",
+      "purpose": "Furnish the statutory final return.",
+      "conditions": "Only a cancelled registration required to furnish a section 39(1) return. Enter the later of effective cancellation and cancellation-order date; auto-cancellation workflows requiring filing before the order are excluded. This is the standard section 45 deadline.",
+      "formula": {
+        "kind": "event",
+        "trigger": "GST cancellation (later cancellation/order date)",
+        "months": 3
+      },
+      "requires": {
+        "gstr10StandardRoute": true
+      },
+      "sources": [
+        "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf#page=51",
+        "https://tutorial.gst.gov.in/userguide/returns/FAQs_GSTR-10.htm"
+      ],
+      "scope": "gst-gstr10",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation; scope is limited to the specific statutory route stated.",
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.gst.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Only a cancelled registration required to furnish a section 39(1) return. Enter the later of effective cancellation and cancellation-order date; auto-cancellation workflows requiring filing before the order are excluded. This is the standard section 45 deadline.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     }
   ],
   "amendments": [
@@ -2742,19 +3443,19 @@
       "GST",
       "Central",
       "Partial",
-      "Regular/QRMP returns, GSTR-6/7/8/9/9C, CMP-08, GSTR-4 and conditional PMT-06. Five historical extensions; special forms and relief history pending. GSTR-5A for covered OIDAR suppliers added."
+      "Regular/QRMP returns, GSTR-6/7/8/9/9C, CMP-08, GSTR-4 and conditional PMT-06. Five historical extensions; special forms and relief history pending. GSTR-5A for covered OIDAR suppliers added. Section 45 final return standard cancellation route added."
     ],
     [
       "Companies Act / MCA",
       "Central",
       "Partial",
-      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added."
+      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added. Reportable special resolutions (MGT-14) and MSME Form I half-yearly routes added."
     ],
     [
       "LLP",
       "Central",
       "Partial",
-      "Forms 8 and 11 standard annual deadlines; first-year scope, event forms and relief history pending."
+      "Forms 8 and 11 annual deadlines, agreement filings (Form 3) and partner changes (Form 4); first-year scope, other forms and relief pending."
     ],
     [
       "DGFT",
@@ -2778,13 +3479,19 @@
       "Income Tax / CBDT",
       "Central",
       "Partial",
-      "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending. Form 130 annual certificate, VDA exchange Form 142, government Form 137 and same-day credit added. Forms 131–133 and special routes remain open."
+      "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending. Form 130 annual certificate, VDA exchange Form 142, government Form 137 and same-day credit added. Forms 131–133 and transfer-pricing report Form 48 added. Special routes and historic periods remain open."
     ],
     [
-      "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "FEMA / RBI and MSME",
+      "Central",
+      "Partial",
+      "FC-GPR, LLP-I and MSME Form I standard routes. Other cross-border and MSME duties remain pending."
+    ],
+    [
+      "EPF, ESI, labour, AS / Ind AS, SEBI",
       "Central",
       "Pending",
-      "Act, rule, notification and form inventories pending. RBI and SEBI announcement coverage is separate."
+      "Labour-code transition and current contribution schemes need verification; AS/Ind AS and SEBI statutory inventory pending. RBI and SEBI notices are separate."
     ],
     [
       "Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
