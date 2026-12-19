@@ -45,7 +45,16 @@ function publicationDate(value) {
   return iso;
 }
 
-function candidate(title) {
+// Narrowly exclude extensions of individual RBI supervisory directives, not filing deadlines.
+// Preserve all ambiguous or explicitly compliance-related notices for review.
+function supervisoryExtension(title, authority) {
+  return authority === 'Reserve Bank of India' &&
+    /^Directions\s+under\s+Section\s+35A\s+read\s+with\s+Section\s+56\s+of\s+the\s+Banking\s+Regulation\s+Act,?\s+1949\b/i.test(title) &&
+    /\bextension\s+of\s+period\s*$/i.test(title) &&
+    !/\b(?:filing|furnishing|submission|reporting|payment|return|deadline|due date|last date|fee|penalt\w*)\b/i.test(title);
+}
+function candidate(title, authority) {
+  if (supervisoryExtension(title, authority)) return null;
   if (!/\b(exten(?:d\w*|sion)|waiv\w*|relax\w*|due date|last date|deadline)\b/i.test(title)) return null;
   if (/\b(draft|propos\w*|consultation)\b/i.test(title)) return 'Possible proposal';
   if (/\b(fee|penalt\w*|waiv\w*)\b/i.test(title)) return 'Possible waiver or fee relief';
@@ -90,7 +99,7 @@ export function parseFeed(xml, source, retrievedAt) {
           const type = source.type ?? (document.url.includes('/press-releases/') ? 'Press release' :
             document.url.includes('/regulations/') ? 'Regulation' : 'Circular');
           articles.push({...document,authority:source.authority,title,date:publicationDate(fields.pubDate?.trim()),
-            retrievedAt,type,number,candidate:candidate(title),corrections:[]});
+            retrievedAt,type,number,candidate:candidate(title,source.authority),corrections:[]});
         }
       } catch { invalid++; }
       fields = undefined;
@@ -103,7 +112,10 @@ export function parseFeed(xml, source, retrievedAt) {
 }
 
 export function mergeArticles(previous, incoming, timestamp) {
-  const items = new Map(previous.map(item=>[item.id,item]));
+  // Reclassify already archived false positives without inventing corrections or
+  // changing their original title, evidence, retrieval date or history.
+  const items = new Map(previous.map(item=>[item.id,
+    supervisoryExtension(item.title,item.authority) && item.candidate ? {...item,candidate:null} : item]));
   const batch = new Map();
   for (const item of incoming) {
     const first = batch.get(item.id);
@@ -144,18 +156,47 @@ function redirectKind(url, location) {
   try {
     const target=new URL(location,url);
     if (target.protocol !== 'https:' || target.username || target.password || target.port) return 'unsafe destination';
+    if (['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in','wmstatic-prd.incometaxindia.gov.in'].includes(target.hostname)) {
+      if (/^\/(?:en\/?|web\/guest\/?|home\/?|)$/i.test(target.pathname)) return 'CBDT landing page';
+      if (/login|sign.?in|auth|challenge|captcha/i.test(target.pathname)) return 'CBDT authentication or challenge path';
+      if (target.search || target.hash) return 'CBDT URL with query or fragment';
+      return 'CBDT host, unrecognised or repeated feed path';
+    }
     if (target.hostname === new URL(url).hostname) return 'same host';
-    if (['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in','wmstatic-prd.incometaxindia.gov.in'].includes(target.hostname)) return 'CBDT host';
     return 'different host';
   } catch { return 'invalid destination'; }
+}
+
+// Permit only a single ordinary redirect for a documented CBDT subscription
+// endpoint, to the identical RSS resource on an explicitly official host.
+// Never follow login, challenge, homepage, query-bearing or unrelated redirects.
+function cbdtFeedRedirect(url, location) {
+  try {
+    const origin = new URL(url), target = new URL(location, origin);
+    if (!location || !sources.some(source=>source.id.startsWith('cbdt-') && source.url === origin.href)) return null;
+    if (target.protocol !== 'https:' || target.username || target.password || target.port || target.search || target.hash) return null;
+    if (!['www.incometaxindia.gov.in','incometaxindia.gov.in','wm.incometaxindia.gov.in'].includes(target.hostname)) return null;
+    const normalized = target.pathname.replace(/^\/(?:en\/|web\/guest\/)/, '/').replace(/\/$/, '');
+    if (normalized !== origin.pathname || target.href === origin.href) return null;
+    return target.href;
+  } catch { return null; }
 }
 
 export async function readFeed(url, fetcher = fetch, onResponse = () => {}) {
   let response;
   try {
-    // Inspect redirect metadata without following any redirect.
-    response = await fetcher(url,{redirect:'manual',signal:AbortSignal.timeout(20_000),
-      headers:{accept:'application/rss+xml, application/xml, text/xml'}});
+    // Inspect redirect metadata; follow only one exact, allowlisted CBDT RSS relocation.
+    const options = {redirect:'manual',signal:AbortSignal.timeout(20_000),
+      headers:{accept:'application/rss+xml, application/xml, text/xml'}};
+    response = await fetcher(url,options);
+    if ([301,302,307,308].includes(response.status)) {
+      const next = cbdtFeedRedirect(url,response.headers.get('location'));
+      if (next) {
+        await response.body?.cancel();
+        url = next;
+        response = await fetcher(url,options);
+      }
+    }
   } catch(cause) { throw new FeedFailure(transportFailure(cause)); }
   onResponse('HTTP '+response.status+'; content type '+contentKind(response));
   if ([301,302,303,307,308].includes(response.status)) {
