@@ -4,30 +4,32 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-19T06:10:58.599Z",
-      "lastSuccess": "2026-12-19T06:10:58.599Z",
+      "lastAttempt": "2026-12-19T08:08:31.009Z",
+      "lastSuccess": "2026-12-19T08:08:31.009Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-19T06:10:58.599Z",
-      "lastSuccess": "2026-12-19T06:10:58.599Z",
+      "lastAttempt": "2026-12-19T08:08:31.009Z",
+      "lastSuccess": "2026-12-19T08:08:31.009Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-19T06:10:58.599Z",
-      "lastSuccess": "2026-12-19T06:10:58.599Z",
+      "lastAttempt": "2026-12-19T08:08:31.009Z",
+      "lastSuccess": "2026-12-19T08:08:31.009Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
+      "paused": true,
+      "pauseReason": "Automatic CBDT monitoring paused after official access denial (HTTP 403); check Income Tax notices manually.",
       "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
       "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
@@ -36,6 +38,8 @@
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
+      "paused": true,
+      "pauseReason": "Automatic CBDT monitoring paused after official access denial (HTTP 403); check Income Tax notices manually.",
       "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
       "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
@@ -44,6 +48,8 @@
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
+      "paused": true,
+      "pauseReason": "Automatic CBDT monitoring paused after official access denial (HTTP 403); check Income Tax notices manually.",
       "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
       "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
