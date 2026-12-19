@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/sources.js'
+      - 'scripts/monitor.js'
+      - 'site/engine.js'
       - 'site/data/feed.json'
       - '.github/workflows/source-probe.yml'
   workflow_dispatch:
@@ -23,8 +25,8 @@ jobs:
       - run: npm run check
       - name: Verify current retrieval status (no publishing)
         run: |
-          jq -r '.sources[] | [.id, (.lastSuccess // "never"), (.error // "ok")] | @tsv' site/data/feed.json
-          jq -e 'all(.sources[]; .failureCount == 0 and .lastSuccess != null)' site/data/feed.json
+          jq -r '.sources[] | [.id, (if .paused == true then "PAUSED — not checked" else (.lastSuccess // "never") end), (.error // "ok")] | @tsv' site/data/feed.json
+          jq -e '[.sources[] | select(.paused != true)] | length > 0 and all(.[]; .failureCount == 0 and .lastSuccess != null)' site/data/feed.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

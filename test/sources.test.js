@@ -192,3 +192,16 @@ test('ordinary CBDT feed relocation with duplicate separators stays on the exact
   });
   assert.deepEqual(seen,[cbdt.url,target]);
 });
+
+
+test('paused CBDT sources make no network calls and preserve history without pretending success',async()=>{
+  for(const cbdt of sources.filter(s=>s.id.startsWith('cbdt-'))){
+    const prior={lastAttempt:time,lastSuccess:null,error:'HTTP 403',failureCount:24};
+    const result=await collect(cbdt,prior,{now:new Date('2026-12-19T06:00:00Z'),read:async()=>assert.fail('Paused source was fetched'),pause:async()=>assert.fail('Paused source retried')});
+    assert.equal(result.status.paused,true);assert.match(result.status.pauseReason,/paused/i);
+    for(const key of Object.keys(prior))assert.equal(result.status[key],prior[key]);
+    assert.deepEqual(result.articles,[]);
+    const fresh=await collect(cbdt,undefined,{read:async()=>assert.fail('Paused source was fetched')});
+    assert.equal(fresh.status.lastAttempt,null);assert.equal(fresh.status.lastSuccess,null);
+  }
+});

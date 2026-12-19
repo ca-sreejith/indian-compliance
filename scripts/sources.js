@@ -1,6 +1,6 @@
 import {SaxesParser} from 'saxes';
 import {createHash} from 'node:crypto';
-import {validDate} from '../site/engine.js';
+import {validDate, sourcePauseReason} from '../site/engine.js';
 
 export const sources = [
   {id:'rbi-notifications',label:'RBI notifications',type:'Notification',authority:'Reserve Bank of India',url:'https://rbi.org.in/notifications_rss.xml'},
@@ -228,6 +228,10 @@ export async function readFeed(url, fetcher = fetch, onResponse = () => {}) {
 }
 
 export async function collect(source, previous, {read = (url, report) => readFeed(url,fetch,report), now = new Date(), pause = ms => new Promise(resolve => setTimeout(resolve,ms))} = {}) {
+  const pauseReason = sourcePauseReason(source.id);
+  if (pauseReason) return {status:{id:source.id,label:source.label,paused:true,pauseReason,
+    lastAttempt:previous?.lastAttempt ?? null,lastSuccess:previous?.lastSuccess ?? null,
+    error:previous?.error ?? null,failureCount:previous?.failureCount ?? 0},articles:[]};
   const lastAttempt = now.toISOString();
   let error;
   for(let attempt=0;attempt<3;attempt++){

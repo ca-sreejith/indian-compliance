@@ -7,7 +7,7 @@ export const daysBetween = (start, end) => (Date.parse(end) - Date.parse(start))
 export const todayIST = (now = new Date()) => iso(new Date(+now + 330 * 60_000));
 export const inWindow = (due, today) => due >= today && due <= addDays(today, 7);
 export const compare = (a, b) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
-export const active = (rule, date) => rule.status === 'verified' &&
+export const active = (rule, date) => ['agent-checked','reviewed'].includes(rule.status) &&
   date >= rule.effectiveFrom && (!rule.effectiveTo || date <= rule.effectiveTo);
 
 export function applicability(rule, facts) {
@@ -62,7 +62,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
         emit(period,due);
       }
     }
-    if (rule.status !== 'verified') continue;
+    if (!['agent-checked','reviewed'].includes(rule.status)) continue;
     for (const change of dataset.amendments) {
       if (change.ruleId === rule.id && change.scope === rule.scope &&
           (change.due >= start && change.due <= end || change.original >= start && change.original <= end)) {
@@ -97,7 +97,11 @@ export function directory(rules, {query = '', industries = [], entity = '', stat
   });
 }
 
+// A release policy, not a retrieval result. Keep the historical records and do not poll paused endpoints.
+export const sourcePauseReason = id => ['cbdt-circulars','cbdt-notifications','cbdt-press'].includes(id)
+  ? 'Automatic CBDT monitoring paused after official access denial (HTTP 403); check Income Tax notices manually.' : null;
 export function feedHealth(source, now = new Date()) {
+  if (sourcePauseReason(source.id) || source.paused === true) return 'Paused';
   if (source.error && !(source.failureCount===0 && source.lastSuccess)) return 'Failed';
   if (!source.lastSuccess) return 'Awaiting first check';
   return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : source.error ? 'Partial · entries withheld' : 'Current';
@@ -108,4 +112,14 @@ export function deadlineNotice(item){
   const title=String(item?.title??'');
   if(/\b(draft|consultation|proposal|proposed)\b/i.test(title))return false;
   return /\b(?:due dates?|deadlines?|last dates?|time limits?|filing dates?|payment dates?)\b/i.test(title)||(/\b(?:extension|extend(?:ed|ing)?|relaxation)\b/i.test(title)&&/\b(?:timeline|time line|filing|furnishing|submission|payment|return|statement|reporting)\b/i.test(title));
+}
+
+export function nextOccurrences(dataset,today){
+ const next=new Map();
+ for(const item of calendar(dataset,today,addDays(today,366),today))if(!next.has(item.rule.id))next.set(item.rule.id,item);
+ return next;
+}
+export function sortDirectory(rules,next){
+ const rank=r=>next.has(r.id)?0:r.formula.kind==='event'?2:r.formula.kind==='continuous'?3:1;
+ return [...rules].sort((a,b)=>rank(a)-rank(b)||(next.get(a.id)?.due??'').localeCompare(next.get(b.id)?.due??'')||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
 }

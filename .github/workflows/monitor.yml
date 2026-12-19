@@ -61,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for source in $(jq -r '.sources[].id' site/data/feed.json); do
+          for source in $(jq -r '.sources[] | select(.paused != true) | .id' site/data/feed.json); do
             failures=$(jq -r --arg id "$source" '.sources[] | select(.id == $id) | .failureCount' site/data/feed.json)
             title="Official feed failure: $source"
             if [ "$failures" -ge 3 ] && [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json title --jq ".[] | select(.title == \"$title\") | .title")" ]; then

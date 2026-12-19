@@ -1,0 +1,9 @@
+# Final interface release review
+
+50 existing rules retained. Chronological directory, removable filter chips, compact records, weekday dates, agent-checked status, Home flip cards with calendar downloads, Next due and today-plus-seven-days strip, About and footer. Existing classification retained on Home and monitoring architecture retained. Human reviewer fields intentionally blank. Practical preparation/tip drafts for 15 priority records; no unverified late-fee amounts published. Remaining national coverage and live CBDT source reliability are not resolved by the interface release. User review is required before claiming independent statutory verification.
+
+Follow-up: first browser run failed only at the initial assertion because Chromium's en-IN weekday formatter includes a comma after the month. Corrected the locale-aware assertion; full browser recheck required. Source-health details are on Updates (not About), duplicate feature-branch push CI removed, README and maintainer guardrails refreshed. The original master specification and historic notes are retained as evidence; the latest addendum supersedes conflicting presentation details. Late-fee research is kept in an unpublished worksheet, not user-facing figures. GSTR-4 30 June was independently rechecked against Notification 12/2024, paragraph 13 (official PDF page 5).
+
+
+## Phase 1 scope
+PR #20 was already merged; retain its reviewed RBI classifier. The proposed interface preserves all 50 rules, their statutory formulas, official source links and five amendments (only review status and presentation/checklist fields changed). Pause all three CBDT adapters by maintainer decision; active RBI/SEBI retrieval remains required in the read-only integration gate. Independent professional verification and wider authority coverage are future release gates.

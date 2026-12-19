@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validDate} from '../site/engine.js';
+import {validDate, sourcePauseReason} from '../site/engine.js';
 import {officialDocument,sources} from './sources.js';
 
 const read = async path => JSON.parse(await readFile(new URL('../site/data/'+path,import.meta.url)));
@@ -24,8 +24,14 @@ for(const rule of data.rules){
     assert.ok(string(rule[key]),rule.id+': '+key);
   }
   assert.match(rule.id,/^[a-z0-9-]+$/);
+  assert.ok(string(rule.appliesTo),rule.id+': appliesTo');
+  assert.ok(rule.reviewer===null||string(rule.reviewer));
+  assert.ok(rule.reviewedOn===null||validDate(rule.reviewedOn));
+  assert.ok(rule.status!=='reviewed'||(rule.reviewer&&rule.reviewedOn));
+  assert.ok(Array.isArray(rule.related)&&unique(rule.related)&&rule.related.every(id=>id!==rule.id&&data.rules.some(r=>r.id===id)));
+  for(const key of ['lateFee','tip','preparation'])assert.ok(rule[key]===null||string(rule[key]));
   assert.ok(['common','specialised','pending'].includes(rule.classification));
-  assert.ok(['verified','pending'].includes(rule.status));
+  assert.ok(['agent-checked','reviewed','pending'].includes(rule.status));
   for(const key of ['form','state','documents','consequences','portal']) assert.ok(rule[key]===null || string(rule[key]));
   for(const key of ['effectiveFrom','retrievedOn','verifiedOn']) assert.ok(validDate(rule[key]),rule.id+': '+key);
   assert.ok(rule.retrievedOn<=rule.verifiedOn);
@@ -71,6 +77,11 @@ for(const source of feed.sources){
   assert.ok(string(source.label)&&Number.isInteger(source.failureCount)&&source.failureCount>=0);
   for(const value of [source.lastAttempt,source.lastSuccess])assert.ok(value===null||instant(value));
   assert.ok(source.error===null||string(source.error));
+  if (source.paused !== undefined) {
+    assert.equal(source.paused,true);
+    assert.equal(source.pauseReason,sourcePauseReason(source.id));
+    assert.ok(string(source.pauseReason));
+  }
 }
 assert.ok(unique(feed.items.map(item=>item.id)));
 for(const item of feed.items){
