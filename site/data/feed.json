@@ -4,50 +4,50 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
-      "lastSuccess": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
+      "lastSuccess": "2026-12-19T06:10:58.599Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
-      "lastSuccess": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
+      "lastSuccess": "2026-12-19T06:10:58.599Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
-      "lastSuccess": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
+      "lastSuccess": "2026-12-19T06:10:58.599Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "cbdt-circulars",
       "label": "CBDT circulars",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
-      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 23
+      "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
+      "failureCount": 24
     },
     {
       "id": "cbdt-notifications",
       "label": "CBDT notifications",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
-      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 23
+      "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
+      "failureCount": 24
     },
     {
       "id": "cbdt-press",
       "label": "Income Tax Department press releases",
-      "lastAttempt": "2026-12-19T01:26:14.574Z",
+      "lastAttempt": "2026-12-19T06:10:58.599Z",
       "lastSuccess": null,
-      "error": "HTTP 302 redirect blocked (CBDT host) (HTTP 302; content type HTML)",
-      "failureCount": 23
+      "error": "HTTP 403 (HTTP 403; content type HTML; after one approved RSS relocation)",
+      "failureCount": 24
     }
   ],
   "items": [
@@ -240,7 +240,7 @@
       "retrievedAt": "2026-12-17T08:38:31.792Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -252,7 +252,7 @@
       "retrievedAt": "2026-12-17T16:44:00.671Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -1012,7 +1012,7 @@
       "retrievedAt": "2026-12-09T15:07:27.856Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -1072,7 +1072,7 @@
       "retrievedAt": "2026-12-09T15:07:27.856Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -1084,7 +1084,7 @@
       "retrievedAt": "2026-12-09T15:07:27.856Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -1096,7 +1096,7 @@
       "retrievedAt": "2026-12-09T15:07:27.856Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
@@ -1180,7 +1180,7 @@
       "retrievedAt": "2026-12-08T13:32:15.397Z",
       "type": "Press release",
       "number": null,
-      "candidate": "Possible timing change",
+      "candidate": null,
       "corrections": []
     },
     {
