@@ -1,4 +1,4 @@
-import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, deadlineNotice, nextOccurrences, sortDirectory} from './engine.js';
+import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, sourcePauseReason, deadlineNotice, nextOccurrences, sortDirectory} from './engine.js';
 
 const main = document.querySelector('main');
 const repo = 'https://github.com/ca-sreejith/indian-compliance';
@@ -101,7 +101,8 @@ function sourceStatus() {
   return feed.sources.map(source => '<p class="notice">'+esc(source.label)+' · <strong>'+feedHealth(source)+
     '</strong> · Last success '+esc(source.lastSuccess ? itm(source.lastSuccess) : 'unavailable')+
     ' · Last attempt '+esc(source.lastAttempt ? itm(source.lastAttempt) : 'unavailable')+
-    (source.error ? ' · '+esc(source.error) : '')+'</p>').join('');
+    (sourcePauseReason(source.id) ? ' · '+esc(sourcePauseReason(source.id)) : '')+
+    (source.error ? ' · '+esc((feedHealth(source)==='Paused'?'Previous error: ':'')+source.error) : '')+'</p>').join('');
 }
 const itm = value => new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST';
 const deadlineItems=()=>feed.items.filter(deadlineNotice);
@@ -327,6 +328,7 @@ function events(today) {
 function updates() {
   main.innerHTML=heading('Deadline updates','Official notices about filing deadlines, payment dates and time-limit changes. Confirm applicability using the original notice.')+
     '<p class="muted">Only deadline-related notices identified from monitored sources appear here. Dates change in the calendar only after legal review. '+link('#about','Source coverage')+'</p>'+
+    '<p class="notice">Automatic CBDT monitoring is paused. Income Tax deadlines are standard source-checked defaults; later extensions or relief may be missing. Verify current official notices before filing. RBI and SEBI monitoring continues.</p>'+
     '<details class="rule"><summary>Official source availability</summary>'+sourceStatus()+'<p>Source failures or unmonitored authorities can mean missing announcements. Check official portals directly: '+link('https://www.incometax.gov.in/','Income Tax')+' · '+link('https://www.gst.gov.in/','GST')+' · '+link('https://www.mca.gov.in/','MCA')+'.</p></details>'+
     '<div class="filters"><label>Search notices<input id="update-query" type="search" placeholder="Title, authority or document number"></label>'+
     '<label><span id="type-label">Document type</span><select id="update-type" aria-labelledby="type-label"><option value="">All</option>'+

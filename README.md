@@ -6,7 +6,7 @@ An independent, open-source statutory deadline reference for India, designed and
 - Home: upcoming common and other obligations, accessible flip cards, next due, IST today-plus-seven-day strip, local event deadlines and downloadable calendar reminders.
 - Directory: search and industry, entity and state filters; removable chips; chronological results with frequency and urgency; compact record details with official sources.
 - 50 source-linked rule records, existing scoped extensions, event-based calculator and a coverage register. No nationwide completeness or independent professional signoff is claimed.
-- RBI and SEBI metadata adapters and configured CBDT adapters. CBDT has experienced live retrieval failures. Updates displays actual source status; absence of notices is not proof of absence of changes. The monitor cannot alter legal rules.
+- RBI and SEBI metadata adapters are active. All three CBDT adapters are paused after HTTP 403; Income Tax rules remain available as standard source-checked defaults but later relief may be missing. Updates displays actual source status; absence of notices is not proof of absence of changes. The monitor cannot alter legal rules.
 - No accounts, paid services, analytics, sensitive uploads or credentials. Theme, filter and event data are stored locally.
 
 ## Run and check
@@ -20,7 +20,7 @@ npm run build
 npx playwright-core install chromium
 npm run test:browser
 ```
-Development: http://127.0.0.1:3000/indian-compliance/. Build output: `dist/`. Optional `npm run monitor` refreshes only `site/data/feed.json`. Production uses GitHub Pages.
+Development: http://127.0.0.1:3000/indian-compliance/. Build output: `dist/`. Optional `npm run monitor` refreshes only `site/data/feed.json`. Production: [Indian Compliance Engine](https://ca-sreejith.github.io/indian-compliance/) (GitHub Pages).
 
 ## Maintainer references
 - [Coverage and evidence](docs/COVERAGE.md) — statutory scope and gaps.

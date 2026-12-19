@@ -14,3 +14,6 @@ For a new rule, record the exact Act section, rule, form and official evidence. 
 
 ## Final interface fields
 Rule status is agent-checked (source research, not independent signoff), reviewed (requires reviewer and reviewedOn), or pending. verifiedOn is the historical agent check date; UI displays Checked on. appliesTo is a short summary, conditions retains full legal scope. related contains stable rule IDs. preparation and tip are non-statutory practical guidance; documents retains existing sourced fields. lateFee stays null until a source-checked figure and applicability are documented. No new legal deadlines are introduced by this UI release.
+
+
+Source status may include `paused: true` and a nonempty `pauseReason`. Pause is a policy state, not success or failure: last attempt/success, last error and failure count remain historical. No retrieval is attempted. UI and monitor share the policy in the pure engine; active-source probes and alerts skip explicitly paused statuses only after the monitor runs.

@@ -157,3 +157,12 @@ test('directory next-date sort is chronological, with undated event and ongoing 
  assert.equal(rows.at(-1).formula.kind,'continuous');
  assert.ok(data.rules.every(r=>r.status==='agent-checked'&&r.reviewer===null&&r.appliesTo));
 });
+
+
+test('CBDT pause takes precedence over historical errors or successful retrieval',()=>{
+  for(const id of ['cbdt-circulars','cbdt-notifications','cbdt-press']){
+    assert.equal(feedHealth({id,error:'HTTP 403',failureCount:24}),'Paused');
+    assert.equal(feedHealth({id,lastSuccess:'2026-12-19T06:00:00Z'}),'Paused');
+  }
+  assert.notEqual(feedHealth({id:'rbi-press',error:'HTTP 403',failureCount:24}),'Paused');
+});

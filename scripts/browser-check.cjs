@@ -149,6 +149,9 @@ const { AxeBuilder } = require("@axe-core/playwright");
         await page.getByRole("button", { name: "Delete", exact: true }).click();
         await page.getByText("Event deleted.").waitFor();
         await page.getByRole("link", { name: "Updates", exact: true }).click();
+        await page.getByText("Automatic CBDT monitoring is paused.", {exact:false}).waitFor();
+        await page.getByText("Official source availability", {exact:true}).click();
+        assert.equal(await page.locator("details.rule").getByText("Paused",{exact:true}).count(),3);
         if(notificationCount)await page.getByLabel("Document type").selectOption("Notification");
         await page
           .getByRole("status")

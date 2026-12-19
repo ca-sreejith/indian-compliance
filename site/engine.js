@@ -97,7 +97,11 @@ export function directory(rules, {query = '', industries = [], entity = '', stat
   });
 }
 
+// A release policy, not a retrieval result. Keep the historical records and do not poll paused endpoints.
+export const sourcePauseReason = id => ['cbdt-circulars','cbdt-notifications','cbdt-press'].includes(id)
+  ? 'Automatic CBDT monitoring paused after official access denial (HTTP 403); check Income Tax notices manually.' : null;
 export function feedHealth(source, now = new Date()) {
+  if (sourcePauseReason(source.id) || source.paused === true) return 'Paused';
   if (source.error && !(source.failureCount===0 && source.lastSuccess)) return 'Failed';
   if (!source.lastSuccess) return 'Awaiting first check';
   return +now - Date.parse(source.lastSuccess) >= 6 * 3_600_000 ? 'Stale' : source.error ? 'Partial · entries withheld' : 'Current';

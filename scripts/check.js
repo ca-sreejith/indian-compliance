@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validDate} from '../site/engine.js';
+import {validDate, sourcePauseReason} from '../site/engine.js';
 import {officialDocument,sources} from './sources.js';
 
 const read = async path => JSON.parse(await readFile(new URL('../site/data/'+path,import.meta.url)));
@@ -77,6 +77,11 @@ for(const source of feed.sources){
   assert.ok(string(source.label)&&Number.isInteger(source.failureCount)&&source.failureCount>=0);
   for(const value of [source.lastAttempt,source.lastSuccess])assert.ok(value===null||instant(value));
   assert.ok(source.error===null||string(source.error));
+  if (source.paused !== undefined) {
+    assert.equal(source.paused,true);
+    assert.equal(source.pauseReason,sourcePauseReason(source.id));
+    assert.ok(string(source.pauseReason));
+  }
 }
 assert.ok(unique(feed.items.map(item=>item.id)));
 for(const item of feed.items){
