@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-20T23:43:04.103Z",
+      "lastAttempt": "2026-12-21T05:56:36.770Z",
       "lastSuccess": "2026-12-20T23:43:04.103Z",
-      "error": null,
-      "failureCount": 0
+      "error": "HTTP 418 (HTTP 418; content type HTML)",
+      "failureCount": 1
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-20T23:43:04.103Z",
-      "lastSuccess": "2026-12-20T23:43:04.103Z",
+      "lastAttempt": "2026-12-21T05:56:36.770Z",
+      "lastSuccess": "2026-12-21T05:56:36.770Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-20T23:43:04.103Z",
-      "lastSuccess": "2026-12-20T23:43:04.103Z",
+      "lastAttempt": "2026-12-21T05:56:36.770Z",
+      "lastSuccess": "2026-12-21T05:56:36.770Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,30 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64226",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64226",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 18, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T05:56:36.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64227",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T05:56:36.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64225",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225",
