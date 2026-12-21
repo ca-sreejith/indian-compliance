@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-21T05:56:36.770Z",
-      "lastSuccess": "2026-12-20T23:43:04.103Z",
-      "error": "HTTP 418 (HTTP 418; content type HTML)",
-      "failureCount": 1
+      "lastAttempt": "2026-12-21T15:51:04.776Z",
+      "lastSuccess": "2026-12-21T15:51:04.776Z",
+      "error": null,
+      "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-21T05:56:36.770Z",
-      "lastSuccess": "2026-12-21T05:56:36.770Z",
+      "lastAttempt": "2026-12-21T15:51:04.776Z",
+      "lastSuccess": "2026-12-21T15:51:04.776Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-21T05:56:36.770Z",
-      "lastSuccess": "2026-12-21T05:56:36.770Z",
+      "lastAttempt": "2026-12-21T15:51:04.776Z",
+      "lastSuccess": "2026-12-21T15:51:04.776Z",
       "error": null,
       "failureCount": 0
     },
@@ -58,6 +58,18 @@
   ],
   "items": [
     {
+      "id": "rbi-id-13794",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Notification",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
       "id": "rbi-prid-64226",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64226",
       "authority": "Reserve Bank of India",
@@ -76,6 +88,90 @@
       "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
       "date": "2026-12-21",
       "retrievedAt": "2026-12-21T05:56:36.770Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64228",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64228",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 19, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64229",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64229",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 20, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64230",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230",
+      "authority": "Reserve Bank of India",
+      "title": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64231",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64231",
+      "authority": "Reserve Bank of India",
+      "title": "Auction of Government of India Dated Securities",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64232",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64233",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64233",
+      "authority": "Reserve Bank of India",
+      "title": "34th Meeting of the FSDC Sub-Committee",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106391",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
+      "date": "2026-12-21",
+      "retrievedAt": "2026-12-21T15:51:04.776Z",
       "type": "Press release",
       "number": null,
       "candidate": null,
