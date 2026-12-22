@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {findRules,trackKey,makeTracked,validTracked,trackedOccurrence} from '../site/discovery.js';
+import {nextOccurrences} from '../site/engine.js';
+const data=JSON.parse(readFileSync(new URL('../site/data/rules.json',import.meta.url),'utf8'));
+test('search recognises plain-language alias and statutory section',()=>{
+ assert.ok(findRules(data.rules,{query:'ITR'}).some(r=>r.id==='it-return-other'));
+ assert.ok(findRules(data.rules,{query:'section 139'}).some(r=>r.id==='mca-first-auditor'));
+});
+test('narrow filters exclude explicit conflicts and retain generic records',()=>{
+ const results=findRules(data.rules,{entity:'Individual',narrow:true});
+ assert.ok(results.some(r=>r.id==='it-return-other'));
+ assert.ok(!results.some(r=>r.id==='mca-first-auditor'||r.id==='llp-form-8'));
+ assert.ok(findRules(data.rules,{authority:'CBIC / GST Network',kind:'monthly'}).every(r=>r.authority==='CBIC / GST Network'&&r.formula.kind==='monthly'));
+});
+test('tracked identity is period + scope, refreshed using canonical dates',()=>{
+ const item=nextOccurrences(data,'2026-12-05').get('gst-gstr-1');
+ const record=makeTracked(item);
+ assert.ok(validTracked(record));
+ assert.equal(trackKey(item),record.key);
+ assert.equal(trackedOccurrence(data,record,'2026-12-30').due,item.due);
+ assert.equal(trackedOccurrence(data,{...record,scope:'unknown'},'2026-12-30'),null);
+ assert.notEqual(trackKey(nextOccurrences(data,'2026-12-30').get('gst-gstr-1')),record.key);
+});

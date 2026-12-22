@@ -52,7 +52,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
       );
       assert.equal(await page.locator(".dashboard-summary").count(),0);
       assert.equal(await page.getByText("Coverage is still expanding.",{exact:false}).count(),0);
-      assert.equal(await page.locator(".hero + #home-dates").count(),1);
+      assert.equal(await page.locator(".hero + .coverage-warning + #home-dates").count(),1);
       assert.ok(await page.locator("#common .home-flip").count()>=1);
       assert.equal(await page.locator(".week-day").count(),8);
       const gstCard=page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"});
@@ -62,6 +62,17 @@ const { AxeBuilder } = require("@axe-core/playwright");
       assert.equal(await gstCard.getAttribute("data-flipped"),"true");
       await gstCard.focus();await page.keyboard.press("Space");
       assert.equal(await gstCard.getAttribute("data-flipped"),"false");
+      await gstCard.getByRole("button",{name:"Track deadline"}).click();
+      await page.getByRole("navigation").getByRole("link",{name:"My compliances"}).click();
+      await page.locator(".track-row").waitFor();
+      assert.equal(await page.locator(".track-row").count(),1);
+      await page.locator("[data-track-status]").selectOption("completed");
+      assert.equal(await page.locator("[data-track-status]").inputValue(),"completed");
+      await page.reload();
+      await page.locator(".track-row").waitFor();
+      assert.equal(await page.locator("[data-track-status]").inputValue(),"completed");
+      await page.getByRole("button",{name:"Remove",exact:true}).click();
+      await page.getByRole("navigation").getByRole("link",{name:"Home"}).click();
       await page.reload();
       await page.getByRole("heading", {name:"Stay ahead of deadlines."}).waitFor();
       await page.keyboard.press("Tab");
@@ -80,6 +91,8 @@ const { AxeBuilder } = require("@axe-core/playwright");
         ["events", "Event-based deadlines"],
         ["updates", "Deadline updates"],
         ["about", "About"],
+        ["discover", "Find my compliances"],
+        ["tracker", "My compliances"],
       ]) {
         await page.evaluate((hash) => (location.hash = hash), route);
         await page.getByRole("heading", { name: title, level: 1 }).waitFor();
@@ -100,6 +113,23 @@ const { AxeBuilder } = require("@axe-core/playwright");
         );
       }
       if (width === 1440) {
+        await page.getByRole("navigation").getByRole("link",{name:"Home"}).click();
+        await page.getByLabel("Find a compliance").fill("ITR");
+        await page.getByRole("button",{name:"Search",exact:true}).click();
+        await page.locator("#rule-it-return-other").waitFor();
+        await page.getByRole("checkbox",{name:"Compact professional view"}).check();
+        await page.getByRole("table").waitFor();
+        const csv=page.waitForEvent("download");
+        await page.getByRole("button",{name:"Export results CSV"}).click();
+        assert.match((await csv).suggestedFilename(),/\.csv$/);
+        await page.getByRole("button",{name:"Reset",exact:true}).click();
+        await page.evaluate(()=>location.hash="#discover");
+        await page.getByLabel("What are you?").selectOption("Individual");
+        await page.getByLabel("Where are you based?").selectOption("Kerala");
+        await page.getByLabel("GST filing arrangement").selectOption("none");
+        await page.getByRole("button",{name:"Find possible obligations"}).click();
+        await page.locator("#discover-results #rule-it-return-other").waitFor();
+        assert.equal(await page.locator("#discover-results #rule-mca-first-auditor").count(),0);
         await page
           .getByRole("link", { name: "Compliances", exact: true })
           .click();
@@ -174,7 +204,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
           width +
           " × " +
           height +
-          ": five screens, overflow, WCAG axe checks" +
+          ": seven screens, tracker persistence, overflow, WCAG axe checks" +
           (width === 1440
             ? ", end-to-end navigation and event persistence"
             : ""),

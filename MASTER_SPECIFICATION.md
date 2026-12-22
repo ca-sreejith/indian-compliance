@@ -30,3 +30,6 @@ Home retains common/other sections, removes count cards and coverage banner, use
 
 ## Phase 1 source availability decision
 The maintainer explicitly deferred CBDT automated monitoring after confirmed HTTP 403 access denial. Keep statutory Income Tax rules and historical metadata, show the missing automatic notice coverage, and do not poll these sources until supported access is verified. RBI/SEBI remain active; do not infer statutory deadline changes from titles.
+
+## Usability refinement (review branch)
+Keep canonical rules, approvals, monitoring, event calculations and chronological order unchanged. Add homepage search and guided discovery, optional narrow metadata filters and compact register, CSV exports, prominent partial-coverage warning, visible card tracking actions, and local period/scope-specific status tracking. Guided discovery is deliberately preliminary and does not certify liability or completeness. Retain existing event saves and optional flip interaction. Add app manifest for supporting browsers; require network for legal data rather than serving stale cached deadlines. No sign-in, paid service, background push, or cloud sync. Deployment still requires maintainer review and successful quality checks.
