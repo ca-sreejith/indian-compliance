@@ -41,3 +41,34 @@ export function makeTracked(item){
 export function validTracked(r){
  return r&&typeof r.key==='string'&&typeof r.ruleId==='string'&&typeof r.scope==='string'&&typeof r.period==='string'&&typeof r.title==='string'&&validDate(r.original)&&validDate(r.due)&&['pending','completed','not-applicable'].includes(r.status)&&r.key===JSON.stringify([r.ruleId,r.period,r.scope]);
 }
+
+// Profile answers are explicit user-supplied signals, not legal determinations.
+// A primary match requires a positive predicate beyond a mere location.
+export function profileDiscovery(rules,profile={}){
+ const facts={entity:profile.entity||null,state:profile.state||null};
+ const gst=profile.gst;
+ if(['none','monthly','qrmp','composition'].includes(gst)){
+  facts.monthlyRegularGST=gst==='monthly';facts.quarterlyRegularGST=gst==='qrmp';facts.gstComposition=gst==='composition';
+  // Only current registration-dependent rules: do not infer all GST duties
+  // are absent, especially if future records include registration triggers.
+ }
+ if(['other','non-audit-business','audit-or-company','section-172'].includes(profile.returnCategory))facts.returnDeadlineCategory=profile.returnCategory;
+ for(const key of ['returnRequired','advanceTaxLiable','ordinaryNonGovernmentWithholding','iecHolder','foodManufacturerOrImporterLicensed','coveredKeralaShop']){
+  if(profile[key]==='yes'||profile[key]==='no')facts[key]=profile[key]==='yes';
+ }
+ const compatible=findRules(rules,{all:true,entity:profile.entity||'',state:profile.state||'',industries:profile.industry?[profile.industry]:[],narrow:true});
+ const matched=[],additional=[],excluded=[];
+ for(const rule of rules){
+  if(!compatible.includes(rule)){excluded.push(rule);continue;}
+  const entries=Object.entries(rule.requires||{});
+  if(entries.some(([k,v])=>facts[k]!=null&&facts[k]!==v)){excluded.push(rule);continue;}
+  // A user-supplied positive fact or matching return category can make a
+  // record worth reviewing; missing predicates remain visible on its detail.
+  const positive=entries.some(([k,v])=>k!=='state'&&facts[k]!=null&&facts[k]===v&&(v===true||typeof v==='string'));
+  if(positive)matched.push(rule);else additional.push(rule);
+ }
+ return {matched,additional,excluded};
+}
+export function regulatoryTone(authority){
+ return ({'CBIC / GST Network':'gst','Income Tax Department / CBDT':'income','Ministry of Corporate Affairs':'mca','Kerala Labour Commissionerate':'labour','Directorate General of Foreign Trade':'dgft','FSSAI':'fssai'})[authority]||(/SEBI/i.test(authority)?'sebi':/RBI|FEMA/i.test(authority)?'fema':'state');
+}

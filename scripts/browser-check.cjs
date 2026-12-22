@@ -40,11 +40,11 @@ const { AxeBuilder } = require("@axe-core/playwright");
       await page.clock.setFixedTime(new Date("2026-12-05T05:30:00Z"));
       await page.goto(base);
       await page
-        .getByRole("heading", { name: "Stay ahead of deadlines." })
+        .getByRole("heading", { name: "Compliance dashboard" })
         .waitFor();
       assert.match(
-        await page.locator(".hero").innerText(),
-        /Sat,? 5 Dec,? 2026 – Sat,? 12 Dec,? 2026/,
+        await page.locator(".window-label").innerText(),
+        /Sat,? 5 Dec,? 2026 – Mon,? 4 Jan,? 2027/,
       );
       assert.equal(
         await page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"}).count(),
@@ -52,18 +52,19 @@ const { AxeBuilder } = require("@axe-core/playwright");
       );
       assert.equal(await page.locator(".dashboard-summary").count(),0);
       assert.equal(await page.getByText("Coverage is still expanding.",{exact:false}).count(),0);
-      assert.equal(await page.locator(".hero + .coverage-warning + #home-dates").count(),1);
+      assert.equal(await page.locator(".overview-band").count(),1);
       assert.ok(await page.locator("#common .home-flip").count()>=1);
       assert.equal(await page.locator(".week-day").count(),8);
       const gstCard=page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"});
       assert.equal(await gstCard.locator(".category-dot").innerText(),"GST");
       assert.equal(await gstCard.locator(".due-pill").innerText(),"6 days left");
+      if(width===1440){await gstCard.hover();assert.equal(await gstCard.getAttribute("data-flipped"),"true");await page.mouse.move(1,1);assert.equal(await gstCard.getAttribute("data-flipped"),"false");}
       await gstCard.focus();await page.keyboard.press("Enter");
       assert.equal(await gstCard.getAttribute("data-flipped"),"true");
       await gstCard.focus();await page.keyboard.press("Space");
       assert.equal(await gstCard.getAttribute("data-flipped"),"false");
       await gstCard.getByRole("button",{name:"Track deadline"}).click();
-      await page.getByRole("navigation").getByRole("link",{name:"My compliances"}).click();
+      await page.getByRole("navigation").getByRole("link",{name:"Tracker"}).click();
       await page.locator(".track-row").waitFor();
       assert.equal(await page.locator(".track-row").count(),1);
       await page.locator("[data-track-status]").selectOption("completed");
@@ -72,9 +73,9 @@ const { AxeBuilder } = require("@axe-core/playwright");
       await page.locator(".track-row").waitFor();
       assert.equal(await page.locator("[data-track-status]").inputValue(),"completed");
       await page.getByRole("button",{name:"Remove",exact:true}).click();
-      await page.getByRole("navigation").getByRole("link",{name:"Home"}).click();
+      await page.getByRole("navigation").getByRole("link",{name:"Dashboard"}).click();
       await page.reload();
-      await page.getByRole("heading", {name:"Stay ahead of deadlines."}).waitFor();
+      await page.getByRole("heading", {name:"Compliance dashboard"}).waitFor();
       await page.keyboard.press("Tab");
       assert.equal(
         await page.evaluate(() => document.activeElement.textContent),
@@ -86,8 +87,8 @@ const { AxeBuilder } = require("@axe-core/playwright");
         "main",
       );
       for (const [route, title] of [
-        ["home", "Stay ahead of deadlines."],
-        ["compliances", "Compliance directory"],
+        ["home", "Compliance dashboard"],
+        ["compliances", "Explore compliances"],
         ["events", "Event-based deadlines"],
         ["updates", "Deadline updates"],
         ["about", "About"],
@@ -113,32 +114,36 @@ const { AxeBuilder } = require("@axe-core/playwright");
         );
       }
       if (width === 1440) {
-        await page.getByRole("navigation").getByRole("link",{name:"Home"}).click();
+        await page.getByRole("navigation").getByRole("link",{name:"Dashboard"}).click();
         await page.getByLabel("Find a compliance").fill("ITR");
         await page.getByRole("button",{name:"Search",exact:true}).click();
         await page.locator("#rule-it-return-other").waitFor();
+        await page.getByRole("navigation").getByRole("link",{name:"Explore"}).click();
+        await page.getByLabel("Search obligations").fill("ITR");
         await page.getByRole("checkbox",{name:"Compact professional view"}).check();
         await page.getByRole("table").waitFor();
         const csv=page.waitForEvent("download");
-        await page.getByRole("button",{name:"Export results CSV"}).click();
+        await page.getByRole("button",{name:"Export CSV"}).click();
         assert.match((await csv).suggestedFilename(),/\.csv$/);
         await page.getByRole("button",{name:"Reset",exact:true}).click();
         await page.evaluate(()=>location.hash="#discover");
         await page.getByLabel("What are you?").selectOption("Individual");
         await page.getByLabel("Where are you based?").selectOption("Kerala");
         await page.getByLabel("GST filing arrangement").selectOption("none");
+        await page.getByLabel("Income return category (if known)").selectOption("other");
+        await page.getByLabel("Required to file an income return?").selectOption("yes");
         await page.getByRole("button",{name:"Find possible obligations"}).click();
-        await page.locator("#discover-results #rule-it-return-other").waitFor();
+        await page.locator("#discover-results > .directory-entry #rule-it-return-other").waitFor();
         assert.equal(await page.locator("#discover-results #rule-mca-first-auditor").count(),0);
         await page
-          .getByRole("link", { name: "Compliances", exact: true })
+          .getByRole("link", { name: "Explore", exact: true })
           .click();
-        await page.getByText("Add industry-specific compliances").click();
+        await page.getByRole("button",{name:"Filters",exact:true}).click();
+        await page.getByText("Industry",{exact:true}).click();
         await page.getByLabel("Find industry").fill("manufacturing");
         await page
           .getByRole("checkbox", { name: "Food manufacturing", exact: true })
           .check();
-        await page.getByRole("button", { name: "Apply" }).click();
         const fssaiRecord = page.locator("#results #rule-fssai-d1");
         assert.equal(await fssaiRecord.count(), 1);
         assert.ok(await page.locator("#directory-chips button").count()>=1);
@@ -147,9 +152,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
         assert.equal(await fssaiRecord.getByText("Engine coverage starts").count(),0);
         const order=await page.locator(".directory-row .directory-main small:last-child").allTextContents();
         assert.ok(order.length>0);
-        await page
-          .getByRole("link", { name: "Event-based", exact: true })
-          .click();
+        await page.evaluate(()=>location.hash="#events");
         await page
           .getByLabel("Event", { exact: true })
           .selectOption("Company registration");
@@ -164,14 +167,12 @@ const { AxeBuilder } = require("@axe-core/playwright");
         await page
           .getByRole("button", { name: "Save event on this device" })
           .click();
-        await page.getByRole("link", { name: "Home", exact: true }).click();
+        await page.getByRole("link", { name: "Dashboard", exact: true }).click();
         assert.equal(
           await page.locator(".row").getByText("Due today", { exact: true }).count(),
           2,
         );
-        await page
-          .getByRole("link", { name: "Event-based", exact: true })
-          .click();
+        await page.evaluate(()=>location.hash="#events");
         await page.getByRole("button", { name: "Edit", exact: true }).click();
         await page.getByLabel("Actual date").fill("2026-11-06");
         await page.getByRole("button", { name: "Calculate deadlines" }).click();
@@ -210,7 +211,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
             : ""),
       );
     }
-    const specialContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+    const specialContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce",hasTouch:true,isMobile:true});
     const specialPage=await specialContext.newPage();
     specialPage.on("pageerror",error=>errors.push(error.message));
     await specialPage.clock.setFixedTime(new Date("2027-05-25T05:30:00Z"));
@@ -219,7 +220,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
     await cards.first().waitFor();
     assert.ok(await cards.count()>=2);
     const first=cards.first();
-    await first.locator(".home-flip-front").click();
+    await first.locator(".home-flip-front").tap();
     assert.equal(await first.getAttribute("data-flipped"),"true");
     const downloadPromise=specialPage.waitForEvent("download");
     await first.getByRole("button",{name:"Add reminder"}).click();

@@ -23,3 +23,20 @@ test('tracked identity is period + scope, refreshed using canonical dates',()=>{
  assert.equal(trackedOccurrence(data,{...record,scope:'unknown'},'2026-12-30'),null);
  assert.notEqual(trackKey(nextOccurrences(data,'2026-12-30').get('gst-gstr-1')),record.key);
 });
+
+test('profile discovery prioritises positive facts and retains unresolved obligations',async()=>{
+ const {profileDiscovery,regulatoryTone}=await import('../site/discovery.js');
+ const p=profileDiscovery(data.rules,{entity:'Individual',state:'Kerala',gst:'none',returnCategory:'other',returnRequired:'yes'});
+ assert.ok(p.matched.some(r=>r.id==='it-return-other'));
+ assert.ok(!p.matched.some(r=>r.authority==='CBIC / GST Network'));
+ assert.ok(p.excluded.some(r=>r.id==='mca-first-auditor'));
+ assert.ok(p.excluded.some(r=>r.id==='gst-gstr-1'));
+ assert.equal(p.matched.length+p.additional.length+p.excluded.length,data.rules.length);
+ const unknown=profileDiscovery(data.rules,{entity:'Individual',state:'Kerala'});
+ assert.ok(unknown.additional.some(r=>r.id==='it-return-other'));
+ const qrmp=profileDiscovery(data.rules,{entity:'Sole proprietor',state:'Kerala',gst:'qrmp'});
+ assert.ok(qrmp.matched.some(r=>r.id==='gst-pmt-06-qrmp'));
+ assert.ok(!qrmp.matched.some(r=>r.id==='gst-gstr-1'));
+ assert.equal(regulatoryTone('CBIC / GST Network'),'gst');
+ assert.equal(regulatoryTone('Income Tax Department / CBDT'),'income');
+});
