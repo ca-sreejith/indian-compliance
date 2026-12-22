@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-22T12:17:00.507Z",
-      "lastSuccess": "2026-12-22T12:17:00.507Z",
+      "lastAttempt": "2026-12-22T15:58:51.740Z",
+      "lastSuccess": "2026-12-22T15:58:51.740Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-22T12:17:00.507Z",
-      "lastSuccess": "2026-12-22T12:17:00.507Z",
+      "lastAttempt": "2026-12-22T15:58:51.740Z",
+      "lastSuccess": "2026-12-22T15:58:51.740Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-22T12:17:00.507Z",
-      "lastSuccess": "2026-12-22T12:17:00.507Z",
+      "lastAttempt": "2026-12-22T15:58:51.740Z",
+      "lastSuccess": "2026-12-22T15:58:51.740Z",
       "error": null,
       "failureCount": 0
     },
@@ -232,6 +232,30 @@
       "title": "State Government Securities - Full Auction Result",
       "date": "2026-12-22",
       "retrievedAt": "2026-12-22T12:17:00.507Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64239",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64239",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+      "date": "2026-12-22",
+      "retrievedAt": "2026-12-22T15:58:51.740Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106422",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+      "date": "2026-12-22",
+      "retrievedAt": "2026-12-22T15:58:51.740Z",
       "type": "Press release",
       "number": null,
       "candidate": null,
