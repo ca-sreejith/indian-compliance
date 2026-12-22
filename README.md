@@ -40,3 +40,5 @@ Development: http://127.0.0.1:3000/indian-compliance/. Build output: `dist/`. Op
 - Explore: all supported records, immediate search and category filtering, optional advanced filters and professional table/CSV.
 - Profile: optional local answers prioritise records matching a supplied fact; additional records may still apply. No legal determination or completeness guarantee.
 - Tracker: per-period status and local persistence, CSV export and calendar reminders; no account or synchronisation.
+
+The dashboard count now follows the selected authority and date range (today through the end date inclusive, IST); it counts recurring filing-period/scope occurrences shown in the two deadline card sections, excludes separate saved events, and does not establish personal applicability. About explains this method and catalog coverage. The profile uses a two-step questionnaire with optional answers, a saved checklist, editing and clearing.
