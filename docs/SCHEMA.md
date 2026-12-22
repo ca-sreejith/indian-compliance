@@ -17,3 +17,6 @@ Rule status is agent-checked (source research, not independent signoff), reviewe
 
 
 Source status may include `paused: true` and a nonempty `pauseReason`. Pause is a policy state, not success or failure: last attempt/success, last error and failure count remain historical. No retrieval is attempted. UI and monitor share the policy in the pure engine; active-source probes and alerts skip explicitly paused statuses only after the monitor runs.
+
+## Half-yearly schedules
+A `half-yearly` formula with integer `day` 1–31 uses April–September and October–March reporting halves. The due date is the specified day of the following month, clamped to its last civil day. Keys are `FY YYYY–YYYY-H1` and `FY YYYY–YYYY-H2`, with years reflecting the FY start/end. No automatic nonstandard entity year, extension, business-day adjustment, or guessed event date. Only specific independently source-checked records use this new kind.
