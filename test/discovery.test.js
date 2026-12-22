@@ -56,3 +56,13 @@ test('calendar snapshot: deduplicated, stable identity, all-day end, escaping an
  assert.ok(snapshot.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
  assert.throws(()=>calendarSnapshot([item],{alarmDays:0}));
 });
+
+test('occupation never implies a legal entity or filing obligation; aliases preserve statutory search',async()=>{
+ const {profileDiscovery,plainTitle}=await import('../site/discovery.js');
+ const unknown=profileDiscovery(data.rules,{});
+ const salaried=profileDiscovery(data.rules,{occupation:'salaried'});
+ assert.deepEqual(salaried,unknown);
+ assert.equal(plainTitle(data.rules.find(r=>r.id==='gst-gstr-9')),'Annual GST return');
+ assert.ok(findRules(data.rules,{query:'GSTR-9'}).some(r=>r.id==='gst-gstr-9'));
+ assert.ok(findRules(data.rules,{query:'annual GST return'}).some(r=>r.id==='gst-gstr-9'));
+});
