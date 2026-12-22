@@ -28,7 +28,7 @@ const urgency=(item,today)=>daysBetween(today,item.due)<=2?'urgent':daysBetween(
 const portalButton=rule=>rule.portal?'<a class="button file-button" href="'+esc(rule.portal)+'" target="_blank" rel="noopener noreferrer">File on '+esc(shortAuthority(rule))+' portal</a>':'';
 const applies=rule=>rule.appliesTo||rule.conditions;
 let nextByRule=new Map(), visibleOccurrences=new Map();
-let homeQuery='', homeAuthority='', homeDays=30;
+let homeQuery='', homeAuthority='', homeDays=30, homeView='cards', homeFiltersOpen=null;
 
 const get = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem('ice:'+key)) ?? fallback; } catch { return fallback; }
@@ -103,13 +103,15 @@ function detail(rule,today){
  const next=item?'<p class="detail-date"><strong>'+esc(fmt(item.due))+'</strong><br><span>For '+esc(periodLabel(item))+'</span></p>': '<p class="detail-date">'+esc(frequency(rule)==='On event'?formulaText(rule):frequency(rule)==='Ongoing'?'Ongoing':'No upcoming date in supported period')+'</p>';
  return '<div class="record-detail"><p>'+esc(rule.purpose)+'</p>'+next+
  (item?.history.length?'<p class="extension-note">Extended from '+esc(fmt(item.original))+' to '+esc(fmt(item.due))+' · '+link(item.history.at(-1).source,'Notice')+'</p>':'')+
- '<h3>Applies to</h3><p>'+esc(applies(rule))+'</p>'+
+ '<h3>Who needs to file?</h3><p>'+esc(applies(rule))+'</p>'+
+ '<h3>What to prepare</h3><p>'+esc(rule.preparation||rule.documents||'A verified preparation checklist is not available for this record. Check the official guidance.')+'</p>'+
+ '<p class="record-scope"><strong>Coverage:</strong> '+esc(rule.state||'Central / India')+(rule.localAuthority?' · '+esc(rule.localAuthority):'')+' · '+esc(frequency(rule))+'</p>'+
  (applies(rule)!==rule.conditions?'<details class="legal-conditions"><summary>Full applicability and exceptions</summary><p>'+esc(rule.conditions)+'</p></details>':'')+
- '<div class="tools">'+portalButton(rule)+trackedButton(item)+(item?'<button type="button" class="calendar-export" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Calendar reminder (.ics)</button>':'')+'</div><p class="detail-source">'+rule.sources.map((s,i)=>link(s,i===0?'Official source':'Source '+(i+1))).join(' · ')+' · Checked on '+esc(fmt(rule.verifiedOn))+(rule.reviewer?' · Reviewed by '+esc(rule.reviewer):' · Not independently reviewed')+'<br>'+esc(rule.reference)+'</p></div>';
+ '<div class="tools">'+portalButton(rule)+trackedButton(item)+(item?'<button type="button" class="calendar-export" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Calendar reminder (.ics)</button>':'')+'</div><p class="detail-source">'+rule.sources.map((s,i)=>link(s,i===0?'Official source':'Source '+(i+1))).join(' · ')+' · Checked on '+esc(fmt(rule.verifiedOn))+(rule.reviewer?' · Reviewed by '+esc(rule.reviewer):' · Agent-checked; not independently reviewed')+'<br>'+esc(rule.reference)+'</p></div>';
 }
-function directoryRow(rule,today){
+function directoryRow(rule,today,signal=''){
  const item=nextByRule.get(rule.id),label=item?dueText(item,today):rule.formula.kind==='event'?'On event':rule.formula.kind==='continuous'?'Ongoing':'No upcoming date';
- return '<article class="directory-entry"><details class="rule directory-row" id="rule-'+esc(rule.id)+'"><summary><span class="directory-main"><strong>'+esc(plainTitle(rule))+'</strong>'+(plainTitle(rule)!==rule.title?'<small>'+esc(rule.title)+'</small>':'')+'<small>'+authorityPill(rule)+' <span>'+esc(frequency(rule))+(Object.keys(rule.requires||{}).length>1?' · Conditional':'')+'</span></small>'+(item?'<small>'+esc(fmt(item.due))+'</small>':'')+'</span><span class="due-pill '+(item?urgency(item,today):'')+'">'+esc(label)+'</span><span aria-hidden="true" class="row-chevron">›</span></summary>'+detail(rule,today)+'</details>'+(item?'<div class="entry-actions">'+trackedButton(item)+link('#compliances/'+rule.id,'Full details')+'</div>':'')+'</article>';
+ return '<article class="directory-entry"><details class="rule directory-row" id="rule-'+esc(rule.id)+'"><summary><span class="directory-main"><strong>'+esc(plainTitle(rule))+'</strong>'+(plainTitle(rule)!==rule.title?'<small>'+esc(rule.title)+'</small>':'')+(signal?'<small class="profile-signal">'+esc(signal)+'</small>':'')+'<small>'+authorityPill(rule)+' <span>'+esc(frequency(rule))+(Object.keys(rule.requires||{}).length>1?' · Conditional':'')+'</span></small>'+(item?'<small>'+esc(fmt(item.due))+'</small>':'')+'</span><span class="due-pill '+(item?urgency(item,today):'')+'">'+esc(label)+'</span><span aria-hidden="true" class="row-chevron">›</span></summary>'+detail(rule,today)+'</details>'+(item?'<div class="entry-actions">'+trackedButton(item)+link('#compliances/'+rule.id,'Full details')+'</div>':'')+'</article>';
 }
 
 function formulaText(rule) {
@@ -170,9 +172,9 @@ function deadlineCard(item,today){
  const rule=item.rule, label=dueText(item,today);
  return '<article class="home-flip" data-flipped="false" tabindex="0" aria-label="'+esc(rule.title+' · '+label+' · Press Enter or Space to flip')+'"><div class="home-flip-inner">'+
  '<div class="home-flip-face home-flip-front"><div class="home-card-top"><span class="category-dot">'+authorityPill(rule)+'</span><span class="due-pill '+urgency(item,today)+'">'+esc(label)+'</span></div>'+
- '<div class="home-card-middle"><h3>'+esc(rule.form||rule.title)+'</h3><p class="home-card-title">'+(rule.form&&rule.title!==rule.form?esc(rule.title):'')+'</p><p class="home-card-date">'+esc(fmt(item.due))+'</p><p class="muted">For '+esc(periodLabel(item))+'</p>'+(item.history.length?'<p class="muted">Extended from '+esc(fmt(item.original))+'</p>':'')+'</div>'+
+ '<div class="home-card-middle"><h3>'+esc(plainTitle(rule))+'</h3><p class="home-card-title">'+esc(rule.form|| (plainTitle(rule)!==rule.title?rule.title:''))+'</p><p class="home-card-date">'+esc(fmt(item.due))+'</p><p class="muted">For '+esc(periodLabel(item))+'</p><small class="card-applicability">Check if this applies to you</small>'+(item.history.length?'<p class="muted">Extended from '+esc(fmt(item.original))+'</p>':'')+'</div>'+
  '<div class="front-actions"><span class="flip-hint">Hover or tap for details</span><span class="home-flip-icon">'+flipIcon+'</span></div></div>'+
- '<div class="home-flip-face home-flip-back" inert aria-hidden="true"><div class="back-content">'+authorityPill(rule)+'<p class="back-deadline">'+esc(fmt(item.due))+' · '+esc(label)+'</p><h3>'+esc(rule.form||rule.title)+'</h3><p><strong>Applies to</strong><span class="applies-clamp">'+esc(applies(rule))+'</span></p>'+
+ '<div class="home-flip-face home-flip-back" inert aria-hidden="true"><div class="back-content">'+authorityPill(rule)+'<p class="back-deadline">'+esc(fmt(item.due))+' · '+esc(label)+'</p><h3>'+esc(plainTitle(rule))+'</h3><p><strong>Who needs to file?</strong><span class="applies-clamp">'+esc(applies(rule))+'</span></p>'+
  ((rule.documents||rule.preparation)?'<p><strong>What you need ready</strong><span>'+esc(rule.documents||rule.preparation)+'</span></p>':'')+
  (rule.lateFee?'<p><strong>Late fee</strong><span>'+esc(rule.lateFee)+'</span></p>':'')+(rule.tip?'<p><strong>Tip</strong><span>'+esc(rule.tip)+'</span></p>':'')+'</div>'+
  '<div class="back-actions">'+portalButton(rule)+'<button type="button" class="reminder" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Add reminder</button><div class="back-links">'+link('#compliances/'+rule.id,'View details →')+'<button type="button" class="back-flip" aria-label="Flip back">'+flipIcon+'</button></div></div></div></div><div class="card-actions">'+trackedButton(item)+link('#compliances/'+rule.id,'Details')+'</div></article>';
@@ -218,7 +220,7 @@ function setupCarousel(strip,count){
 }
 function homeOverview(list,today){
  const next=list[0],days=Array.from({length:8},(_,i)=>addDays(today,i));
- return '<div class="home-overview"><div class="next-due"><small>Next due</small>'+(next?'<strong>'+esc(next.rule.form||next.rule.title)+'</strong><span>'+esc(fmt(next.due))+' · '+esc(dueText(next,today))+'</span>':'<strong>No covered deadlines in this window</strong>')+'</div><div class="week-strip" aria-label="Today and next seven days">'+days.map(day=>'<div class="week-day'+(day===today?' today':'')+'" aria-label="'+esc(fmt(day)+(list.some(x=>x.due===day)?', deadline':'') )+'"><small>'+esc(new Intl.DateTimeFormat('en-IN',{weekday:'short',timeZone:'UTC'}).format(new Date(day)))+'</small><strong>'+Number(day.slice(-2))+'</strong><span class="week-dot'+(list.some(x=>x.due===day)?' has-deadline':'')+'" aria-hidden="true"></span></div>').join('')+'</div></div>';
+ return '<div class="home-overview"><div class="next-due"><small>Next due</small>'+(next?'<strong>'+esc(plainTitle(next.rule))+'</strong><span>'+esc(fmt(next.due))+' · '+esc(dueText(next,today))+'</span>':'<strong>No covered deadlines in this window</strong>')+'</div><div class="week-strip" aria-label="Today and next seven days">'+days.map(day=>'<div class="week-day'+(day===today?' today':'')+'" aria-label="'+esc(fmt(day)+(list.some(x=>x.due===day)?', deadline':'') )+'"><small>'+esc(new Intl.DateTimeFormat('en-IN',{weekday:'short',timeZone:'UTC'}).format(new Date(day)))+'</small><strong>'+Number(day.slice(-2))+'</strong><span class="week-dot'+(list.some(x=>x.due===day)?' has-deadline':'')+'" aria-hidden="true"></span></div>').join('')+'</div></div>';
 }
 function categoryButtons(selected=''){
  const order=['GST','Income Tax','MCA','Kerala Labour','FSSAI','DGFT','RBI / FEMA','SEBI'];
@@ -228,15 +230,41 @@ function categoryButtons(selected=''){
  return '<button type="button" data-authority="'+esc(a)+'" class="category-pill category-'+regulatoryTone(a)+'" aria-pressed="'+String(selected===a)+'">'+esc(shortAuthority(rule))+'</button>';
  }).join('')+'</div>';
 }
+function chronologicalDeadlines(items,today){
+ const groups=new Map();for(const item of items){if(!groups.has(item.due))groups.set(item.due,[]);groups.get(item.due).push(item);}
+ return items.length?[...groups].map(([day,entries])=>'<section class="date-group" id="due-'+day+'"><h3>'+esc(fmt(day))+'</h3>'+entries.map(item=>'<article class="date-list-row"><div>'+authorityPill(item.rule)+'<h4>'+link('#compliances/'+item.rule.id,plainTitle(item.rule))+'</h4><p class="muted">'+esc(item.rule.form||item.rule.title)+' · '+esc(periodLabel(item))+'</p></div><div class="date-list-actions"><span class="due-pill '+urgency(item,today)+'">'+esc(dueText(item,today))+'</span>'+trackedButton(item)+'</div></article>').join('')+'</section>').join(''):empty('No covered dates in this window.');
+}
+function monthCalendar(items,today,end){
+ const counts=new Map();for(const item of items)counts.set(item.due,(counts.get(item.due)||0)+1);
+ const months=[];
+ for(let day=today.slice(0,7)+'-01';day<=end;){
+  const d=new Date(day+'T00:00:00Z'),year=d.getUTCFullYear(),month=d.getUTCMonth(),offset=(d.getUTCDay()+6)%7;
+  const total=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  const cells=Array.from({length:offset},()=>'<span aria-hidden="true"></span>');
+  for(let n=1;n<=total;n++){
+   const date=day.slice(0,8)+String(n).padStart(2,'0'),count=counts.get(date)||0;
+   const inside=date>=today&&date<=end;
+   cells.push(count?'<button class="calendar-day has-dates" data-calendar-date="'+date+'" aria-label="'+esc(fmt(date)+', '+count+' deadline'+(count===1?'':'s'))+'">'+n+'<small>'+count+'</small></button>':'<span class="calendar-day'+(!inside?' outside':'')+'">'+n+'</span>');
+  }
+  months.push('<section class="calendar-month"><h3>'+esc(new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'UTC'}).format(d))+'</h3><div class="month-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<small class="weekday">'+x+'</small>').join('')+cells.join('')+'</div></section>');
+  day=new Date(Date.UTC(year,month+1,1)).toISOString().slice(0,10);
+ }
+ return '<div class="calendar-months">'+months.join('')+'</div><p class="muted">Select a highlighted day to jump to its deadlines below.</p>'+chronologicalDeadlines(items,today);
+}
 function home(today) {
  const profile=get('profile',null);
- main.innerHTML='<section class="workspace-head"><div><h1>Compliance dashboard</h1><p class="muted">'+esc(fmt(today))+' · Indian statutory deadlines</p></div><div class="workspace-quick">'+link('#discover',profile?.entity?'My compliance checklist':'Find my compliances')+link('#events','Deadline calculator')+'</div></section>'+
- coverageNotice()+'<div class="filter-panel home-filter">'+quickSearch()+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><a class="tracker-shortcut" href="#tracker">My tracker <strong id="tracked-count">'+tracked.length+'</strong></a></div><div id="home-feed"></div>';
+ main.innerHTML='<section class="home-intro"><div><h1>Compliance dashboard</h1><p>Find, understand and track Indian statutory deadlines.</p></div><span class="muted">'+esc(fmt(today))+'</span></section>'+
+ '<div class="journey-grid"><a class="journey-card journey-primary" href="#discover"><span><strong>For me or my business</strong><small>Find possible obligations based on your situation.</small></span><span class="journey-action">'+(profile?.entity||profile?.occupation?'My checklist':'Find my compliances')+' <span aria-hidden="true">→</span></span></a><a class="journey-card" href="#compliances/professional"><span><strong>For professionals</strong><small>Browse forms, deadlines and statutory references.</small></span><span class="journey-action">Open directory <span aria-hidden="true">→</span></span></a></div>'+
+ '<div class="home-coverage"><strong>Partial coverage.</strong> General dates are not your personal obligations. Income Tax automatic updates paused. '+link('#about','Coverage')+' · '+link('#events','Deadline calculator')+'</div><div class="filter-panel home-filter">'+quickSearch()+'<button type="button" class="home-filter-toggle" aria-controls="home-filter-options" aria-expanded="true">Filters</button><div id="home-filter-options">'+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><a class="tracker-shortcut" href="#tracker">My deadlines <strong id="tracked-count">'+tracked.length+'</strong></a></div><div id="home-feed"></div>';
  const input=main.querySelector('#quick-query');input.value=homeQuery;input.required=false;
+ const options=main.querySelector('#home-filter-options'),filterToggle=main.querySelector('.home-filter-toggle');
+ const updateFilters=()=>{const open=homeFiltersOpen??!matchMedia('(max-width:650px)').matches;options.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open));filterToggle.textContent='Filters · '+(homeAuthority?shortAuthority({authority:homeAuthority}):'All categories')+' · '+homeDays+' days';};
+ filterToggle.onclick=()=>{homeFiltersOpen=options.hidden;updateFilters();};
+ updateFilters();
  function show(){
   stopCarousel();stopCarousel=()=>{};
   const end=addDays(today,homeDays),query=input.value.trim();
-  homeQuery=query;
+  homeQuery=query;updateFilters();
   const list=calendar(data,today,end,today);
   const local=saved.flatMap(event=>eventResults(data,event,today).map(result=>result.item).filter(item=>item&&item.due>=today&&item.due<=end).map(item=>({...item,id:item.id+event.id}))).sort(compare);
   const output=main.querySelector('#home-feed'),summary=main.querySelector('#deadline-summary');
@@ -249,14 +277,17 @@ function home(today) {
   }
   const relevant=list.filter(x=>!homeAuthority||x.rule.authority===homeAuthority),common=relevant.filter(x=>x.rule.classification==='common'),special=relevant.filter(x=>x.rule.classification!=='common');
   const savedRelevant=local.filter(x=>!homeAuthority||x.rule.authority===homeAuthority);
-  summary.innerHTML='<strong>'+relevant.length+' upcoming '+(relevant.length===1?'deadline':'deadlines')+'</strong><span class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+' · '+(homeAuthority?esc(shortAuthority({authority:homeAuthority})):'All categories')+'</span><details class="count-explainer"><summary>How is this counted?</summary><p>Each scheduled filing period and scope due from today through the selected end date (inclusive, IST) counts once, using recorded approved extensions. Includes common and other recurring deadlines, not a count of obligations applicable to you. Saved event deadlines ('+savedRelevant.length+') are shown separately; ongoing duties and events without a saved date are excluded. '+link('#about','Learn about coverage')+'</p></details>';
+  summary.innerHTML='<strong>'+relevant.length+' upcoming '+(relevant.length===1?'deadline':'deadlines')+'</strong><span class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+' · '+(homeAuthority?esc(shortAuthority({authority:homeAuthority})):'All categories')+'</span>'+(relevant[0]?'<span class="next-up">Next: '+link('#compliances/'+relevant[0].rule.id,plainTitle(relevant[0].rule))+' · '+esc(fmt(relevant[0].due))+'</span>':'')+'<details class="count-explainer"><summary>How is this counted?</summary><p>Each scheduled filing period and scope due from today through the selected end date (inclusive, IST) counts once, using recorded approved extensions. Includes common and other recurring deadlines, not a count of obligations applicable to you. Saved event deadlines ('+savedRelevant.length+') are shown separately; ongoing duties and events without a saved date are excluded. '+link('#about','Learn about coverage')+'</p></details>';
   const cards=(id,label,items)=>items.length?'<div class="deadline-strip" id="'+id+'" role="region" aria-label="'+label+'" tabindex="0">'+items.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No covered dates in this window.');
-  output.innerHTML='<section id="home-dates"><div class="section-head"><div><h2>Upcoming common compliances</h2></div>'+link('#compliances','View directory')+'</div>'+cards('common','Upcoming common compliance cards',common)+'</section>'+
-   '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+cards('special','Specialised deadline cards',special)+'</section>'+
+  const viewControls='<div class="deadline-view"><h2>Upcoming deadlines</h2><div role="group" aria-label="Deadline view">'+[['cards','Cards'],['list','List'],['calendar','Calendar']].map(([v,l])=>'<button type="button" data-view="'+v+'" aria-pressed="'+String(homeView===v)+'">'+l+'</button>').join('')+'</div></div>';
+  const schedules=homeView==='cards'?'<section id="home-dates"><div class="section-head"><h3>Common compliances</h3>'+link('#compliances','View directory')+'</div>'+cards('common','Upcoming common compliance cards',common)+'</section><section><div class="section-head"><h3>Other upcoming compliances</h3>'+link('#compliances/all','View all obligations')+'</div>'+cards('special','Specialised deadline cards',special)+'</section>':homeView==='list'?chronologicalDeadlines(relevant,today):monthCalendar(relevant,today,end);
+  output.innerHTML=viewControls+schedules+
    '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+(local.length?savedRelevant.map(item=>row(item,today)).join('')||empty('No matching saved events.'):empty('No saved event deadlines in this window.'))+'</section>'+
    '<section><div class="section-head"><h2>Seven-day calendar</h2></div>'+homeOverview([...relevant,...savedRelevant].filter(x=>inWindow(x.due,today)).sort(compare),today)+'</section>'+
    '<section><div class="section-head"><h2>Deadline updates</h2>'+link('#updates','View all')+'</div>'+updateCards(deadlineItems().slice(0,3))+'</section>';
   setupCarousel(output.querySelector('#common'),common.length);setupCarousel(output.querySelector('#special'),special.length);
+  output.querySelector('.deadline-view').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;homeView=b.dataset.view;show();output.querySelector('[data-view="'+homeView+'"]').focus({preventScroll:true});};
+  output.querySelector('.calendar-months')?.addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;const group=document.getElementById('due-'+b.dataset.calendarDate);if(group){group.tabIndex=-1;group.focus({preventScroll:true});group.scrollIntoView({block:'start'});}});
  }
  main.querySelector('#quick-search').onsubmit=e=>{e.preventDefault();show();};
  input.oninput=show;
@@ -273,13 +304,14 @@ function compliances(today,target,initialQuery='') {
  const prefs=get('directory',{})||{};
  let authority=target?'':(prefs.authority||'');
  if(!data.rules.some(r=>r.authority===authority))authority='';
- main.innerHTML='<div class="workspace-head"><div><h1>Explore compliances</h1><p class="muted">Search supported forms, sections and laws.</p></div>'+link('#discover','Find my compliances')+'</div>'+coverageNotice()+
+ main.innerHTML='<div class="workspace-head"><div><h1>Compliance directory</h1><p class="muted">Search supported forms, sections and laws.</p></div>'+link('#discover','Find my compliances')+'</div>'+coverageNotice()+
  '<form id="directory" class="filter-panel"><div class="search-line"><label>Search obligations<input name="query" type="search" placeholder="ITR, GSTR-1, section 139…"></label><button type="button" id="toggle-filters" aria-expanded="false" aria-controls="advanced-filters">Filters</button></div>'+categoryButtons(authority)+
  '<div id="advanced-filters" hidden><div class="filters"><details><summary>Industry</summary><label>Find industry<input id="industry-query" type="search"></label><div class="checks">'+data.industries.map(v=>'<label><input type="checkbox" name="industry" value="'+esc(v)+'">'+esc(v)+'</label>').join('')+'</div></details><label>Entity<select name="entity"><option value="">Any</option>'+entities.map(option).join('')+'</select></label><label>State or UT<select name="state"><option value="">Any</option><option value="central">Central only</option>'+states.map(option).join('')+'</select></label><label>Frequency<select name="kind"><option value="">Any</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="half-yearly">Half-yearly</option><option value="annual">Annual</option><option value="event">Event-based</option><option value="continuous">Ongoing</option></select></label></div><p class="muted">Filters exclude conflicting recorded tags, not all legally inapplicable obligations.</p></div>'+
  '<div class="tools"><button type="reset">Reset</button><label><input name="compact" type="checkbox"> Compact professional view</label><button id="export-directory" type="button">Export CSV</button></div></form><div id="directory-chips" class="filter-chips"></div><p id="filter-coverage" class="muted"></p><p id="count" role="status"></p><div id="results"></div>'+categoryAccordion();
  const form=main.querySelector('#directory'),results=main.querySelector('#results'),count=main.querySelector('#count');
  const toggle=main.querySelector('#toggle-filters'),advanced=main.querySelector('#advanced-filters');
  toggle.onclick=()=>{advanced.hidden=!advanced.hidden;toggle.setAttribute('aria-expanded',String(!advanced.hidden));};
+ if(target==='professional')form.elements.compact.checked=true;
  if(!target){
   for(const el of form.querySelectorAll('[name="industry"]'))el.checked=Array.isArray(prefs.industries)&&prefs.industries.includes(el.value);
   form.elements.entity.value=entities.includes(prefs.entity)?prefs.entity:'';
@@ -324,9 +356,9 @@ function discover(today){
  const field=(label,control,hint='')=>'<label>'+label+control+(hint?'<small class="muted">'+hint+'</small>':'')+'</label>';
  main.innerHTML='<div class="workspace-head"><div><h1>Find my compliances</h1><p class="muted">Build a checklist for yourself or your business.</p></div>'+link('#compliances','Browse without a profile')+'</div>'+
  '<div class="profile-layout"><div class="profile-journey"><section class="panel profile-panel"><div class="profile-steps" role="group" aria-label="Profile progress"><ol><li data-step="1">1. Your situation</li><li data-step="2">2. Tax details</li><li data-step="3">3. Checklist</li></ol></div>'+
- '<form id="discovery"><div data-profile-page="1"><h2 tabindex="-1">Who are you checking for?</h2><p class="muted">Tell us the type of person or organisation and where they are based.</p><div class="profile-fields">'+
- field('What are you?','<select name="entity" required><option value="">Choose person or organisation</option>'+entities.map(option).join('')+'</select>','For a salaried person or freelancer, select the entity type that actually applies.')+
- field('Where are you based?','<select name="state" required><option value="">Choose state or UT</option>'+states.map(option).join('')+'</select>','We use this to check location-specific records.')+
+ '<form id="discovery"><div data-profile-page="1"><h2 tabindex="-1">Which best describes you?</h2><fieldset class="occupation-options"><legend class="sr-only">Your situation</legend>'+[['salaried','Salaried employee'],['freelancer','Freelancer / self-employed'],['business','Small business owner'],['company','Company or LLP'],['professional','Finance professional'],['unsure','Not sure']].map(([v,l])=>'<label><input type="radio" name="occupation" value="'+v+'"><span>'+l+'</span></label>').join('')+'</fieldset><p class="muted">Next, tell us the legal structure and location if known. Your occupation alone does not determine your legal obligations.</p><div class="profile-fields">'+
+ field('Legal structure','<select name="entity"><option value="">Not sure</option>'+entities.map(option).join('')+'</select>','For a professional, select the person or business you are checking for.')+
+ field('Where are you based?','<select name="state"><option value="">Not sure</option>'+states.map(option).join('')+'</select>','We use this to check location-specific records.')+
  field('Business activity (optional)','<select name="industry"><option value="">Not sure / no business / other</option>'+data.industries.map(option).join('')+'</select>')+
  '</div><div class="profile-buttons"><button type="button" class="primary-button" id="profile-next">Continue</button></div></div>'+
  '<div data-profile-page="2" hidden><h2 tabindex="-1">What tax filings apply to you?</h2><p class="muted">Skip anything you do not know. You can review further obligations later.</p><div class="profile-fields">'+
@@ -348,20 +380,21 @@ function discover(today){
  }
  const show=(save=false,focus=true)=>{
   const profile=Object.fromEntries(new FormData(form));
+  profile.occupation=profile.occupation||'';
   if(save)status.textContent=set('profile',profile)?'Profile saved on this device.':'Storage unavailable; profile not saved.';
   const groups=profileDiscovery(data.rules,{...profile,entity:directoryEntity(profile.entity)});
   const matched=sortDirectory(groups.matched,nextByRule),additional=sortDirectory(groups.additional,nextByRule);
-  main.querySelector('#profile-description').textContent=[profile.entity,profile.state,profile.industry].filter(Boolean).join(' · ');
+  main.querySelector('#profile-description').textContent=[profile.entity,profile.state,profile.industry].filter(Boolean).join(' · ')||'No legal structure or location supplied; review applicability carefully.';
   main.querySelector('#discover-count').textContent=matched.length+' to review first · '+additional.length+' need more information';
-  main.querySelector('#discover-results').innerHTML='<p class="notice">Check each record’s applicability before tracking. '+(profile.state!=='Kerala'?'State-specific rules for this state are not yet implemented.':'Kerala coverage is partial.')+'</p><h3>Review first</h3>'+(matched.length?matched.map(r=>directoryRow(r,today)).join(''):empty('No clear matches from your answers yet. Review the possible obligations below.'))+'<details class="profile-extra"'+(!matched.length?' open':'')+'><summary>Possible obligations needing more information ('+additional.length+')</summary>'+additional.map(r=>directoryRow(r,today)).join('')+'</details><p class="muted">'+groups.excluded.length+' records hidden because supplied facts or recorded tags conflict. '+link('#compliances','Browse all supported records')+'</p>';
+  main.querySelector('#discover-results').innerHTML='<p class="notice">Check each record’s applicability before tracking. '+(!profile.state?'Location unknown; review geographic applicability.':profile.state!=='Kerala'?'State-specific rules for this state are not yet implemented.':'Kerala coverage is partial.')+'</p><h3>Possible matches — review first</h3>'+(matched.length?matched.map(r=>directoryRow(r,today,'Possible match · check conditions')).join(''):empty('No clear matches from your answers yet. Review the possible obligations below.'))+'<details class="profile-extra"'+(!matched.length?' open':'')+'><summary>Possible obligations needing more information ('+additional.length+')</summary>'+additional.map(r=>directoryRow(r,today,'More information needed')).join('')+'</details><p class="muted">'+groups.excluded.length+' records hidden because supplied facts or recorded tags conflict. '+link('#compliances','Browse all supported records')+'</p>';
   step(3,focus);
  };
  main.querySelector('#profile-next').onclick=()=>{if(form.elements.entity.reportValidity()&&form.elements.state.reportValidity())step(2);};
  main.querySelector('#profile-back').onclick=()=>step(1);
  main.querySelector('#profile-edit').onclick=()=>{status.textContent='';step(1);};
- form.onsubmit=e=>{e.preventDefault();if(!form.querySelector('[data-profile-page="1"]').hidden){main.querySelector('#profile-next').click();return;}if(!form.elements.entity.value||!form.elements.state.value){step(1);return;}show(true);};
+ form.onsubmit=e=>{e.preventDefault();if(!form.querySelector('[data-profile-page="1"]').hidden){main.querySelector('#profile-next').click();return;}show(true);};
  main.querySelector('#clear-profile').onclick=()=>{if(set('profile',{})){form.reset();main.querySelector('#discover-results').innerHTML='';main.querySelector('#discover-count').textContent='';status.textContent='Profile cleared.';step(1);}else status.textContent='Browser storage could not be cleared.';};
- if(form.elements.entity.value&&form.elements.state.value)show(false,false);else step(1,false);
+ if(Object.keys(stored).length)show(false,false);else step(1,false);
 }
 function tracker(today){
  const rows=tracked.map(r=>({record:r,item:trackedOccurrence(data,r,today)})).sort((a,b)=>(a.item?.due||a.record.due).localeCompare(b.item?.due||b.record.due));
@@ -369,7 +402,7 @@ function tracker(today){
  const upcoming=rows.filter(x=>x.item&&x.record.status==='pending'&&x.item.due>=today).length;
  const completed=rows.filter(x=>x.record.status==='completed').length;
  const pendingCalendar=rows.filter(x=>x.item&&x.record.status==='pending'&&x.item.due>=today).map(x=>x.item);
- main.innerHTML=heading('My compliances','Track individual filing periods on this device. A saved date is not a confirmation of applicability.')+coverageNotice()+
+ main.innerHTML=heading('My deadlines','Track individual filing periods on this device. A saved date is not a confirmation of applicability.')+coverageNotice()+
  '<div class="tracker-stats"><div><small>Upcoming</small><strong>'+upcoming+'</strong></div><div><small>Overdue</small><strong>'+overdue+'</strong></div><div><small>Completed</small><strong>'+completed+'</strong></div></div>'+
  '<div class="tools">'+link('#compliances','Add from library')+link('#discover','Discover obligations')+link('#events','Saved event deadlines')+'<button id="export-tracker" type="button"'+(!rows.length?' disabled':'')+'>Export tracker CSV</button></div><details class="profile-extra"><summary>Export upcoming tracked dates to calendar</summary><div class="tools"><label>Reminder before deadline<select id="calendar-days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></label><button type="button" id="export-tracker-ics"'+(!pendingCalendar.length?' disabled':'')+'>Download calendar (.ics)</button></div><p class="muted">'+pendingCalendar.length+' upcoming pending tracked periods. Excludes saved events, completed, overdue and unresolved records.</p></details><p class="muted">No account or cloud sync. Calendar exports are snapshots; manually check new extensions. A completed period does not mark future periods complete.</p><div id="tracked-list">'+
  (rows.length?rows.map(({record:r,item},i)=>'<article class="panel track-row">'+(item?authorityPill(item.rule):'')+'<h3>'+link('#compliances/'+r.ruleId,r.title)+'</h3><p>'+esc(item?periodLabel(item):r.period)+' · '+esc(item?fmt(item.due):'Last saved: '+fmt(r.due))+'</p>'+
