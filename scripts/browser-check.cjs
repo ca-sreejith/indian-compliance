@@ -47,7 +47,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
         /Sat,? 5 Dec,? 2026 – Mon,? 4 Jan,? 2027/,
       );
       assert.equal(
-        await page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"}).count(),
+        await page.locator("#common .home-flip").filter({hasText:"Report sales under GST (GSTR-1)"}).count(),
         1,
       );
       assert.equal(await page.locator(".dashboard-summary").count(),0);
@@ -57,6 +57,27 @@ const { AxeBuilder } = require("@axe-core/playwright");
       assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"About",exact:true}).count(),1);
       const assertCount=async()=>{const cards=await page.locator("#common .home-flip,#special .home-flip").count();assert.match(await page.locator("#deadline-summary > strong").innerText(),new RegExp("^"+cards+" upcoming deadline"));return cards;};
       const thirty=await assertCount();
+      const filterToggle=page.locator(".home-filter-toggle");
+      if(await filterToggle.getAttribute("aria-expanded")==="false")await filterToggle.click();
+      await page.getByRole("button",{name:"List",exact:true}).click();
+      assert.equal(await page.locator(".date-list-row").count(),thirty);
+      const dateGroups=await page.locator(".date-group").evaluateAll(el=>el.map(n=>n.id));
+      assert.deepEqual(dateGroups,[...dateGroups].sort());
+      await page.getByRole("button",{name:"Calendar",exact:true}).click();
+      assert.equal(await page.locator(".date-list-row").count(),thirty);
+      const calendarDays=page.locator("[data-calendar-date]");
+      assert.ok(await calendarDays.count()>0);
+      assert.equal(await calendarDays.evaluateAll(el=>el.reduce((sum,x)=>sum+Number(x.querySelector("small").textContent),0)),thirty);
+      await calendarDays.first().click();
+      assert.match(await page.evaluate(()=>document.activeElement.id),/^due-/);
+      for(const view of ["Calendar","List"]){
+        await page.getByRole("button",{name:view,exact:true}).click();
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+        const report=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+        assert.deepEqual(report.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),[],view+" at "+width);
+      }
+      await page.getByRole("button",{name:"Cards",exact:true}).click();
+      await assertCount();
       await page.getByRole("button",{name:"7 days",exact:true}).click();const seven=await assertCount();assert.ok(seven<=thirty);
       await page.getByRole("button",{name:"90 days",exact:true}).click();assert.ok(await assertCount()>=thirty);
       await page.getByRole("button",{name:"GST",exact:true}).click();await assertCount();assert.ok((await page.locator(".home-flip .home-flip-front .law-pill").allTextContents()).every(t=>t==="GST"));
@@ -66,7 +87,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
       await page.getByText("How is this counted?",{exact:true}).click();
       assert.ok(await page.locator("#common .home-flip").count()>=1);
       assert.equal(await page.locator(".week-day").count(),8);
-      const gstCard=page.locator("#common .home-flip").filter({hasText:"GSTR-1 monthly filing"});
+      const gstCard=page.locator("#common .home-flip").filter({hasText:"Report sales under GST (GSTR-1)"});
       assert.equal(await gstCard.locator(".category-dot").innerText(),"GST");
       assert.equal(await gstCard.locator(".due-pill").innerText(),"6 days left");
       if(width===1440){await gstCard.hover();assert.equal(await gstCard.getAttribute("data-flipped"),"true");await page.mouse.move(1,1);assert.equal(await gstCard.getAttribute("data-flipped"),"false");}
@@ -75,7 +96,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
       await gstCard.focus();await page.keyboard.press("Space");
       assert.equal(await gstCard.getAttribute("data-flipped"),"false");
       await gstCard.getByRole("button",{name:"Track deadline"}).click();
-      await page.getByRole("navigation").getByRole("link",{name:"Tracker"}).click();
+      await page.getByRole("navigation").getByRole("link",{name:"My deadlines"}).click();
       await page.locator(".track-row").waitFor();
       assert.equal(await page.locator(".track-row").count(),1);
       await page.getByText("Export upcoming tracked dates to calendar",{exact:true}).click();
@@ -104,12 +125,12 @@ const { AxeBuilder } = require("@axe-core/playwright");
       );
       for (const [route, title] of [
         ["home", "Compliance dashboard"],
-        ["compliances", "Explore compliances"],
+        ["compliances", "Compliance directory"],
         ["events", "Event-based deadlines"],
         ["updates", "Deadline updates"],
         ["about", "About"],
         ["discover", "Find my compliances"],
-        ["tracker", "My compliances"],
+        ["tracker", "My deadlines"],
       ]) {
         await page.evaluate((hash) => (location.hash = hash), route);
         await page.getByRole("heading", { name: title, level: 1 }).waitFor();
@@ -131,10 +152,13 @@ const { AxeBuilder } = require("@axe-core/playwright");
       }
       if (width === 1440) {
         await page.getByRole("navigation").getByRole("link",{name:"Dashboard"}).click();
+        await page.getByRole("link",{name:/For professionals/}).click();
+        await page.getByRole("table").waitFor();
+        await page.getByRole("navigation").getByRole("link",{name:"Dashboard"}).click();
         await page.getByLabel("Find a compliance").fill("ITR");
         await page.getByRole("button",{name:"Search",exact:true}).click();
         await page.locator("#rule-it-return-other").waitFor();
-        await page.getByRole("navigation").getByRole("link",{name:"Explore"}).click();
+        await page.getByRole("navigation").getByRole("link",{name:"Directory"}).click();
         await page.getByLabel("Search obligations").fill("ITR");
         await page.getByRole("checkbox",{name:"Compact professional view"}).check();
         await page.getByRole("table").waitFor();
@@ -143,7 +167,8 @@ const { AxeBuilder } = require("@axe-core/playwright");
         assert.match((await csv).suggestedFilename(),/\.csv$/);
         await page.getByRole("button",{name:"Reset",exact:true}).click();
         await page.evaluate(()=>location.hash="#discover");
-        await page.getByLabel("What are you?").selectOption("Individual");
+        await page.getByRole("radio",{name:"Salaried employee"}).check();
+        await page.getByLabel("Legal structure").selectOption("Individual");
         await page.getByLabel("Where are you based?").selectOption("Kerala");
         await page.getByRole("button",{name:"Continue",exact:true}).click();
         await page.getByRole("heading",{name:"What tax filings apply to you?"}).waitFor();
@@ -158,12 +183,13 @@ const { AxeBuilder } = require("@axe-core/playwright");
         assert.equal(await page.locator("#discover-results #rule-mca-first-auditor").count(),0);
         await page.reload();await page.getByRole("heading",{name:"Your compliance checklist"}).waitFor();
         await page.getByRole("button",{name:"Edit answers"}).click();
-        assert.equal(await page.getByLabel("What are you?").inputValue(),"Individual");
+        assert.equal(await page.getByRole("radio",{name:"Salaried employee"}).isChecked(),true);
+        assert.equal(await page.getByLabel("Legal structure").inputValue(),"Individual");
         await page.getByRole("button",{name:"Clear profile"}).click();
-        assert.equal(await page.getByLabel("What are you?").inputValue(),"");
+        assert.equal(await page.getByLabel("Legal structure").inputValue(),"");
         assert.equal(await page.evaluate(()=>localStorage.getItem("ice:profile")),"{}");
         await page
-          .getByRole("link", { name: "Explore", exact: true })
+          .getByRole("link", { name: "Directory", exact: true })
           .click();
         await page.getByRole("button",{name:"Filters",exact:true}).click();
         await page.getByText("Industry",{exact:true}).click();
