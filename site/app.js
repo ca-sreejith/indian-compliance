@@ -69,7 +69,7 @@ function refreshTrackControls(key){
  const count=main.querySelector('#tracked-count');if(count)count.textContent=tracked.length;
 }
 const authorityPill=rule=>'<span class="law-pill law-'+regulatoryTone(rule.authority)+'">'+esc(shortAuthority(rule))+'</span>';
-const coverageNotice=()=>'<p class="notice coverage-warning"><strong>Partial coverage · '+data.rules.length+' source-linked records.</strong> Missing records do not mean no obligation. CBDT monitoring paused; extensions may be missing. '+link('#about','Coverage')+' · '+link('#updates','Source status')+'</p>';
+const coverageNotice=()=>'<p class="notice coverage-warning"><strong>Coverage is partial.</strong> Confirm your obligations and dates on official portals. Automatic Income Tax updates are paused. '+link('#about','Coverage details')+' · '+link('#updates','Source status')+'</p>';
 function csvDownload(filename,rows){
  const csvCell=value=>{let str=String(value??'');if(/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"';};
  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -206,7 +206,8 @@ function setupCarousel(strip,count){
  if(count<2)return;
  const controls=document.createElement('div');controls.className='carousel-controls';
  controls.innerHTML='<button type="button" aria-label="Previous card">←</button><button type="button" aria-label="Next card">→</button>';
- strip.before(controls);
+ const sectionHead=strip.previousElementSibling;
+ if(sectionHead?.classList.contains('section-head'))sectionHead.append(controls);else strip.before(controls);
  const [prev,next]=controls.children;
  const step=direction=>strip.scrollBy({left:direction*((strip.firstElementChild?.offsetWidth||280)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
@@ -219,18 +220,17 @@ function homeOverview(list,today){
  return '<div class="home-overview"><div class="next-due"><small>Next due</small>'+(next?'<strong>'+esc(next.rule.form||next.rule.title)+'</strong><span>'+esc(fmt(next.due))+' · '+esc(dueText(next,today))+'</span>':'<strong>No covered deadlines in this window</strong>')+'</div><div class="week-strip" aria-label="Today and next seven days">'+days.map(day=>'<div class="week-day'+(day===today?' today':'')+'" aria-label="'+esc(fmt(day)+(list.some(x=>x.due===day)?', deadline':'') )+'"><small>'+esc(new Intl.DateTimeFormat('en-IN',{weekday:'short',timeZone:'UTC'}).format(new Date(day)))+'</small><strong>'+Number(day.slice(-2))+'</strong><span class="week-dot'+(list.some(x=>x.due===day)?' has-deadline':'')+'" aria-hidden="true"></span></div>').join('')+'</div></div>';
 }
 function categoryButtons(selected=''){
- const authorities=[...new Set(data.rules.map(r=>r.authority))];
+ const order=['GST','Income Tax','MCA','Kerala Labour','FSSAI','DGFT'];
+ const authorities=[...new Set(data.rules.map(r=>r.authority))].sort((a,b)=>{const rank=v=>{const i=order.indexOf(shortAuthority({authority:v}));return i<0?order.length:i;};return rank(a)-rank(b)||a.localeCompare(b);});
  return '<div class="category-filters" role="group" aria-label="Regulatory category"><button type="button" data-authority="" aria-pressed="'+String(selected==='')+'">All categories</button>'+authorities.map(a=>{
  const rule=data.rules.find(r=>r.authority===a);
- return '<button type="button" data-authority="'+esc(a)+'" class="law-pill law-'+regulatoryTone(a)+'" aria-pressed="'+String(selected===a)+'">'+esc(shortAuthority(rule))+'</button>';
+ return '<button type="button" data-authority="'+esc(a)+'" class="category-pill category-'+regulatoryTone(a)+'" aria-pressed="'+String(selected===a)+'">'+esc(shortAuthority(rule))+'</button>';
  }).join('')+'</div>';
 }
 function home(today) {
- const count7=calendar(data,today,addDays(today,7),today).length;
  const profile=get('profile',null);
- main.innerHTML='<section class="workspace-head"><div><h1>Compliance dashboard</h1><p class="muted">'+esc(fmt(today))+' · Indian statutory deadlines</p></div><div class="workspace-quick">'+link('#discover',profile?.entity?'Edit my profile':'Find my compliances')+link('#events','Deadline calculator')+'</div></section>'+
- '<div class="overview-band"><div><small>Covered deadlines · next 7 days</small><strong>'+count7+'</strong></div><a href="#tracker"><small>My tracked deadlines</small><strong id="tracked-count">'+tracked.length+'</strong></a><a href="#compliances"><small>Source-linked records</small><strong>'+data.rules.length+'</strong></a></div>'+
- coverageNotice()+'<div class="filter-panel home-filter">'+quickSearch()+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div><div id="home-feed"></div>';
+ main.innerHTML='<section class="workspace-head"><div><h1>Compliance dashboard</h1><p class="muted">'+esc(fmt(today))+' · Indian statutory deadlines</p></div><div class="workspace-quick">'+link('#discover',profile?.entity?'My compliance checklist':'Find my compliances')+link('#events','Deadline calculator')+'</div></section>'+
+ coverageNotice()+'<div class="filter-panel home-filter">'+quickSearch()+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><a class="tracker-shortcut" href="#tracker">My tracker <strong id="tracked-count">'+tracked.length+'</strong></a></div><div id="home-feed"></div>';
  const input=main.querySelector('#quick-query');input.value=homeQuery;input.required=false;
  function show(){
   stopCarousel();stopCarousel=()=>{};
@@ -238,18 +238,22 @@ function home(today) {
   homeQuery=query;
   const list=calendar(data,today,end,today);
   const local=saved.flatMap(event=>eventResults(data,event,today).map(result=>result.item).filter(item=>item&&item.due>=today&&item.due<=end).map(item=>({...item,id:item.id+event.id}))).sort(compare);
-  const output=main.querySelector('#home-feed');
+  const output=main.querySelector('#home-feed'),summary=main.querySelector('#deadline-summary');
+  main.querySelector('.window-control').hidden=!!query;
   if(query){
    const matches=sortDirectory(findRules(data.rules,{all:true,query,authority:homeAuthority}),nextByRule);
-   output.innerHTML='<section><div class="section-head"><h2>Search results</h2><span role="status">'+matches.length+' records</span></div>'+ (matches.length?matches.map(r=>directoryRow(r,today)).join(''):empty('No matching covered record. Check coverage or the responsible authority.'))+'</section>';
+   summary.innerHTML='<strong>'+matches.length+' matching '+(matches.length===1?'compliance':'compliances')+'</strong><span class="muted">Search across all supported records, regardless of deadline window.</span>';
+   output.innerHTML='<section><div class="section-head"><h2>Search results</h2></div>'+ (matches.length?matches.map(r=>directoryRow(r,today)).join(''):empty('No matching covered record. Check coverage or the responsible authority.'))+'</section>';
    return;
   }
   const relevant=list.filter(x=>!homeAuthority||x.rule.authority===homeAuthority),common=relevant.filter(x=>x.rule.classification==='common'),special=relevant.filter(x=>x.rule.classification!=='common');
+  const savedRelevant=local.filter(x=>!homeAuthority||x.rule.authority===homeAuthority);
+  summary.innerHTML='<strong>'+relevant.length+' upcoming '+(relevant.length===1?'deadline':'deadlines')+'</strong><span class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+' · '+(homeAuthority?esc(shortAuthority({authority:homeAuthority})):'All categories')+'</span><details class="count-explainer"><summary>How is this counted?</summary><p>Each scheduled filing period and scope due from today through the selected end date (inclusive, IST) counts once, using recorded approved extensions. Includes common and other recurring deadlines, not a count of obligations applicable to you. Saved event deadlines ('+savedRelevant.length+') are shown separately; ongoing duties and events without a saved date are excluded. '+link('#about','Learn about coverage')+'</p></details>';
   const cards=(id,label,items)=>items.length?'<div class="deadline-strip" id="'+id+'" role="region" aria-label="'+label+'" tabindex="0">'+items.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No covered dates in this window.');
-  output.innerHTML='<section id="home-dates"><div class="section-head"><div><h2>Upcoming common compliances</h2><p class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+'</p></div>'+link('#compliances','View directory')+'</div>'+cards('common','Upcoming common compliance cards',common)+'</section>'+
+  output.innerHTML='<section id="home-dates"><div class="section-head"><div><h2>Upcoming common compliances</h2></div>'+link('#compliances','View directory')+'</div>'+cards('common','Upcoming common compliance cards',common)+'</section>'+
    '<section><div class="section-head"><h2>Other upcoming compliances</h2>'+link('#compliances/all','View all obligations')+'</div>'+cards('special','Specialised deadline cards',special)+'</section>'+
-   '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+(local.length?local.filter(x=>!homeAuthority||x.rule.authority===homeAuthority).map(item=>row(item,today)).join('')||empty('No matching saved events.'):empty('No saved event deadlines in this window.'))+'</section>'+
-   '<section><div class="section-head"><h2>Seven-day calendar</h2></div>'+homeOverview([...list,...local].filter(x=>inWindow(x.due,today)).sort(compare),today)+'</section>'+
+   '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+(local.length?savedRelevant.map(item=>row(item,today)).join('')||empty('No matching saved events.'):empty('No saved event deadlines in this window.'))+'</section>'+
+   '<section><div class="section-head"><h2>Seven-day calendar</h2></div>'+homeOverview([...relevant,...savedRelevant].filter(x=>inWindow(x.due,today)).sort(compare),today)+'</section>'+
    '<section><div class="section-head"><h2>Deadline updates</h2>'+link('#updates','View all')+'</div>'+updateCards(deadlineItems().slice(0,3))+'</section>';
   setupCarousel(output.querySelector('#common'),common.length);setupCarousel(output.querySelector('#special'),special.length);
  }
@@ -316,22 +320,47 @@ function compliances(today,target,initialQuery='') {
 function discover(today){
  const stored=get('profile',{})||{};
  const yn=(key,label)=>'<label>'+label+'<select name="'+key+'"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>';
- main.innerHTML=heading('Find my compliances','Answer a few questions to prioritise the records worth checking.')+coverageNotice()+
- '<form id="discovery" class="panel profile-panel"><div class="filters"><label>What are you?<select name="entity" required><option value="">Choose entity</option>'+entities.map(option).join('')+'</select></label><label>Where are you based?<select name="state" required><option value="">Choose state</option>'+states.map(option).join('')+'</select></label><label>GST filing arrangement<select name="gst"><option value="">Not sure</option><option value="none">Not GST registered</option><option value="monthly">Regular monthly</option><option value="qrmp">QRMP (quarterly return)</option><option value="composition">Composition scheme</option></select></label><label>Business activity<select name="industry"><option value="">Not sure / other</option>'+data.industries.map(option).join('')+'</select></label><label>Income return category (if known)<select name="returnCategory"><option value="">Not sure</option><option value="other">Salaried / other eligible filers</option><option value="non-audit-business">Non-audit business or partner</option><option value="audit-or-company">Company / audit case</option><option value="section-172">Transfer pricing case</option></select></label>'+yn('returnRequired','Required to file an income return?')+'</div>'+
- '<details class="profile-extra"><summary>More details (optional)</summary><div class="filters">'+yn('advanceTaxLiable','Liable to advance tax?')+yn('ordinaryNonGovernmentWithholding','Ordinary TDS / TCS payment obligation?')+yn('iecHolder','Hold an Importer Exporter Code?')+yn('foodManufacturerOrImporterLicensed','Licensed food manufacturer or importer?')+yn('coveredKeralaShop','Covered Kerala shop or establishment?')+'</div></details><div class="tools"><button>Find possible obligations</button><button type="button" id="clear-profile">Clear profile</button></div><p class="muted">Optional answers stay only in this browser. No personal identifiers required.</p><p id="profile-status" role="status"></p></form><p id="discover-count" role="status"></p><div id="discover-results"></div>';
- const form=main.querySelector('#discovery');
+ const field=(label,control,hint='')=>'<label>'+label+control+(hint?'<small class="muted">'+hint+'</small>':'')+'</label>';
+ main.innerHTML='<div class="workspace-head"><div><h1>Find my compliances</h1><p class="muted">Build a checklist for yourself or your business.</p></div>'+link('#compliances','Browse without a profile')+'</div>'+
+ '<div class="profile-layout"><div class="profile-journey"><section class="panel profile-panel"><div class="profile-steps" role="group" aria-label="Profile progress"><ol><li data-step="1">1. Your situation</li><li data-step="2">2. Tax details</li><li data-step="3">3. Checklist</li></ol></div>'+
+ '<form id="discovery"><div data-profile-page="1"><h2 tabindex="-1">Who are you checking for?</h2><p class="muted">Tell us the type of person or organisation and where they are based.</p><div class="profile-fields">'+
+ field('What are you?','<select name="entity" required><option value="">Choose person or organisation</option>'+entities.map(option).join('')+'</select>','For a salaried person or freelancer, select the entity type that actually applies.')+
+ field('Where are you based?','<select name="state" required><option value="">Choose state or UT</option>'+states.map(option).join('')+'</select>','We use this to check location-specific records.')+
+ field('Business activity (optional)','<select name="industry"><option value="">Not sure / no business / other</option>'+data.industries.map(option).join('')+'</select>')+
+ '</div><div class="profile-buttons"><button type="button" class="primary-button" id="profile-next">Continue</button></div></div>'+
+ '<div data-profile-page="2" hidden><h2 tabindex="-1">What tax filings apply to you?</h2><p class="muted">Skip anything you do not know. You can review further obligations later.</p><div class="profile-fields">'+
+ field('GST filing arrangement','<select name="gst"><option value="">Not sure</option><option value="none">Not GST registered</option><option value="monthly">Regular monthly</option><option value="qrmp">Quarterly returns (QRMP)</option><option value="composition">Composition scheme</option></select>')+
+ yn('returnRequired','Required to file an income return?')+
+ field('Income return category (if known)','<select name="returnCategory"><option value="">Not sure</option><option value="other">Salaried / other eligible filers</option><option value="non-audit-business">Non-audit business or partner</option><option value="audit-or-company">Company / audit case</option><option value="section-172">Transfer pricing case</option></select>')+
+ '</div><details class="profile-extra"><summary>Additional business details (optional)</summary><div class="profile-fields">'+yn('advanceTaxLiable','Liable to advance tax?')+yn('ordinaryNonGovernmentWithholding','Ordinary TDS / TCS payment obligation?')+yn('iecHolder','Hold an Importer Exporter Code?')+yn('foodManufacturerOrImporterLicensed','Licensed food manufacturer or importer?')+yn('coveredKeralaShop','Covered Kerala shop or establishment?')+'</div></details><div class="profile-buttons"><button type="button" id="profile-back">Back</button><button class="primary-button" type="submit">Find possible obligations</button></div></div></form>'+
+ '<div id="profile-review" hidden><div class="profile-review-head"><div><h2 tabindex="-1">Your compliance checklist</h2><p id="profile-description" class="muted"></p></div><button type="button" id="profile-edit">Edit answers</button></div><p id="discover-count" role="status"></p><div id="discover-results"></div></div>'+
+ '<div class="profile-footer"><p id="profile-status" role="status"></p><button type="button" id="clear-profile">Clear profile</button></div></section></div>'+
+ '<aside class="profile-guide"><h2>How it works</h2><ol><li>Tell us your situation.</li><li>Answer the tax questions you know.</li><li>Review possible obligations and track deadlines.</li></ol><div class="profile-privacy"><strong>Private by design</strong><p>No PAN, GSTIN or sign-in needed. Your answers stay on this device.</p></div><p class="muted">Coverage is partial. A checklist is not legal confirmation. '+link('#about','Learn what is covered')+'.</p></aside></div>';
+ const form=main.querySelector('#discovery'),review=main.querySelector('#profile-review');
+ const status=main.querySelector('#profile-status');
  for(const [k,v] of Object.entries(stored))if(form.elements[k]&&typeof v==='string')form.elements[k].value=v;
- const show=(save=false)=>{
+ function step(n,focus=true){
+  form.hidden=n===3;review.hidden=n!==3;
+  for(const el of form.querySelectorAll('[data-profile-page]'))el.hidden=Number(el.dataset.profilePage)!==n;
+  for(const el of main.querySelectorAll('[data-step]')){const i=Number(el.dataset.step);el.classList.toggle('step-done',i<n);if(i===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');}
+  if(focus)(n===3?review:form.querySelector('[data-profile-page="'+n+'"]')).querySelector('h2').focus();
+ }
+ const show=(save=false,focus=true)=>{
   const profile=Object.fromEntries(new FormData(form));
-  if(save)main.querySelector('#profile-status').textContent=set('profile',profile)?'Profile saved on this device.':'Storage unavailable; profile not saved.';
+  if(save)status.textContent=set('profile',profile)?'Profile saved on this device.':'Storage unavailable; profile not saved.';
   const groups=profileDiscovery(data.rules,{...profile,entity:directoryEntity(profile.entity)});
   const matched=sortDirectory(groups.matched,nextByRule),additional=sortDirectory(groups.additional,nextByRule);
-  main.querySelector('#discover-count').textContent=matched.length+' records match a supplied fact · '+additional.length+' need more information';
-  main.querySelector('#discover-results').innerHTML='<p class="notice">Matches are based on your answers, not certified filing obligations. '+(profile.state!=='Kerala'?'State-specific rules for this state are not yet implemented.':'Kerala coverage is partial.')+'</p><h2>Review first</h2>'+(matched.length?matched.map(r=>directoryRow(r,today)).join(''):empty('No positive matches yet. Add facts you know, or review the additional records below.'))+'<details class="profile-extra"><summary>Other records needing more information ('+additional.length+')</summary>'+additional.map(r=>directoryRow(r,today)).join('')+'</details><p class="muted">'+groups.excluded.length+' records not shown because supplied facts or recorded tags conflict. '+link('#compliances','Browse all supported records')+'</p>';
+  main.querySelector('#profile-description').textContent=[profile.entity,profile.state,profile.industry].filter(Boolean).join(' · ');
+  main.querySelector('#discover-count').textContent=matched.length+' to review first · '+additional.length+' need more information';
+  main.querySelector('#discover-results').innerHTML='<p class="notice">Check each record’s applicability before tracking. '+(profile.state!=='Kerala'?'State-specific rules for this state are not yet implemented.':'Kerala coverage is partial.')+'</p><h3>Review first</h3>'+(matched.length?matched.map(r=>directoryRow(r,today)).join(''):empty('No clear matches from your answers yet. Review the possible obligations below.'))+'<details class="profile-extra"'+(!matched.length?' open':'')+'><summary>Possible obligations needing more information ('+additional.length+')</summary>'+additional.map(r=>directoryRow(r,today)).join('')+'</details><p class="muted">'+groups.excluded.length+' records hidden because supplied facts or recorded tags conflict. '+link('#compliances','Browse all supported records')+'</p>';
+  step(3,focus);
  };
- form.onsubmit=e=>{e.preventDefault();show(true);};
- main.querySelector('#clear-profile').onclick=()=>{if(set('profile',{})){form.reset();main.querySelector('#discover-results').innerHTML='';main.querySelector('#discover-count').textContent='';main.querySelector('#profile-status').textContent='Profile cleared.';}};
- if(form.elements.entity.value&&form.elements.state.value)show();
+ main.querySelector('#profile-next').onclick=()=>{if(form.elements.entity.reportValidity()&&form.elements.state.reportValidity())step(2);};
+ main.querySelector('#profile-back').onclick=()=>step(1);
+ main.querySelector('#profile-edit').onclick=()=>{status.textContent='';step(1);};
+ form.onsubmit=e=>{e.preventDefault();if(!form.querySelector('[data-profile-page="1"]').hidden){main.querySelector('#profile-next').click();return;}if(!form.elements.entity.value||!form.elements.state.value){step(1);return;}show(true);};
+ main.querySelector('#clear-profile').onclick=()=>{if(set('profile',{})){form.reset();main.querySelector('#discover-results').innerHTML='';main.querySelector('#discover-count').textContent='';status.textContent='Profile cleared.';step(1);}else status.textContent='Browser storage could not be cleared.';};
+ if(form.elements.entity.value&&form.elements.state.value)show(false,false);else step(1,false);
 }
 function tracker(today){
  const rows=tracked.map(r=>({record:r,item:trackedOccurrence(data,r,today)})).sort((a,b)=>(a.item?.due||a.record.due).localeCompare(b.item?.due||b.record.due));
@@ -465,7 +494,7 @@ function about() {
  const latest=data.rules.map(r=>r.verifiedOn).sort().at(-1);
  main.innerHTML=heading('About','Indian Compliance Engine is an independent, open-source reference for Indian statutory deadlines. It is not a government service or professional advice.')+
  '<section><h2>What is covered</h2><p>'+data.rules.length+' source-linked records. The catalog is still partial; unsupported obligations are not necessarily inapplicable.</p><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
- '<section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
+ '<section><h2>How deadline counts work</h2><p>The dashboard counts each scheduled filing period and scope once when its current calculated due date falls from today through the selected end date, inclusive (India Standard Time). The chosen authority filter is applied. Only monthly, quarterly and annual occurrences from the implemented catalog are counted; approved extensions are applied. Saved event deadlines are listed separately, and ongoing duties have no scheduled date. This is a calendar count, not your personal legal obligations.</p></section><section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
  '<section><h2>Browser data</h2><p>Saved events, tracked deadlines, profile, filters and theme stay on this device.</p><button id="clear-data" type="button">Clear local data</button><p id="clear-status" role="status"></p></section>';
   main.querySelector('#clear-data').onclick=()=>{
     try{
