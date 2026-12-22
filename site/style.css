@@ -767,3 +767,60 @@ footer .shell{font-size:.8rem;color:var(--muted)}
 .window-control[hidden]{display:none}
 .section-head .carousel-controls{margin:0}
 .section-head .carousel-controls button{min-height:36px;padding:.3rem .7rem}
+
+/* Two clear entry points; keep the legal register and the card interaction. */
+.home-intro{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.75rem}
+.home-intro h1{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;line-height:1.18;margin:0}
+.home-intro p{margin:.25rem 0;color:var(--muted)}
+.home-intro>span{font-size:.82rem;white-space:nowrap}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.journey-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.journey-card strong,.journey-card small{display:block}
+.journey-card strong{font-size:1.04rem;line-height:1.35}
+.journey-card small{font-size:.83rem;color:var(--muted);line-height:1.4;margin:.2rem 0}
+.journey-primary{background:#163b56;color:white;border-color:#163b56}
+.journey-primary small{color:#e1edf5}
+.journey-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.journey-action{font-size:.83rem;font-weight:700;white-space:nowrap;color:var(--accent)}
+.journey-primary .journey-action{color:#fff}
+.home-coverage{font-size:.8rem;color:var(--muted);margin:.6rem 0}
+.home-filter{margin:.45rem 0;padding:.65rem .85rem}
+.deadline-view{display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin:.65rem 0}
+.deadline-view h2{margin:0;font-size:1.25rem}
+.deadline-view>div{display:flex;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:2px;gap:2px}
+.deadline-view button{border:0;min-height:38px;padding:.3rem .7rem;font-size:.82rem}
+.deadline-view button[aria-pressed=true]{background:#163b56;color:white}
+#home-feed .section-head h3{margin:0;font-size:1.02rem}
+.home-card-middle h3{font-size:1.15rem;line-height:1.25}
+.home-card-title{font-size:.82rem}
+.card-applicability{font-size:.73rem;color:var(--muted);margin-top:.35rem}
+.date-group{scroll-margin-top:95px;margin:.6rem 0 1rem}
+.date-group>h3{font-size:.92rem;color:var(--muted);padding:.2rem 0}
+.date-list-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.65rem .9rem;margin:.3rem 0}
+.date-list-row h4{font-size:.98rem;margin:.25rem 0}
+.date-list-row p{font-size:.78rem;margin:0}
+.date-list-actions{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex:none}
+.calendar-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:.6rem}
+.calendar-month{border:1px solid var(--line);border-radius:10px;padding:.75rem;background:var(--panel);margin:0}
+.calendar-month h3{font-size:1rem;margin:0 0 .5rem}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.calendar-day{min-height:40px;display:grid;place-content:center;font-size:.8rem;padding:3px}
+.calendar-day small{font-size:.65rem}
+.calendar-day.has-dates{background:var(--soft);color:var(--ink);font-weight:700}
+.calendar-day.outside{color:var(--muted)}
+.weekday{font-size:.7rem;color:var(--muted)}
+.occupation-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;border:0;padding:0;margin:.8rem 0}
+.occupation-options label{display:flex;align-items:center;gap:.5rem;padding:.65rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.85rem;line-height:1.35;min-height:48px}
+.occupation-options label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.occupation-options input{min-height:0!important;margin:0;accent-color:var(--accent)}
+@media(max-width:850px){.journey-card{flex-direction:column;align-items:flex-start;gap:.4rem}}
+@media(max-width:650px){.home-intro{display:block}.home-intro>span{font-size:.75rem}.journey-grid{gap:.45rem}.journey-card{padding:.65rem;gap:.35rem}.journey-card strong{font-size:.93rem}.journey-card small,.journey-action{font-size:.75rem;white-space:normal}.deadline-view h2{font-size:1.05rem}.deadline-view button{padding:.25rem .45rem}.date-list-row{align-items:flex-start;flex-direction:column}.date-list-actions{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.mast nav a{white-space:normal;line-height:1.1;display:grid;place-content:center}.occupation-options{gap:.35rem}.occupation-options label{font-size:.78rem;padding:.45rem}}
+.profile-signal{font-size:.74rem!important;color:var(--accent);font-weight:650}
+.home-intro{margin-top:0}
+#home-feed>section{margin-top:1rem}
+.home-filter-toggle{min-height:36px;padding:.3rem .6rem;font-size:.8rem;color:var(--accent);font-weight:650}
+#home-filter-options[hidden]{display:none}
+.next-up{font-size:.78rem;color:var(--muted)}
+.calendar-month{margin:0}
+.date-group{margin:.6rem 0 1rem}
+@media(max-width:650px){.home-intro p{font-size:.85rem;line-height:1.4}.home-coverage{font-size:.75rem;line-height:1.4}.home-filter .quick-search{margin-bottom:.35rem}.home-filter-toggle{width:100%;text-align:left}.home-intro{margin-bottom:.5rem}.dashboard-context .count-explainer{font-size:.73rem}.journey-card small{line-height:1.3}}
