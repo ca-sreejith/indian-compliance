@@ -33,3 +33,10 @@ Development: http://127.0.0.1:3000/indian-compliance/. Build output: `dist/`. Op
 - Search from Home by plain-language term, form or statutory reference; use Find my compliances for preliminary discovery, and the library for compact professional research and CSV export.
 - Track a specific period and scope on this browser, mark it pending/completed/not applicable, export a calendar snapshot or CSV, and review saved event deadlines. Check new periods separately; status is not automatically carried forward.
 - Coverage is partial; a matching tag is not a legal applicability decision. The app manifest supports browser-dependent installation; live data requires connectivity and no offline deadline cache is provided.
+
+### Dashboard-first interface
+
+- Dashboard: search, coloured statutory categories and 7/30/90-day deadline windows; hover, tap or keyboard-flip deadline cards, with tracking accessible independently of the flip.
+- Explore: all supported records, immediate search and category filtering, optional advanced filters and professional table/CSV.
+- Profile: optional local answers prioritise records matching a supplied fact; additional records may still apply. No legal determination or completeness guarantee.
+- Tracker: per-period status and local persistence, CSV export and calendar reminders; no account or synchronisation.

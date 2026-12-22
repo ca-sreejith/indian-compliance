@@ -618,3 +618,73 @@ footer .shell{font-size:.8rem;color:var(--muted)}
 .professional-table tr:last-child td{border-bottom:none}
 .hero .hero-actions a{color:var(--accent)}
 .hero .hero-actions a:first-child{color:white}
+
+/* Dashboard-first workspace */
+.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem}
+.workspace-head h1{font-size:clamp(1.65rem,3vw,2.4rem);margin:0;letter-spacing:-.035em}
+.workspace-head p{margin:0;font-size:.9rem}
+.workspace-quick{display:flex;gap:.6rem;flex-wrap:wrap}
+.workspace-quick a,.workspace-head>a{padding:.6rem .85rem;border:1px solid var(--line);background:var(--panel);border-radius:10px;font-weight:650;text-decoration:none}
+.overview-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#12334b;color:#fff;border-radius:16px;overflow:hidden;margin:0 0 .8rem}
+.overview-band>div,.overview-band>a{display:flex;flex-direction:column;gap:.1rem;padding:1rem 1.2rem;color:white;text-decoration:none}
+.overview-band>*+*{border-left:1px solid #ffffff40}
+.overview-band small{font-size:.8rem;color:#e4edf5;line-height:1.35}
+.overview-band strong{font-size:2rem;line-height:1.35;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.overview-band a:hover{background:#21455e}
+.overview-band a:focus-visible{outline:3px solid white;outline-offset:-4px}
+.filter-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
+.filter-panel .quick-search{max-width:none;margin:0 0 .7rem}
+.category-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0;align-items:center}
+.law-pill{display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;border:1px solid transparent;border-radius:999px;padding:.25rem .65rem;font-size:.76rem;font-weight:750;line-height:1.4;white-space:normal;vertical-align:middle}
+.law-gst{background:#dcecff;color:#134d90;border-color:#a9ceff}
+.law-income{background:#dcf7e8;color:#125c37;border-color:#92d9b0}
+.law-mca{background:#ede5ff;color:#593391;border-color:#c9b2fa}
+.law-labour{background:#ffead9;color:#8b3b0d;border-color:#f0b583}
+.law-fssai{background:#fff1c5;color:#715004;border-color:#ead17c}
+.law-dgft{background:#d9f5f2;color:#105b5b;border-color:#89d5d0}
+.law-sebi{background:#fce4ef;color:#8b2757;border-color:#edb1cd}
+.law-fema,.law-state{background:#e5eaf0;color:#344a60;border-color:#bbc9d7}
+.category-filters button{min-height:40px;border-radius:999px;font-weight:650;padding:.4rem .8rem}
+.category-filters button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.category-filters button[aria-pressed=true]:focus-visible{outline:3px solid var(--accent)}
+.category-filters button:not(.law-pill)[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.category-filters button.law-pill:hover{filter:brightness(.92)}
+.window-control{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;font-size:.87rem}
+.window-control>div{display:flex;gap:.3rem}
+.window-control button{min-height:38px;padding:.25rem .65rem;font-size:.84rem}
+.window-control button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.window-control>a{margin-left:auto}
+.category-dot:before{display:none!important}
+.home-flip{height:385px;display:flex;flex-direction:column;gap:8px}
+.home-flip-inner{flex:1;min-height:0;height:auto}
+.home-flip-face{overflow:hidden}
+.card-actions,.entry-actions{display:flex;justify-content:space-between;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--line);padding:.45rem .7rem;border-radius:10px;font-size:.82rem}
+.card-actions a,.entry-actions a{font-weight:650}
+.track-control{display:inline-flex;min-width:0;max-width:100%}
+.track-control button,.inline-status select{font-size:.8rem;min-height:40px;padding:.35rem .65rem;max-width:100%}
+.inline-status{max-width:100%}
+.flip-hint{font-size:.82rem;color:var(--muted)}
+.directory-entry{margin:.65rem 0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.directory-entry .directory-row{margin:0;border:0;border-radius:0}
+.entry-actions{border:0;border-top:1px solid var(--line);border-radius:0;justify-content:flex-end}
+.directory-main .law-pill{margin-right:.3rem}
+.search-line{display:flex;gap:.65rem;align-items:flex-end}
+.search-line label{flex:1;min-width:0;display:grid;gap:.25rem}
+.search-line input{width:100%}
+#advanced-filters[hidden]{display:none}
+.profile-extra{margin:.75rem 0;padding:.65rem;border:1px solid var(--line);border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){
+ .workspace-head{align-items:flex-start;flex-direction:column;gap:.45rem}
+ .workspace-quick a,.workspace-head>a{font-size:.85rem}
+ .overview-band>div,.overview-band>a{padding:.65rem .55rem}
+ .overview-band small{font-size:.72rem}.overview-band strong{font-size:1.55rem}
+ .filter-panel{padding:.75rem}.category-filters{gap:.55rem}
+ .category-filters button{font-size:.75rem;padding:.35rem .6rem}
+ .home-flip{height:385px}
+ .window-control>a{margin-left:0}
+ .mast nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--panel);border-top:1px solid var(--line);padding:.35rem .15rem calc(.35rem + env(safe-area-inset-bottom))}
+ .mast nav a{font-size:.7rem;text-align:center;padding:.65rem .15rem;white-space:nowrap;min-width:0}
+ body{padding-bottom:70px}
+ .mast{gap:.4rem}
+}
