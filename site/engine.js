@@ -35,7 +35,7 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
   }
   for (const rule of dataset.rules) {
     const formula = rule.formula;
-    if (!['monthly','quarterly','annual'].includes(formula.kind)) continue;
+    if (!['monthly','quarterly','half-yearly','annual'].includes(formula.kind)) continue;
     const emit = (period, original) => {
       const item = occurrence(rule,period,original,dataset.amendments,asOf);
       if (item.due >= start && item.due <= end) results.set(item.id,item);
@@ -53,6 +53,14 @@ export function calendar(dataset, start, end, asOf = todayIST()) {
         const afterDueMonth=new Date(dueMonth);afterDueMonth.setUTCMonth(afterDueMonth.getUTCMonth()+1);
         const dueDay=Math.min(formula.day,new Date(+afterDueMonth-day).getUTCDate());
         emit(year+'-Q'+monthNumber/3,addDays(iso(dueMonth),dueDay - 1));
+      }
+      // Indian FY halves end September and March. Clamp a last-day rule
+      // (day 31) to the length of the following calendar month.
+      if (formula.kind === 'half-yearly' && [3,9].includes(monthNumber)) {
+        const afterDueMonth=new Date(next);afterDueMonth.setUTCMonth(afterDueMonth.getUTCMonth()+1);
+        const dueDay=Math.min(formula.day,new Date(+afterDueMonth-day).getUTCDate());
+        const fyStart=monthNumber===3?year-1:year;
+        emit('FY '+fyStart+'–'+(fyStart+1)+'-H'+(monthNumber===9?1:2),addDays(iso(next),dueDay-1));
       }
       if (formula.kind === 'annual' && monthNumber === formula.anchorMonth) {
         const period = ['financial-year','tax-year'].includes(formula.basis) ? (formula.basis==='tax-year'?'TY ':'FY ')+(year-1)+'–'+year : String(year);
