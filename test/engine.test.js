@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {addDays,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth,deadlineNotice,nextOccurrences,sortDirectory} from '../site/engine.js';
+import {addDays,addMonths,todayIST,validDate,inWindow,calendar,occurrence,applicability,eventResults,directory,feedHealth,deadlineNotice,nextOccurrences,sortDirectory} from '../site/engine.js';
 const data=JSON.parse(readFileSync(new URL('../site/data/rules.json',import.meta.url)));
 const audited='2026-12-05';
 const find=id=>data.rules.find(rule=>rule.id===id);
@@ -165,4 +165,38 @@ test('CBDT pause takes precedence over historical errors or successful retrieval
     assert.equal(feedHealth({id,lastSuccess:'2026-12-19T06:00:00Z'}),'Paused');
   }
   assert.notEqual(feedHealth({id:'rbi-press',error:'HTTP 403',failureCount:24}),'Paused');
+});
+
+test('phase 2 TDS/TCS certificates and transfer pricing report use the statutory baseline',()=>{
+ for(const n of [131,133]) for(const due of ['2026-08-15','2026-11-15','2027-02-15','2027-06-15']) assert.ok(calendar(data,due,due).some(x=>x.rule.id==='it-cert-'+n));
+ assert.equal(calendar(data,'2027-03-17','2027-03-17').find(x=>x.rule.id==='it-cert-132').period,'2027-01');
+ assert.ok(calendar(data,'2027-10-31','2027-10-31').some(x=>x.rule.id==='it-tp-report48'));
+ assert.ok(!calendar(data,'2026-10-31','2026-10-31').some(x=>x.rule.id==='it-tp-report48'));
+});
+test('MSME Form I has separate half years, and only specified companies meet the predicate',()=>{
+ for(const [id,due] of [['mca-msme-i-oct-mar','2027-04-30'],['mca-msme-i-apr-sep','2027-10-31']])assert.ok(calendar(data,due,due).some(x=>x.rule.id===id));
+ assert.equal(applicability(find('mca-msme-i-apr-sep'),{entity:'Company',msmeFormIRequired:false}),'outside-scope');
+ assert.equal(applicability(find('mca-msme-i-apr-sep'),{entity:'Company'}),'potential');
+});
+test('new LLP, corporate and FEMA event routes require correct facts',()=>{
+ for(const [id,trigger,facts] of [
+ ['llp-form3-initial','LLP incorporated',{entity:'LLP'}],
+ ['llp-form3-change','LLP agreement changed',{entity:'LLP'}],
+ ['llp-form4-partner','LLP partner appointed or ceased',{entity:'LLP'}],
+ ['llp-form4-details','LLP partner name or address changed',{entity:'LLP'}],
+ ['mca-mgt14-special','Reportable special resolution passed',{entity:'Company',reportableSpecialResolution:true}],
+ ['fema-fcgpr','FDI equity instruments issued',{entity:'Company',fcgprRequired:true}],
+ ['fema-llpi','LLP foreign investment remittance',{entity:'LLP',llpiRequired:true}]]) {
+  const e={trigger,date:'2026-12-19',facts};assert.equal(eventResults(data,e).find(x=>x.rule.id===id).item.due,'2027-01-18');
+  assert.equal(eventResults(data,{...e,facts:{}}).find(x=>x.rule.id===id).item,null);
+ }
+});
+test('GST final return uses three calendar months, shorter-month clamp, and route confirmation',()=>{
+ assert.equal(addMonths('2027-01-31',1),'2027-02-28');
+ assert.equal(addMonths('2024-01-31',1),'2024-02-29');
+ const e={trigger:'GST cancellation (later cancellation/order date)',date:'2026-12-31',facts:{gstr10StandardRoute:true}};
+ assert.equal(eventResults(data,e)[0].item.due,'2027-03-31');
+ assert.equal(eventResults(data,{...e,date:'2027-01-31'})[0].item.due,'2027-04-30');
+ assert.equal(eventResults(data,{...e,facts:{}})[0].item,null);
+ assert.deepEqual(eventResults(data,{...e,facts:{gstr10StandardRoute:false}}),[]);
 });
