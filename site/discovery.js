@@ -9,6 +9,23 @@ const aliases = {
  'gst-gstr-1':'Report sales under GST (GSTR-1)',
  'gst-gstr-3b':'Monthly GST return and tax payment (GSTR-3B)',
  'gst-cmp-08':'Quarterly composition scheme tax payment (CMP-08)',
+ 'gst-gstr-9':'Annual GST return',
+ 'gst-gstr-9c':'Annual GST reconciliation statement',
+ 'gst-gstr-4':'Annual GST composition return',
+ 'gst-gstr-7':'GST tax deducted at source return',
+ 'gst-gstr-8':'GST tax collected at source statement',
+ 'gst-gstr-6':'GST input service distributor return',
+ 'gst-gstr-1-qrmp-national':'Report GST sales quarterly',
+ 'gst-gstr-3b-qrmp-group-a':'Quarterly GST return and payment · Group A',
+ 'gst-gstr-3b-qrmp-group-b':'Quarterly GST return and payment · Group B',
+ 'it-form-141':'Transaction-specific TDS payment and statement',
+ 'mca-dpt3':'Annual company deposit and specified receipts return',
+ 'mca-dir12-ordinary':'Report director appointment or designation change (non-IFSC)',
+ 'mca-dir12-ifsc':'Report director appointment or designation change (IFSC)',
+ 'mca-adt1-ordinary':'Report auditor appointment at AGM (non-IFSC)',
+ 'mca-adt1-ifsc':'Report auditor appointment at AGM (IFSC)',
+ 'mca-msme1':'Report outstanding micro and small supplier payments',
+ 'rbi-fla':'Annual foreign liabilities and assets return',
 };
 export const plainTitle = rule => aliases[rule.id] || rule.title;
 export function findRules(rules,{query='',entity='',state='',industries=[],all=false,authority='',kind='',narrow=false}={}){
