@@ -53,7 +53,7 @@ export function profileDiscovery(rules,profile={}){
   // are absent, especially if future records include registration triggers.
  }
  if(['other','non-audit-business','audit-or-company','section-172'].includes(profile.returnCategory))facts.returnDeadlineCategory=profile.returnCategory;
- for(const key of ['returnRequired','advanceTaxLiable','ordinaryNonGovernmentWithholding','iecHolder','foodManufacturerOrImporterLicensed','coveredKeralaShop']){
+ for(const key of ['returnRequired','advanceTaxLiable','ordinaryNonGovernmentWithholding','iecHolder','foodManufacturerOrImporterLicensed','coveredKeralaShop','reportableDepositReceipts','overdueMseSuppliers','flaRequired','listedMainboard','listedSme']){
   if(profile[key]==='yes'||profile[key]==='no')facts[key]=profile[key]==='yes';
  }
  const compatible=findRules(rules,{all:true,entity:profile.entity||'',state:profile.state||'',industries:profile.industry?[profile.industry]:[],narrow:true});
@@ -71,4 +71,30 @@ export function profileDiscovery(rules,profile={}){
 }
 export function regulatoryTone(authority){
  return ({'CBIC / GST Network':'gst','Income Tax Department / CBDT':'income','Ministry of Corporate Affairs':'mca','Kerala Labour Commissionerate':'labour','Directorate General of Foreign Trade':'dgft','FSSAI':'fssai'})[authority]||(/SEBI/i.test(authority)?'sebi':/RBI|FEMA/i.test(authority)?'fema':'state');
+}
+
+// Original implementation of a portable tracked-period calendar snapshot.
+// Keep UIDs tied to the statutory scope and period, not the latest due date.
+export function calendarSnapshot(items,{alarmDays=3,now=new Date()}={}){
+ if(![1,3,7].includes(alarmDays))throw new RangeError('Choose a 1, 3 or 7 day reminder');
+ const escape=value=>String(value??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+ const encoder=new TextEncoder(),fold=line=>{
+  let result='',count=0;
+  for(const char of line){const size=encoder.encode(char).length;if(count+size>75){result+='\r\n ';count=1;}result+=char;count+=size;}
+  return result;
+ };
+ const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Indian Compliance Engine//Tracked deadlines//EN','CALSCALE:GREGORIAN'];
+ const seen=new Set();
+ for(const item of items){
+  if(!item||!validDate(item.due)||!item.rule?.id)continue;
+  const key=trackKey(item);
+  if(seen.has(key))continue;seen.add(key);
+  lines.push('BEGIN:VEVENT','UID:'+encodeURIComponent(key)+'@indian-compliance','DTSTAMP:'+stamp,
+   'DTSTART;VALUE=DATE:'+item.due.replaceAll('-',''),'DTEND;VALUE=DATE:'+addDays(item.due,1).replaceAll('-',''),
+   'SUMMARY:'+escape(item.rule.title),'DESCRIPTION:'+escape('Period: '+item.period+'\nConfirm applicability and the latest due date on the official portal.\n'+(item.rule.sources?.[0]??'')),
+   'BEGIN:VALARM','TRIGGER:-P'+alarmDays+'D','ACTION:DISPLAY','DESCRIPTION:Compliance deadline reminder','END:VALARM','END:VEVENT');
+ }
+ lines.push('END:VCALENDAR');
+ return lines.map(fold).join('\r\n')+'\r\n';
 }
