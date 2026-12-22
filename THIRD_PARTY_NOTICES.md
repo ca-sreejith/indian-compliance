@@ -25,3 +25,59 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Deadline countdown cards
 Original implementation of the corner-expansion interaction based on the owner-supplied CSS reference credited to eslam-hany on Uiverse.io. The new implementation uses actual calendar dates, accessible buttons, and reduced-motion support; no third-party assets included. The previous glass-card attribution is retained for repository history.
+
+## External research inventory (not part of the runtime dataset)
+
+The benchmark queue adapts titles, identifiers and source leads from **India Compliance Calendar (github.com/dgomesbr/india-compliance-calendar)**, compiled data licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([data licence](https://github.com/dgomesbr/india-compliance-calendar/blob/main/data/LICENSE.md)). Source data were reduced to research leads and marked for independent verification; schedules, penalty models, implementation code, and prose were not imported. This attribution applies to the research inventory; the project's original code remains MIT. Government publications retain their own terms.
+
+The queue also includes limited title/identifier references from the MIT-licensed projects below. Their full notices are preserved. No GPLv3 code from resilient-tech/india-compliance or unlicensed code from CA Arun's project has been incorporated.
+
+### Keshav Lakhotia — https://github.com/klakhotia96/india-compliance-calendar
+
+MIT License
+
+Copyright (c) 2026 Keshav Lakhotia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+### Parin Shah — https://github.com/parinshahAIbuilder/indian-compliance-calendar
+
+MIT License
+
+Copyright (c) 2026 Parin Shah and Indian Compliance Calendar contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

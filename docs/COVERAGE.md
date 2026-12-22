@@ -38,3 +38,6 @@ The feed stores public metadata only. A failed fetch preserves the last success 
 
 ## Monitoring status — Phase 1, 19 December 2026
 RBI notifications, RBI press releases and SEBI publications remain active. CBDT circulars, notifications and press releases are deliberately paused after a verified HTTP 403 response. No automatic Income Tax extension monitoring is claimed; users must check official notices. Existing Income Tax statutory rules are retained. GST and MCA monitoring and nationwide statutory coverage remain incomplete. Historical coverage and evidence above are preserved as research snapshots.
+
+## Benchmark-derived expansion — 22 December 2026
+The canonical catalog now contains 60 source-linked records (50 retained unchanged plus ten additional scoped records). See [benchmark review and precise primary evidence](BENCHMARK_REVIEW.md) for DIR-12 ordinary/IFSC, ADT-1 ordinary/IFSC, CHG-1 ordinary, DPT-3, MSME Form I, FLA, and SEBI Reg 31 quarterly/SME half-yearly. The 309-entry external research queue is separate and is not a legal data source. Partial coverage, source pauses, historical gap and absence of independent professional signoff remain. No penalties or extensions were imported. The scope of the new annual rules begins with the March 2027 anchor; other dates and special routes remain to be verified.

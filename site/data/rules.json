@@ -2653,6 +2653,501 @@
       "lateFee": null,
       "tip": null,
       "preparation": null
+    },
+    {
+      "id": "mca-dir12-ordinary",
+      "title": "DIR-12 · director appointment or designation change (non-IFSC)",
+      "form": "DIR-12",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 170(2); Companies (Appointment and Qualification of Directors) Rules, 2014, rules 8 and 18; MCA DIR-12 kit, Part IV",
+      "purpose": "Notify ROC of a reportable director appointment or change in designation.",
+      "conditions": "Company with a reportable appointment or designation change; ordinary non-IFSC company using the 30-day route. Use the date of appointment/change. Resignation/cessation, incorporation-linked filings and other special routes are not calculated here.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Director appointment or designation change",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "ifscCompany": false,
+        "dir12Reportable": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_Form%20No%20DIR%2012.pdf",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=CKSwNouxlLeJBb2lBesuxw%253D%253D&type=download#page=17"
+      ],
+      "scope": "mca-dir12-ordinary",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company with a reportable appointment or designation change; ordinary non-IFSC company using the 30-day route. Use the date of appointment/change. Resignation/cessation, incorporation-linked filings and other special routes are not calculated here.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-dir12-ifsc",
+      "title": "DIR-12 · director appointment or designation change (IFSC)",
+      "form": "DIR-12",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 170(2); Companies (Appointment and Qualification of Directors) Rules, 2014, rules 8 and 18; MCA DIR-12 kit, Part IV",
+      "purpose": "Notify ROC of a reportable director appointment or change in designation.",
+      "conditions": "Company with a reportable appointment or designation change; qualifying IFSC company using the 60-day route. Use the date of appointment/change. Resignation/cessation, incorporation-linked filings and other special routes are not calculated here.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Director appointment or designation change",
+        "days": 60
+      },
+      "requires": {
+        "entity": "Company",
+        "ifscCompany": true,
+        "dir12Reportable": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_Form%20No%20DIR%2012.pdf",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=CKSwNouxlLeJBb2lBesuxw%253D%253D&type=download#page=17"
+      ],
+      "scope": "mca-dir12-ifsc",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company with a reportable appointment or designation change; qualifying IFSC company using the 60-day route. Use the date of appointment/change. Resignation/cessation, incorporation-linked filings and other special routes are not calculated here.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-adt1-ordinary",
+      "title": "ADT-1 · auditor appointment at AGM (non-IFSC)",
+      "form": "ADT-1",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 139(1); Companies (Audit and Auditors) Rules, 2014, rule 4(2); MCA ADT-1 instruction kit, Part IV",
+      "purpose": "Notify ROC of an auditor actually appointed or reappointed at an AGM.",
+      "conditions": "Company where a statutory auditor was actually appointed or reappointed at the AGM under section 139(1); non-IFSC company. Use the appointment meeting date, not every AGM. First auditor, casual vacancy and other routes are excluded.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Auditor appointed or reappointed at AGM",
+        "days": 15
+      },
+      "requires": {
+        "entity": "Company",
+        "ifscCompany": false,
+        "adt1AgmAppointment": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=RJwxyI8qR3XtIg97jw4l0Q%253D%253D&type=download#page=11",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=yehI1V9sFIw0oRF%252B73yXzw%253D%253D&type=download#page=4"
+      ],
+      "scope": "mca-adt1-ordinary",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company where a statutory auditor was actually appointed or reappointed at the AGM under section 139(1); non-IFSC company. Use the appointment meeting date, not every AGM. First auditor, casual vacancy and other routes are excluded.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-adt1-ifsc",
+      "title": "ADT-1 · auditor appointment at AGM (IFSC)",
+      "form": "ADT-1",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 139(1); Companies (Audit and Auditors) Rules, 2014, rule 4(2); MCA ADT-1 instruction kit, Part IV",
+      "purpose": "Notify ROC of an auditor actually appointed or reappointed at an AGM.",
+      "conditions": "Company where a statutory auditor was actually appointed or reappointed at the AGM under section 139(1); qualifying IFSC company. Use the appointment meeting date, not every AGM. First auditor, casual vacancy and other routes are excluded.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Auditor appointed or reappointed at AGM",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "ifscCompany": true,
+        "adt1AgmAppointment": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=RJwxyI8qR3XtIg97jw4l0Q%253D%253D&type=download#page=11",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=yehI1V9sFIw0oRF%252B73yXzw%253D%253D&type=download#page=4"
+      ],
+      "scope": "mca-adt1-ifsc",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company where a statutory auditor was actually appointed or reappointed at the AGM under section 139(1); qualifying IFSC company. Use the appointment meeting date, not every AGM. First auditor, casual vacancy and other routes are excluded.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-chg1",
+      "title": "CHG-1 · register non-debenture charge",
+      "form": "CHG-1",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Sections 77 and 79; Companies (Registration of Charges) Rules, 2014; current MCA CHG-1 kit, Part IV",
+      "purpose": "Register creation or modification of a non-debenture charge.",
+      "conditions": "Company with a charge reportable using CHG-1 under the ordinary initial 30-day route. Enter creation or modification date. Debenture charges, charge satisfaction and delayed registration with further fees are separate; no presumed extension.",
+      "formula": {
+        "kind": "event",
+        "trigger": "Non-debenture charge created or modified",
+        "days": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "chg1OrdinaryRoute": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_CHG-1.pdf"
+      ],
+      "scope": "mca-chg1",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company with a charge reportable using CHG-1 under the ordinary initial 30-day route. Enter creation or modification date. Debenture charges, charge satisfaction and delayed registration with further fees are separate; no presumed extension.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-dpt3",
+      "title": "DPT-3 · annual deposit and specified receipts return",
+      "form": "DPT-3",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Companies (Acceptance of Deposits) Rules, 2014, rule 16; MCA DPT-3 instruction kit, Part IV",
+      "purpose": "Report covered deposits and qualifying outstanding non-deposit receipts as at 31 March.",
+      "conditions": "Company subject to the relevant rules with reportable outstanding deposits or non-deposit transactions as at 31 March; verify exemptions and actual reporting requirement. Standard annual return only, not a one-time filing.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 6,
+        "dueDay": 30
+      },
+      "requires": {
+        "entity": "Company",
+        "reportableDepositReceipts": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=QQc97q6lYcxGd91%252BDY8EzA%253D%253D&type=download#page=12",
+        "https://www.mca.gov.in/bin/ebook/dms/getdocument?doc=MTQyODc%3D&docCategory=Notifications&type=open#page=29"
+      ],
+      "scope": "mca-dpt3",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Company subject to the relevant rules with reportable outstanding deposits or non-deposit transactions as at 31 March; verify exemptions and actual reporting requirement. Standard annual return only, not a one-time filing.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "mca-msme1",
+      "title": "MSME Form I · half-yearly outstanding supplier payments",
+      "form": "MSME Form I",
+      "authority": "Ministry of Corporate Affairs",
+      "law": "Companies Act, 2013",
+      "reference": "Section 405; Specified Companies Order, 2019 paragraph 3, amended by S.O. 2751(E), 15 July 2024",
+      "purpose": "Report covered pending payments to micro and small enterprise suppliers.",
+      "conditions": "Specified company with payment pending to a micro or small supplier for more than 45 days following acceptance or deemed acceptance; verify reporting-period applicability. April–September half due 31 October; October–March half due 30 April.",
+      "formula": {
+        "kind": "half-yearly",
+        "day": 31
+      },
+      "requires": {
+        "entity": "Company",
+        "overdueMseSuppliers": true
+      },
+      "sources": [
+        "https://www.mca.gov.in/bin/ebook/dms/getdocument?doc=NzU4NA%3D%3D&docCategory=Notifications&type=open#page=4",
+        "https://www.mca.gov.in/bin/dms/getdocument?mds=5d6WlpyCZCPzZo0CHi%252B7oA%253D%253D&type=open#page=5"
+      ],
+      "scope": "mca-msme1",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [
+        "Company"
+      ],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://www.mca.gov.in/",
+      "legalEffectiveFrom": "2024-07-15",
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Specified company with payment pending to a micro or small supplier for more than 45 days following acceptance or deemed acceptance; verify reporting-period applicability. April–September half due 31 October; October–March half due 30 April.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "rbi-fla",
+      "title": "FLA · annual foreign liabilities and assets return",
+      "form": "FLA",
+      "authority": "Reserve Bank of India",
+      "law": "Foreign Exchange Management Act, 1999",
+      "reference": "A.P. (DIR Series) Circular No.45, 15 March 2011; RBI FLA FAQ updated 1 July 2026, Q1, Q2, Q6–7",
+      "purpose": "Report covered direct investment assets and liabilities to RBI.",
+      "conditions": "Indian-resident reporting entities with covered outstanding FDI and/or ODI at end-March (including companies, LLPs, AIFs and other specified entities). Audited or provisional figures may be used as applicable; report the March reference period regardless of the entity’s own accounts closing date.",
+      "formula": {
+        "kind": "annual",
+        "anchorMonth": 3,
+        "basis": "financial-year",
+        "dueMonth": 7,
+        "dueDay": 15
+      },
+      "requires": {
+        "flaRequired": true
+      },
+      "sources": [
+        "https://rbi.org.in/SCRIPTs/FAQDisplay.aspx?Id=95",
+        "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=11607&Mode=0&fn=5"
+      ],
+      "scope": "rbi-fla",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-04-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": "https://flair.rbi.org.in/",
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Indian-resident reporting entities with covered outstanding FDI and/or ODI at end-March (including companies, LLPs, AIFs and other specified entities). Audited or provisional figures may be used as applicable; report the March reference period regardless of the entity’s own accounts closing date.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "sebi-shp-mainboard",
+      "title": "Shareholding pattern · main board",
+      "form": "Shareholding pattern",
+      "authority": "SEBI / Stock Exchanges",
+      "law": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+      "reference": "Regulation 31(1)(b) and proviso; consolidated text amended 15 October 2026, PDF page 62",
+      "purpose": "Submit the prescribed shareholding statement to the stock exchange.",
+      "conditions": "Listed entity with specified securities on main board (excluding SME exchange), with ordinary quarter-end periods. Distinct event-triggered disclosures and special period routes are excluded.",
+      "formula": {
+        "kind": "quarterly",
+        "day": 21
+      },
+      "requires": {
+        "listedMainboard": true,
+        "listedSme": false
+      },
+      "sources": [
+        "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf#page=62"
+      ],
+      "scope": "sebi-shp-mainboard",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-10-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Listed entity with specified securities on main board (excluding SME exchange), with ordinary quarter-end periods. Distinct event-triggered disclosures and special period routes are excluded.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
+    },
+    {
+      "id": "sebi-shp-sme",
+      "title": "Shareholding pattern · SME exchange",
+      "form": "Shareholding pattern",
+      "authority": "SEBI / Stock Exchanges",
+      "law": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+      "reference": "Regulation 31(1)(b) and proviso; consolidated text amended 15 October 2026, PDF page 62",
+      "purpose": "Submit the prescribed shareholding statement to the stock exchange.",
+      "conditions": "Listed entity with specified securities on SME exchange, with standard April–March financial year halves. Distinct event-triggered disclosures and special period routes are excluded.",
+      "formula": {
+        "kind": "half-yearly",
+        "day": 21
+      },
+      "requires": {
+        "listedSme": true,
+        "listedMainboard": false
+      },
+      "sources": [
+        "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf#page=62"
+      ],
+      "scope": "sebi-shp-sme",
+      "state": null,
+      "classification": "specialised",
+      "industries": [],
+      "entities": [],
+      "rationale": "Conditional obligation for the stated legal group only.",
+      "effectiveFrom": "2026-10-01",
+      "effectiveTo": null,
+      "status": "agent-checked",
+      "retrievedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "consequences": null,
+      "documents": null,
+      "portal": null,
+      "legalEffectiveFrom": null,
+      "legalEffectiveTo": null,
+      "localAuthority": null,
+      "registrations": [],
+      "reviewer": null,
+      "reviewedOn": null,
+      "appliesTo": "Listed entity with specified securities on SME exchange, with standard April–March financial year halves. Distinct event-triggered disclosures and special period routes are excluded.",
+      "related": [],
+      "lateFee": null,
+      "tip": null,
+      "preparation": null
     }
   ],
   "amendments": [
@@ -2748,7 +3243,7 @@
       "Companies Act / MCA",
       "Central",
       "Partial",
-      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added."
+      "Registered office, first auditor and ordinary AGM-based AOC-4/MGT-7 filing routes. No-AGM, OPC, Producer Company and other special routes and forms pending. Section 42 private placement allotment, conditional refund and PAS-3 added. Added ordinary/IFSC appointment DIR-12, AGM auditor ADT-1, ordinary CHG-1, annual DPT-3 and conditional MSME Form I. Other routes pending."
     ],
     [
       "LLP",
@@ -2781,10 +3276,10 @@
       "New Act standard original return categories (July/August/October/November), Form 26 tax audit, Form 141, ordinary TDS/TCS, advance tax, Forms 138/140/143/144. Historical AY 2026–27 and relief, certificates and other forms remain pending. Form 130 annual certificate, VDA exchange Form 142, government Form 137 and same-day credit added. Forms 131–133 and special routes remain open."
     ],
     [
-      "FEMA, EPF, ESI, labour, MSME, AS / Ind AS, SEBI",
+      "EPF, ESI, labour, AS / Ind AS",
       "Central",
       "Pending",
-      "Act, rule, notification and form inventories pending. RBI and SEBI announcement coverage is separate."
+      "Act, rule, notification and form inventories pending. Do not infer worker coverage from headcount alone."
     ],
     [
       "Customs, RERA, healthcare, pharma, education, FCRA, excise, fire, environment",
@@ -2803,6 +3298,24 @@
       "Local",
       "Pending",
       "No verified local-authority-specific rules."
+    ],
+    [
+      "FEMA / RBI",
+      "Central",
+      "Partial",
+      "FLA annual reporting only; foreign investment transaction-specific forms, reporting timelines and relief remain pending."
+    ],
+    [
+      "SEBI",
+      "Central / listed securities",
+      "Partial",
+      "Regulation 31 main-board quarterly and SME half-yearly shareholding pattern only. Financial results, governance, event disclosures, exchange-specific and nonstandard period rules pending."
+    ],
+    [
+      "MSME",
+      "Central",
+      "Partial",
+      "Conditional company MSME Form I; other MSME obligations remain pending."
     ]
   ]
 }

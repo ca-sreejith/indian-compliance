@@ -44,8 +44,8 @@ for(const rule of data.rules){
   assert.ok(rule.requires && !Array.isArray(rule.requires) && typeof rule.requires==='object');
   assert.ok(Object.values(rule.requires).every(value=>typeof value==='boolean'||string(value)));
   const formula=rule.formula;
-  assert.ok(['monthly','quarterly','annual','event','continuous'].includes(formula.kind));
-  if(['monthly','quarterly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'||formula.offsetDays!==undefined?31:28));
+  assert.ok(['monthly','quarterly','half-yearly','annual','event','continuous'].includes(formula.kind));
+  if(['monthly','quarterly','half-yearly'].includes(formula.kind))assert.ok(Number.isInteger(formula.day)&&formula.day>=1&&formula.day<=(formula.kind==='quarterly'||formula.kind==='half-yearly'||formula.offsetDays!==undefined?31:28));
   if(formula.marchOffsetMonths!==undefined)assert.ok(formula.kind==='quarterly'&&Number.isInteger(formula.marchOffsetMonths)&&formula.marchOffsetMonths>=1&&formula.marchOffsetMonths<=12);
   if(formula.kind==='monthly'&&formula.offsetDays!==undefined)assert.ok(Number.isInteger(formula.offsetDays)&&formula.offsetDays>=1&&formula.offsetDays<=60);
   if(formula.months!==undefined)assert.ok(formula.kind==='monthly'&&Array.isArray(formula.months)&&formula.months.length>0&&unique(formula.months)&&formula.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12));

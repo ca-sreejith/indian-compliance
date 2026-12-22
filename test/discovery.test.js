@@ -40,3 +40,29 @@ test('profile discovery prioritises positive facts and retains unresolved obliga
  assert.equal(regulatoryTone('CBIC / GST Network'),'gst');
  assert.equal(regulatoryTone('Income Tax Department / CBDT'),'income');
 });
+
+test('calendar snapshot: deduplicated, stable identity, all-day end, escaping and alarm',async()=>{
+ const {calendarSnapshot}=await import('../site/discovery.js');
+ const item=nextOccurrences(data,'2026-12-05').get('gst-gstr-1');
+ const now=new Date('2026-12-05T00:00:00Z');
+ const snapshot=calendarSnapshot([item,item],{alarmDays:7,now});
+ const unfolded=snapshot.replaceAll('\r\n ','');
+ assert.equal((snapshot.match(/BEGIN:VEVENT/g)||[]).length,1);
+ assert.match(snapshot,/DTSTART;VALUE=DATE:20261211/);
+ assert.match(snapshot,/DTEND;VALUE=DATE:20261212/);
+ assert.match(snapshot,/TRIGGER:-P7D/);
+ const changed=calendarSnapshot([{...item,due:'2026-12-14'}],{now}).replaceAll('\r\n ','');
+ assert.equal(unfolded.match(/UID:.*\r\n/)[0],changed.match(/UID:.*\r\n/)[0]);
+ assert.ok(snapshot.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+ assert.throws(()=>calendarSnapshot([item],{alarmDays:0}));
+});
+
+test('occupation never implies a legal entity or filing obligation; aliases preserve statutory search',async()=>{
+ const {profileDiscovery,plainTitle}=await import('../site/discovery.js');
+ const unknown=profileDiscovery(data.rules,{});
+ const salaried=profileDiscovery(data.rules,{occupation:'salaried'});
+ assert.deepEqual(salaried,unknown);
+ assert.equal(plainTitle(data.rules.find(r=>r.id==='gst-gstr-9')),'Annual GST return');
+ assert.ok(findRules(data.rules,{query:'GSTR-9'}).some(r=>r.id==='gst-gstr-9'));
+ assert.ok(findRules(data.rules,{query:'annual GST return'}).some(r=>r.id==='gst-gstr-9'));
+});

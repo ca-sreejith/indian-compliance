@@ -166,3 +166,28 @@ test('CBDT pause takes precedence over historical errors or successful retrieval
   }
   assert.notEqual(feedHealth({id:'rbi-press',error:'HTTP 403',failureCount:24}),'Paused');
 });
+
+test('benchmark additions: half-year filing periods clamp April and preserve distinct scopes',()=>{
+ const all=calendar(data,'2026-10-01','2027-10-31','2026-12-22');
+ const msm=all.filter(x=>x.rule.id==='mca-msme1');
+ assert.deepEqual(msm.map(x=>[x.period,x.due]),[['FY 2026–2027-H1','2026-10-31'],['FY 2026–2027-H2','2027-04-30'],['FY 2027–2028-H1','2027-10-31']]);
+ assert.ok(all.some(x=>x.rule.id==='mca-dpt3'&&x.due==='2027-06-30'));
+ assert.ok(all.some(x=>x.rule.id==='rbi-fla'&&x.due==='2027-07-15'));
+ assert.ok(all.some(x=>x.rule.id==='sebi-shp-mainboard'&&x.due==='2027-01-21'));
+ assert.ok(!all.some(x=>x.rule.id==='sebi-shp-sme'&&x.due==='2027-01-21'));
+ assert.ok(all.some(x=>x.rule.id==='sebi-shp-sme'&&x.due==='2027-04-21'));
+});
+test('benchmark additions: event scope must be supplied; IFSC dates differ',()=>{
+ const e={trigger:'Director appointment or designation change',date:'2026-12-01',facts:{entity:'Company',dir12Reportable:true}};
+ assert.equal(eventResults(data,e,'2026-12-22').filter(x=>x.item).length,0);
+ for(const [ifscCompany,due] of [[false,'2026-12-31'],[true,'2027-01-30']]){
+  const results=eventResults(data,{...e,facts:{...e.facts,ifscCompany}},'2026-12-22');
+  assert.equal(results.length,1);assert.equal(results[0].item.due,due);
+ }
+ const a={trigger:'Auditor appointed or reappointed at AGM',date:'2026-09-30',facts:{entity:'Company',adt1AgmAppointment:true,ifscCompany:false}};
+ assert.equal(eventResults(data,a,'2026-12-22')[0].item.due,'2026-10-15');
+ assert.equal(eventResults(data,{...a,facts:{...a.facts,ifscCompany:true}},'2026-12-22')[0].item.due,'2026-10-30');
+ const c={trigger:'Non-debenture charge created or modified',date:'2026-12-01',facts:{entity:'Company'}};
+ assert.equal(eventResults(data,c,'2026-12-22')[0].item,null);
+ assert.equal(eventResults(data,{...c,facts:{...c.facts,chg1OrdinaryRoute:true}},'2026-12-22')[0].item.due,'2026-12-31');
+});
