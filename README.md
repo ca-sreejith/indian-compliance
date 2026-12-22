@@ -28,3 +28,8 @@ Development: http://127.0.0.1:3000/indian-compliance/. Build output: `dist/`. Op
 - [Release review](docs/RELEASE_REVIEW.md) — current interface acceptance and unresolved items.
 - [Late-fee review worksheet](docs/LATE_FEE_REVIEW.md) — draft research, not published as law.
 - [Deployment](docs/DEPLOYMENT.md), [blockers](docs/BLOCKERS.md), [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+### Usability refinement (review branch)
+- Search from Home by plain-language term, form or statutory reference; use Find my compliances for preliminary discovery, and the library for compact professional research and CSV export.
+- Track a specific period and scope on this browser, mark it pending/completed/not applicable, export a calendar snapshot or CSV, and review saved event deadlines. Check new periods separately; status is not automatically carried forward.
+- Coverage is partial; a matching tag is not a legal applicability decision. The app manifest supports browser-dependent installation; live data requires connectivity and no offline deadline cache is provided.
