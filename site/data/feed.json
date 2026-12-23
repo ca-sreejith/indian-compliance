@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-23T11:40:14.160Z",
-      "lastSuccess": "2026-12-23T11:40:14.160Z",
+      "lastAttempt": "2026-12-23T19:10:41.240Z",
+      "lastSuccess": "2026-12-23T19:10:41.240Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-23T11:40:14.160Z",
-      "lastSuccess": "2026-12-23T11:40:14.160Z",
+      "lastAttempt": "2026-12-23T19:10:41.240Z",
+      "lastSuccess": "2026-12-23T19:10:41.240Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-23T11:40:14.160Z",
-      "lastSuccess": "2026-12-23T11:40:14.160Z",
+      "lastAttempt": "2026-12-23T19:10:41.240Z",
+      "lastSuccess": "2026-12-23T19:10:41.240Z",
       "error": null,
       "failureCount": 0
     },
@@ -137,6 +137,18 @@
       "date": "2026-12-23",
       "retrievedAt": "2026-12-23T11:40:14.160Z",
       "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106454",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Framework for deployment of funds by Clearing Corporations",
+      "date": "2026-12-23",
+      "retrievedAt": "2026-12-23T19:10:41.240Z",
+      "type": "Circular",
       "number": null,
       "candidate": null,
       "corrections": []
