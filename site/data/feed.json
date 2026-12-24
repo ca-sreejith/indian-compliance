@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-24T00:31:48.502Z",
-      "lastSuccess": "2026-12-24T00:31:48.502Z",
+      "lastAttempt": "2026-12-24T09:01:28.131Z",
+      "lastSuccess": "2026-12-24T09:01:28.131Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-24T00:31:48.502Z",
-      "lastSuccess": "2026-12-24T00:31:48.502Z",
+      "lastAttempt": "2026-12-24T09:01:28.131Z",
+      "lastSuccess": "2026-12-24T09:01:28.131Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-24T00:31:48.502Z",
-      "lastSuccess": "2026-12-24T00:31:48.502Z",
+      "lastAttempt": "2026-12-24T09:01:28.131Z",
+      "lastSuccess": "2026-12-24T09:01:28.131Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,42 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64247",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64247",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 23, 2026",
+      "date": "2026-12-24",
+      "retrievedAt": "2026-12-24T09:01:28.131Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64248",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64248",
+      "authority": "Reserve Bank of India",
+      "title": "Result of Underwriting Auction conducted on December 24, 2026",
+      "date": "2026-12-24",
+      "retrievedAt": "2026-12-24T09:01:28.131Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64249",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249",
+      "authority": "Reserve Bank of India",
+      "title": "Government Stock - Auction Results: Cut-off",
+      "date": "2026-12-24",
+      "retrievedAt": "2026-12-24T09:01:28.131Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64240",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64240",
