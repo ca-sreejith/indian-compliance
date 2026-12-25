@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-25T06:33:23.482Z",
-      "lastSuccess": "2026-12-25T06:33:23.482Z",
+      "lastAttempt": "2026-12-25T15:51:15.262Z",
+      "lastSuccess": "2026-12-25T15:51:15.262Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-25T06:33:23.482Z",
-      "lastSuccess": "2026-12-25T06:33:23.482Z",
+      "lastAttempt": "2026-12-25T15:51:15.262Z",
+      "lastSuccess": "2026-12-25T15:51:15.262Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-25T06:33:23.482Z",
-      "lastSuccess": "2026-12-25T06:33:23.482Z",
+      "lastAttempt": "2026-12-25T15:51:15.262Z",
+      "lastSuccess": "2026-12-25T15:51:15.262Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,18 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64256",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
+      "authority": "Reserve Bank of India",
+      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "date": "2026-12-25",
+      "retrievedAt": "2026-12-25T15:51:15.262Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-id-13806",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806",
