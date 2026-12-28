@@ -66,3 +66,14 @@ test('occupation never implies a legal entity or filing obligation; aliases pres
  assert.ok(findRules(data.rules,{query:'GSTR-9'}).some(r=>r.id==='gst-gstr-9'));
  assert.ok(findRules(data.rules,{query:'annual GST return'}).some(r=>r.id==='gst-gstr-9'));
 });
+
+test('occurrence links preserve rule, scope and selected period, rejecting malformed or mismatched links',async()=>{
+ const {occurrenceToken,resolveOccurrence}=await import('../site/discovery.js');
+ const {calendar}=await import('../site/engine.js');
+ const items=calendar(data,'2026-12-28','2027-03-28','2026-12-28').filter(i=>i.rule.id==='gst-gstr-1');
+ assert.ok(items.length>=3);
+ for(const item of items){const resolved=resolveOccurrence(data,occurrenceToken(item),'2026-12-28');assert.equal(resolved?.due,item.due);assert.equal(trackKey(resolved),trackKey(item));}
+ assert.notEqual(occurrenceToken(items[0]),occurrenceToken(items[1]));
+ assert.equal(resolveOccurrence(data,'bad%','2026-12-28'),null);
+ assert.equal(resolveOccurrence(data,encodeURIComponent(JSON.stringify([items[0].rule.id,'incorrect',items[0].period,items[0].original])),'2026-12-28'),null);
+});
