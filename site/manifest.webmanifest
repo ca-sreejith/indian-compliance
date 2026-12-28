@@ -7,6 +7,6 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5f7",
-  "theme_color": "#0059b3",
+  "theme_color": "#163b56",
   "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
