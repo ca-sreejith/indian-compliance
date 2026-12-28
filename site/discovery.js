@@ -52,6 +52,21 @@ export function trackedOccurrence(data,record,today){
  const candidates=calendar(data,addDays(record.original,-1),addDays(record.original,366),today);
  return candidates.find(x=>trackKey(x)===record.key)||null;
 }
+// A record link identifies the exact occurrence; date is re-derived, never trusted from the URL.
+export function occurrenceToken(item){
+ return encodeURIComponent(JSON.stringify([item.rule.id,item.rule.scope,item.period,item.original]));
+}
+export function resolveOccurrence(data,token,today){
+ try{
+  const values=JSON.parse(decodeURIComponent(token));
+  if(!Array.isArray(values)||values.length!==4||!values.every(v=>typeof v==='string'))return null;
+  const [ruleId,scope,period,original]=values;
+  if(!validDate(original))return null;
+  const record={ruleId,scope,period,original,due:original,key:JSON.stringify([ruleId,period,scope])};
+  const item=trackedOccurrence(data,record,today);
+  return item&&item.original===original?item:null;
+ }catch{return null;}
+}
 export function makeTracked(item){
  return {key:trackKey(item),ruleId:item.rule.id,scope:item.rule.scope,period:item.period,original:item.original,due:item.due,title:item.rule.title,status:'pending'};
 }
