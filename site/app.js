@@ -69,7 +69,6 @@ function refreshTrackControls(key){
  const count=main.querySelector('#tracked-count');if(count)count.textContent=tracked.length;
 }
 const authorityPill=rule=>'<span class="law-pill law-'+regulatoryTone(rule.authority)+'">'+esc(shortAuthority(rule))+'</span>';
-const coverageNotice=()=>'<p class="notice coverage-warning"><strong>Coverage is partial.</strong> Confirm your obligations and dates on official portals. Automatic Income Tax updates are paused. '+link('#about','Coverage details')+' · '+link('#updates','Source status')+'</p>';
 function csvDownload(filename,rows){
  const csvCell=value=>{let str=String(value??'');if(/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"';};
  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -255,7 +254,7 @@ function home(today) {
  const profile=get('profile',null);
  main.innerHTML='<section class="home-intro"><div><h1>Compliance dashboard</h1><p>Find, understand and track Indian statutory deadlines.</p></div><span class="muted">'+esc(fmt(today))+'</span></section>'+
  '<div class="journey-grid"><a class="journey-card journey-primary" href="#discover"><span><strong>For me or my business</strong><small>Find possible obligations based on your situation.</small></span><span class="journey-action">'+(profile?.entity||profile?.occupation?'My checklist':'Find my compliances')+' <span aria-hidden="true">→</span></span></a><a class="journey-card" href="#compliances/professional"><span><strong>For professionals</strong><small>Browse forms, deadlines and statutory references.</small></span><span class="journey-action">Open directory <span aria-hidden="true">→</span></span></a></div>'+
- '<div class="home-coverage"><strong>Partial coverage.</strong> General dates are not your personal obligations. Income Tax automatic updates paused. '+link('#about','Coverage')+' · '+link('#events','Deadline calculator')+'</div><div class="filter-panel home-filter">'+quickSearch()+'<button type="button" class="home-filter-toggle" aria-controls="home-filter-options" aria-expanded="true">Filters</button><div id="home-filter-options">'+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><a class="tracker-shortcut" href="#tracker">My deadlines <strong id="tracked-count">'+tracked.length+'</strong></a></div><div id="home-feed"></div>';
+ '<div class="filter-panel home-filter">'+quickSearch()+'<button type="button" class="home-filter-toggle" aria-controls="home-filter-options" aria-expanded="true">Filters</button><div id="home-filter-options">'+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><div class="dashboard-actions"><a class="tracker-shortcut" href="#tracker">My deadlines <strong id="tracked-count">'+tracked.length+'</strong></a><a class="tracker-shortcut event-shortcut" href="#events">Event calculator</a></div></div><div id="home-feed"></div>';
  const input=main.querySelector('#quick-query');input.value=homeQuery;input.required=false;
  const options=main.querySelector('#home-filter-options'),filterToggle=main.querySelector('.home-filter-toggle');
  const updateFilters=()=>{const open=homeFiltersOpen??!matchMedia('(max-width:650px)').matches;options.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open));filterToggle.textContent='Filters · '+(homeAuthority?shortAuthority({authority:homeAuthority}):'All categories')+' · '+homeDays+' days';};
@@ -304,7 +303,7 @@ function compliances(today,target,initialQuery='') {
  const prefs=get('directory',{})||{};
  let authority=target?'':(prefs.authority||'');
  if(!data.rules.some(r=>r.authority===authority))authority='';
- main.innerHTML='<div class="workspace-head"><div><h1>Compliance directory</h1><p class="muted">Search supported forms, sections and laws.</p></div>'+link('#discover','Find my compliances')+'</div>'+coverageNotice()+
+ main.innerHTML='<div class="workspace-head"><div><h1>Compliance directory</h1><p class="muted">Search supported forms, sections and laws.</p></div>'+link('#discover','Find my compliances')+'</div>'+
  '<form id="directory" class="filter-panel"><div class="search-line"><label>Search obligations<input name="query" type="search" placeholder="ITR, GSTR-1, section 139…"></label><button type="button" id="toggle-filters" aria-expanded="false" aria-controls="advanced-filters">Filters</button></div>'+categoryButtons(authority)+
  '<div id="advanced-filters" hidden><div class="filters"><details><summary>Industry</summary><label>Find industry<input id="industry-query" type="search"></label><div class="checks">'+data.industries.map(v=>'<label><input type="checkbox" name="industry" value="'+esc(v)+'">'+esc(v)+'</label>').join('')+'</div></details><label>Entity<select name="entity"><option value="">Any</option>'+entities.map(option).join('')+'</select></label><label>State or UT<select name="state"><option value="">Any</option><option value="central">Central only</option>'+states.map(option).join('')+'</select></label><label>Frequency<select name="kind"><option value="">Any</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="half-yearly">Half-yearly</option><option value="annual">Annual</option><option value="event">Event-based</option><option value="continuous">Ongoing</option></select></label></div><p class="muted">Filters exclude conflicting recorded tags, not all legally inapplicable obligations.</p></div>'+
  '<div class="tools"><button type="reset">Reset</button><label><input name="compact" type="checkbox"> Compact professional view</label><button id="export-directory" type="button">Export CSV</button></div></form><div id="directory-chips" class="filter-chips"></div><p id="filter-coverage" class="muted"></p><p id="count" role="status"></p><div id="results"></div>'+categoryAccordion();
@@ -402,7 +401,7 @@ function tracker(today){
  const upcoming=rows.filter(x=>x.item&&x.record.status==='pending'&&x.item.due>=today).length;
  const completed=rows.filter(x=>x.record.status==='completed').length;
  const pendingCalendar=rows.filter(x=>x.item&&x.record.status==='pending'&&x.item.due>=today).map(x=>x.item);
- main.innerHTML=heading('My deadlines','Track individual filing periods on this device. A saved date is not a confirmation of applicability.')+coverageNotice()+
+ main.innerHTML=heading('My deadlines','Track individual filing periods on this device. A saved date is not a confirmation of applicability.')+
  '<div class="tracker-stats"><div><small>Upcoming</small><strong>'+upcoming+'</strong></div><div><small>Overdue</small><strong>'+overdue+'</strong></div><div><small>Completed</small><strong>'+completed+'</strong></div></div>'+
  '<div class="tools">'+link('#compliances','Add from library')+link('#discover','Discover obligations')+link('#events','Saved event deadlines')+'<button id="export-tracker" type="button"'+(!rows.length?' disabled':'')+'>Export tracker CSV</button></div><details class="profile-extra"><summary>Export upcoming tracked dates to calendar</summary><div class="tools"><label>Reminder before deadline<select id="calendar-days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></label><button type="button" id="export-tracker-ics"'+(!pendingCalendar.length?' disabled':'')+'>Download calendar (.ics)</button></div><p class="muted">'+pendingCalendar.length+' upcoming pending tracked periods. Excludes saved events, completed, overdue and unresolved records.</p></details><p class="muted">No account or cloud sync. Calendar exports are snapshots; manually check new extensions. A completed period does not mark future periods complete.</p><div id="tracked-list">'+
  (rows.length?rows.map(({record:r,item},i)=>'<article class="panel track-row">'+(item?authorityPill(item.rule):'')+'<h3>'+link('#compliances/'+r.ruleId,r.title)+'</h3><p>'+esc(item?periodLabel(item):r.period)+' · '+esc(item?fmt(item.due):'Last saved: '+fmt(r.due))+'</p>'+
@@ -502,9 +501,7 @@ function events(today) {
 
 function updates() {
   main.innerHTML=heading('Deadline updates','Official notices about filing deadlines, payment dates and time-limit changes. Confirm applicability using the original notice.')+
-    '<p class="muted">Only deadline-related notices identified from monitored sources appear here. Dates change in the calendar only after legal review. '+link('#about','Source coverage')+'</p>'+
-    '<p class="notice">Automatic CBDT monitoring is paused. Income Tax deadlines are standard source-checked defaults; later extensions or relief may be missing. Verify current official notices before filing. RBI and SEBI monitoring continues.</p>'+
-    '<details class="rule"><summary>Official source availability</summary>'+sourceStatus()+'<p>Source failures or unmonitored authorities can mean missing announcements. Check official portals directly: '+link('https://www.incometax.gov.in/','Income Tax')+' · '+link('https://www.gst.gov.in/','GST')+' · '+link('https://www.mca.gov.in/','MCA')+'.</p></details>'+
+    '<p class="muted">Only deadline-related notices identified from monitored sources appear here, not every statutory change. Dates change in the calendar only after legal review.</p>'+
     '<div class="filters"><label>Search notices<input id="update-query" type="search" placeholder="Title, authority or document number"></label>'+
     '<label><span id="type-label">Document type</span><select id="update-type" aria-labelledby="type-label"><option value="">All</option>'+
     [...new Set(deadlineItems().map(item=>item.type??'Unclassified'))].sort().map(option).join('')+
@@ -526,11 +523,18 @@ function updates() {
   refresh();
 }
 
+function coverage() {
+ main.innerHTML=heading('Coverage and source status','The catalog contains '+data.rules.length+' source-linked records. Coverage is partial; unsupported obligations are not necessarily inapplicable.')+
+ '<p>'+link('#about','Back to About')+'</p>'+
+ '<section><h2>What is covered</h2><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
+ '<section><h2>Official source availability</h2><p class="notice">Automatic CBDT monitoring is paused. Income Tax deadlines are standard source-checked defaults; later extensions or relief may be missing. RBI and SEBI monitoring continues.</p>'+sourceStatus()+'<p>Source failures or unmonitored authorities can mean missing announcements. Check official portals directly: '+link('https://www.incometax.gov.in/','Income Tax')+' · '+link('https://www.gst.gov.in/','GST')+' · '+link('https://www.mca.gov.in/','MCA')+'.</p></section>';
+}
+
 function about() {
- const latest=data.rules.map(r=>r.verifiedOn).sort().at(-1);
  main.innerHTML=heading('About','Indian Compliance Engine is an independent, open-source reference for Indian statutory deadlines. It is not a government service or professional advice.')+
- '<section><h2>What is covered</h2><p>'+data.rules.length+' source-linked records. The catalog is still partial; unsupported obligations are not necessarily inapplicable.</p><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
- '<section><h2>How deadline counts work</h2><p>The dashboard counts each scheduled filing period and scope once when its current calculated due date falls from today through the selected end date, inclusive (India Standard Time). The chosen authority filter is applied. Only monthly, quarterly, half-yearly and annual occurrences from the implemented catalog are counted; approved extensions are applied. Saved event deadlines are listed separately, and ongoing duties have no scheduled date. This is a calendar count, not your personal legal obligations.</p></section><section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
+ '<section><h2>About the creator</h2><p>Created by <strong>Sreejith S</strong>, a CA Finalist, to make statutory compliance information easier to discover, understand and track.</p></section>'+
+ '<section><h2>What is covered</h2><p>'+data.rules.length+' source-linked records. Statutory coverage and automatic monitoring are partial.</p><p>'+link('#about/coverage','View coverage register and source status')+'</p></section>'+
+ '<section><h2>How deadline counts work</h2><p>The dashboard counts each scheduled filing period and scope once when its current calculated due date falls from today through the selected end date, inclusive (India Standard Time). The chosen authority filter is applied. Only monthly, quarterly, half-yearly and annual occurrences from the implemented catalog are counted; approved extensions are applied. Saved event deadlines are listed separately, and ongoing duties have no scheduled date. This is a calendar count, not your personal legal obligations.</p></section><section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p></section>'+
  '<section><h2>Browser data</h2><p>Saved events, tracked deadlines, profile, filters and theme stay on this device.</p><button id="clear-data" type="button">Clear local data</button><p id="clear-status" role="status"></p></section>';
   main.querySelector('#clear-data').onclick=()=>{
     try{
@@ -551,14 +555,14 @@ function render(focus=false){
   nextByRule=nextOccurrences(data,lastDay);visibleOccurrences=new Map();
   const [requested,target,...rest]=location.hash.slice(1).split('/');
   let initialQuery='';if(target==='search')try{initialQuery=decodeURIComponent(rest.join('/'));}catch{}
-  const routes={home:()=>home(lastDay),compliances:()=>compliances(lastDay,target,initialQuery),discover:()=>discover(lastDay),tracker:()=>tracker(lastDay),events:()=>events(lastDay),updates,about};
+  const routes={home:()=>home(lastDay),compliances:()=>compliances(lastDay,target,initialQuery),discover:()=>discover(lastDay),tracker:()=>tracker(lastDay),events:()=>events(lastDay),updates,about:()=>target==='coverage'?coverage():about()};
   const page=Object.hasOwn(routes,requested)?requested:'home';
   for(const item of document.querySelectorAll('nav a')){
     if(item.hash==='#'+page)item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
   routes[page]();
-  document.title=(page==='home'?'':(document.querySelector('nav a[aria-current]')?.textContent||({events:'Event-based deadlines',about:'About'})[page]||'Find my compliances')+' | ')+'Indian Compliance Engine';
+  document.title=(page==='home'?'':(page==='about'&&target==='coverage'?'Coverage and source status':(document.querySelector('nav a[aria-current]')?.textContent||({events:'Event-based deadlines',about:'About'})[page]||'Find my compliances'))+' | ')+'Indian Compliance Engine';
   if(focus)main.focus({preventScroll:true});
 }
 
