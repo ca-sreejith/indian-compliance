@@ -1,4 +1,4 @@
-import {plainTitle,findRules,trackKey,trackedOccurrence,makeTracked,validTracked,profileDiscovery,regulatoryTone,calendarSnapshot} from './discovery.js';
+import {plainTitle,findRules,trackKey,trackedOccurrence,makeTracked,validTracked,profileDiscovery,regulatoryTone,calendarSnapshot,occurrenceToken,resolveOccurrence} from './discovery.js';
 import {validDate, addDays, todayIST, inWindow, daysBetween, calendar, directory, eventResults, compare, feedHealth, sourcePauseReason, deadlineNotice, nextOccurrences, sortDirectory} from './engine.js';
 
 const main = document.querySelector('main');
@@ -28,7 +28,7 @@ const urgency=(item,today)=>daysBetween(today,item.due)<=2?'urgent':daysBetween(
 const portalButton=rule=>rule.portal?'<a class="button file-button" href="'+esc(rule.portal)+'" target="_blank" rel="noopener noreferrer">File on '+esc(shortAuthority(rule))+' portal</a>':'';
 const applies=rule=>rule.appliesTo||rule.conditions;
 let nextByRule=new Map(), visibleOccurrences=new Map();
-let homeQuery='', homeAuthority='', homeDays=30, homeView='cards', homeFiltersOpen=null;
+let homeQuery='', homeAuthority='', homeDays=30, homeView='cards', homeClass='all';
 
 const get = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem('ice:'+key)) ?? fallback; } catch { return fallback; }
@@ -62,6 +62,7 @@ const trackControl=(item)=>{
  return '<span class="track-control" data-track-key="'+esc(key)+'">'+(record?'<label class="inline-status"><span class="sr-only">Tracking status for '+esc(item.rule.title)+' '+esc(item.period)+'</span><select data-inline-status="'+esc(key)+'">'+[['pending','Tracked · pending'],['completed','Completed'],['not-applicable','Not applicable']].map(([v,t])=>'<option value="'+v+'"'+(record.status===v?' selected':'')+'>'+t+'</option>').join('')+'</select></label>':'<button type="button" class="track-button" data-track="'+esc(key)+'">Track deadline</button>')+'</span>';
 };
 const trackedButton=trackControl;
+const occurrenceHref=item=>item.rule.formula.kind==='event'?'#compliances/'+item.rule.id:'#occurrence/'+occurrenceToken(item);
 function refreshTrackControls(key){
  const item=visibleOccurrences.get(key);
  if(!item)return;
@@ -98,8 +99,7 @@ let saved = get('events', []);
 if (!Array.isArray(saved)) saved = [];
 saved = saved.filter(event => event && typeof event.id === 'string' && validDate(event.date) && event.facts && typeof event.facts === 'object');
 
-function detail(rule,today){
- const item=nextByRule.get(rule.id);
+function detail(rule,today,item=nextByRule.get(rule.id)){
  const next=item?'<p class="detail-date"><strong>'+esc(fmt(item.due))+'</strong><br><span>For '+esc(periodLabel(item))+'</span></p>': '<p class="detail-date">'+esc(frequency(rule)==='On event'?formulaText(rule):frequency(rule)==='Ongoing'?'Ongoing':'No upcoming date in supported period')+'</p>';
  return '<div class="record-detail"><p>'+esc(rule.purpose)+'</p>'+next+
  (item?.history.length?'<p class="extension-note">Extended from '+esc(fmt(item.original))+' to '+esc(fmt(item.due))+' · '+link(item.history.at(-1).source,'Notice')+'</p>':'')+
@@ -111,7 +111,13 @@ function detail(rule,today){
 }
 function directoryRow(rule,today,signal=''){
  const item=nextByRule.get(rule.id),label=item?dueText(item,today):rule.formula.kind==='event'?'On event':rule.formula.kind==='continuous'?'Ongoing':'No upcoming date';
- return '<article class="directory-entry"><details class="rule directory-row" id="rule-'+esc(rule.id)+'"><summary><span class="directory-main"><strong>'+esc(plainTitle(rule))+'</strong>'+(plainTitle(rule)!==rule.title?'<small>'+esc(rule.title)+'</small>':'')+(signal?'<small class="profile-signal">'+esc(signal)+'</small>':'')+'<small>'+authorityPill(rule)+' <span>'+esc(frequency(rule))+(Object.keys(rule.requires||{}).length>1?' · Conditional':'')+'</span></small>'+(item?'<small>'+esc(fmt(item.due))+'</small>':'')+'</span><span class="due-pill '+(item?urgency(item,today):'')+'">'+esc(label)+'</span><span aria-hidden="true" class="row-chevron">›</span></summary>'+detail(rule,today)+'</details>'+(item?'<div class="entry-actions">'+trackedButton(item)+link('#compliances/'+rule.id,'Full details')+'</div>':'')+'</article>';
+ return '<article class="directory-entry"><details class="rule directory-row" id="rule-'+esc(rule.id)+'"><summary><span class="directory-main"><strong>'+esc(plainTitle(rule))+'</strong>'+(plainTitle(rule)!==rule.title?'<small>'+esc(rule.title)+'</small>':'')+(signal?'<small class="profile-signal">'+esc(signal)+'</small>':'')+'<small>'+authorityPill(rule)+' <span>'+esc(frequency(rule))+(Object.keys(rule.requires||{}).length>1?' · Conditional':'')+'</span></small>'+(item?'<small>'+esc(fmt(item.due))+'</small>':'')+'</span><span class="due-pill '+(item?urgency(item,today):'')+'">'+esc(label)+'</span><span aria-hidden="true" class="row-chevron">›</span></summary>'+detail(rule,today)+'</details>'+(item?'<div class="entry-actions">'+trackedButton(item)+link(item?occurrenceHref(item):'#compliances/'+rule.id,'Full details')+'</div>':'')+'</article>';
+}
+
+function occurrencePage(today,token){
+ const item=resolveOccurrence(data,token,today);
+ if(!item){main.innerHTML=heading('Filing period unavailable','This deadline could not be resolved against the current records. Do not rely on a date from this link.')+link('#compliances','Open directory');return;}
+ main.innerHTML='<div class="record-top">'+link('#home','← Upcoming deadlines')+' · '+link('#compliances','Directory')+'</div><div class="workspace-head"><div><h1>'+esc(plainTitle(item.rule))+'</h1><p class="muted">'+esc(item.rule.form||item.rule.title)+' · '+authorityPill(item.rule)+'</p></div><span class="due-pill '+urgency(item,today)+'">'+esc(dueText(item,today))+'</span></div>'+coverageNotice()+'<article class="panel exact-record">'+detail(item.rule,today,item)+'</article>';
 }
 
 function formulaText(rule) {
@@ -138,7 +144,7 @@ function dateLabel(item,today) {
 }
 
 function row(item,today) {
-  return '<article class="row"><div><h3>'+link('#compliances/'+item.rule.id,item.rule.title)+'</h3><p class="muted">'+
+  return '<article class="row"><div><h3>'+link(occurrenceHref(item),item.rule.title)+'</h3><p class="muted">'+
     authorityPill(item.rule)+' · '+esc(periodLabel(item))+'</p><p>'+pills(item.rule)+'</p></div>'+dateLabel(item,today)+'</article>';
 }
 
@@ -170,14 +176,14 @@ function shortAuthority(rule){
 const flipIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 7a8 8 0 0 1 13-1L20 12M4 12l1.5 6a8 8 0 0 0 13-1"/></svg>';
 function deadlineCard(item,today){
  const rule=item.rule, label=dueText(item,today);
- return '<article class="home-flip" data-flipped="false" tabindex="0" aria-label="'+esc(rule.title+' · '+label+' · Press Enter or Space to flip')+'"><div class="home-flip-inner">'+
+ return '<article class="home-flip" data-flipped="false" data-classification="'+esc(rule.classification)+'" tabindex="0" aria-label="'+esc(rule.title+' · '+label+' · Press Enter or Space to flip')+'"><div class="home-flip-inner">'+
  '<div class="home-flip-face home-flip-front"><div class="home-card-top"><span class="category-dot">'+authorityPill(rule)+'</span><span class="due-pill '+urgency(item,today)+'">'+esc(label)+'</span></div>'+
- '<div class="home-card-middle"><h3>'+esc(plainTitle(rule))+'</h3><p class="home-card-title">'+esc(rule.form|| (plainTitle(rule)!==rule.title?rule.title:''))+'</p><p class="home-card-date">'+esc(fmt(item.due))+'</p><p class="muted">For '+esc(periodLabel(item))+'</p><small class="card-applicability">Check if this applies to you</small>'+(item.history.length?'<p class="muted">Extended from '+esc(fmt(item.original))+'</p>':'')+'</div>'+
+ '<div class="home-card-middle"><div class="date-hero"><strong>'+Number(item.due.slice(-2))+'</strong><span>'+esc(new Intl.DateTimeFormat('en-IN',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(item.due)))+'<small>'+esc(new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:'UTC'}).format(new Date(item.due)))+'</small></span></div><h3>'+esc(plainTitle(rule))+'</h3><p class="home-card-title">'+esc(rule.form|| (plainTitle(rule)!==rule.title?rule.title:''))+'</p><p class="muted">For '+esc(periodLabel(item))+'</p>'+(item.history.length?'<p class="muted">Extended from '+esc(fmt(item.original))+'</p>':'')+'</div>'+
  '<div class="front-actions"><span class="flip-hint">Hover or tap for details</span><span class="home-flip-icon">'+flipIcon+'</span></div></div>'+
  '<div class="home-flip-face home-flip-back" inert aria-hidden="true"><div class="back-content">'+authorityPill(rule)+'<p class="back-deadline">'+esc(fmt(item.due))+' · '+esc(label)+'</p><h3>'+esc(plainTitle(rule))+'</h3><p><strong>Who needs to file?</strong><span class="applies-clamp">'+esc(applies(rule))+'</span></p>'+
  ((rule.documents||rule.preparation)?'<p><strong>What you need ready</strong><span>'+esc(rule.documents||rule.preparation)+'</span></p>':'')+
  (rule.lateFee?'<p><strong>Late fee</strong><span>'+esc(rule.lateFee)+'</span></p>':'')+(rule.tip?'<p><strong>Tip</strong><span>'+esc(rule.tip)+'</span></p>':'')+'</div>'+
- '<div class="back-actions">'+portalButton(rule)+'<button type="button" class="reminder" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Add reminder</button><div class="back-links">'+link('#compliances/'+rule.id,'View details →')+'<button type="button" class="back-flip" aria-label="Flip back">'+flipIcon+'</button></div></div></div></div><div class="card-actions">'+trackedButton(item)+link('#compliances/'+rule.id,'Details')+'</div></article>';
+ '<div class="back-actions">'+portalButton(rule)+'<button type="button" class="reminder" data-due="'+esc(item.due)+'" data-title="'+esc(rule.title)+'">Add reminder</button><div class="back-links">'+link(occurrenceHref(item),'View details →')+'<button type="button" class="back-flip" aria-label="Flip back">'+flipIcon+'</button></div></div></div></div><div class="card-actions">'+trackedButton(item)+link(occurrenceHref(item),'Details')+'</div></article>';
 }
 function reminder(title,due){
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
@@ -210,7 +216,7 @@ function setupCarousel(strip,count){
  const controls=document.createElement('div');controls.className='carousel-controls';
  controls.innerHTML='<button type="button" aria-label="Previous card">←</button><button type="button" aria-label="Next card">→</button>';
  const sectionHead=strip.previousElementSibling;
- if(sectionHead?.classList.contains('section-head'))sectionHead.append(controls);else strip.before(controls);
+ if(sectionHead?.classList.contains('section-head'))sectionHead.append(controls);else if(strip.id==='upcoming-cards')main.querySelector('.deadline-view').append(controls);else strip.before(controls);
  const [prev,next]=controls.children;
  const step=direction=>strip.scrollBy({left:direction*((strip.firstElementChild?.offsetWidth||280)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
@@ -232,7 +238,7 @@ function categoryButtons(selected=''){
 }
 function chronologicalDeadlines(items,today){
  const groups=new Map();for(const item of items){if(!groups.has(item.due))groups.set(item.due,[]);groups.get(item.due).push(item);}
- return items.length?[...groups].map(([day,entries])=>'<section class="date-group" id="due-'+day+'"><h3>'+esc(fmt(day))+'</h3>'+entries.map(item=>'<article class="date-list-row"><div>'+authorityPill(item.rule)+'<h4>'+link('#compliances/'+item.rule.id,plainTitle(item.rule))+'</h4><p class="muted">'+esc(item.rule.form||item.rule.title)+' · '+esc(periodLabel(item))+'</p></div><div class="date-list-actions"><span class="due-pill '+urgency(item,today)+'">'+esc(dueText(item,today))+'</span>'+trackedButton(item)+'</div></article>').join('')+'</section>').join(''):empty('No covered dates in this window.');
+ return items.length?[...groups].map(([day,entries])=>'<section class="date-group" id="due-'+day+'"><h3>'+esc(fmt(day))+'</h3>'+entries.map(item=>'<article class="date-list-row"><div>'+authorityPill(item.rule)+'<h4>'+link(occurrenceHref(item),plainTitle(item.rule))+'</h4><p class="muted">'+esc(item.rule.form||item.rule.title)+' · '+esc(periodLabel(item))+'</p></div><div class="date-list-actions"><span class="due-pill '+urgency(item,today)+'">'+esc(dueText(item,today))+'</span>'+trackedButton(item)+'</div></article>').join('')+'</section>').join(''):empty('No covered dates in this window.');
 }
 function monthCalendar(items,today,end){
  const counts=new Map();for(const item of items)counts.set(item.due,(counts.get(item.due)||0)+1);
@@ -253,40 +259,41 @@ function monthCalendar(items,today,end){
 }
 function home(today) {
  const profile=get('profile',null);
- main.innerHTML='<section class="home-intro"><div><h1>Compliance dashboard</h1><p>Find, understand and track Indian statutory deadlines.</p></div><span class="muted">'+esc(fmt(today))+'</span></section>'+
- '<div class="journey-grid"><a class="journey-card journey-primary" href="#discover"><span><strong>For me or my business</strong><small>Find possible obligations based on your situation.</small></span><span class="journey-action">'+(profile?.entity||profile?.occupation?'My checklist':'Find my compliances')+' <span aria-hidden="true">→</span></span></a><a class="journey-card" href="#compliances/professional"><span><strong>For professionals</strong><small>Browse forms, deadlines and statutory references.</small></span><span class="journey-action">Open directory <span aria-hidden="true">→</span></span></a></div>'+
- '<div class="home-coverage"><strong>Partial coverage.</strong> General dates are not your personal obligations. Income Tax automatic updates paused. '+link('#about','Coverage')+' · '+link('#events','Deadline calculator')+'</div><div class="filter-panel home-filter">'+quickSearch()+'<button type="button" class="home-filter-toggle" aria-controls="home-filter-options" aria-expanded="true">Filters</button><div id="home-filter-options">'+categoryButtons(homeAuthority)+'<div class="window-control"><span>Upcoming window</span><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div>'+link('#compliances','Explore all records')+'</div></div></div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><a class="tracker-shortcut" href="#tracker">My deadlines <strong id="tracked-count">'+tracked.length+'</strong></a></div><div id="home-feed"></div>';
+ main.innerHTML='<section class="home-intro"><div><h1>Compliance dashboard</h1><p>Find and track Indian statutory deadlines.</p></div><span class="muted">'+esc(fmt(today))+'</span></section>'+
+ '<div class="journey-grid"><a class="journey-card journey-primary" href="#discover"><span><strong>'+(profile?.entity||profile?.occupation?'My compliance checklist':'Find my compliances')+'</strong><small>For me or my business</small></span><span class="journey-arrow" aria-hidden="true">→</span></a><a class="journey-card" href="#compliances/professional"><span><strong>Professional directory</strong><small>Forms, deadlines and law references</small></span><span class="journey-arrow" aria-hidden="true">→</span></a></div>'+
+ '<div class="home-filter">'+quickSearch()+categoryButtons(homeAuthority)+'<div class="home-controls"><div class="window-control"><div role="group" aria-label="Deadline range">'+[7,30,90].map(n=>'<button type="button" data-window="'+n+'" aria-pressed="'+String(homeDays===n)+'">'+n+' days</button>').join('')+'</div></div><label class="class-filter"><span class="sr-only">Deadline type</span><select id="home-class"><option value="all">All deadlines</option><option value="common">Common</option><option value="special">Specialised</option></select></label><a class="calculator-link" href="#events">Deadline calculator →</a></div></div>'+
+ '<div class="home-coverage"><strong>Partial coverage.</strong> General dates are not your personal obligations. Income Tax auto-updates paused. '+link('#about','Coverage')+' · '+link('#updates','Source status')+'</div><div class="dashboard-context"><div id="deadline-summary" aria-live="polite"></div><div id="home-view-controls"></div></div><div id="home-feed"></div>';
  const input=main.querySelector('#quick-query');input.value=homeQuery;input.required=false;
- const options=main.querySelector('#home-filter-options'),filterToggle=main.querySelector('.home-filter-toggle');
- const updateFilters=()=>{const open=homeFiltersOpen??!matchMedia('(max-width:650px)').matches;options.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open));filterToggle.textContent='Filters · '+(homeAuthority?shortAuthority({authority:homeAuthority}):'All categories')+' · '+homeDays+' days';};
- filterToggle.onclick=()=>{homeFiltersOpen=options.hidden;updateFilters();};
- updateFilters();
+ const classFilter=main.querySelector('#home-class');classFilter.value=homeClass;
+ classFilter.onchange=()=>{homeClass=classFilter.value;show();};
  function show(){
   stopCarousel();stopCarousel=()=>{};
   const end=addDays(today,homeDays),query=input.value.trim();
-  homeQuery=query;updateFilters();
+  homeQuery=query;
   const list=calendar(data,today,end,today);
   const local=saved.flatMap(event=>eventResults(data,event,today).map(result=>result.item).filter(item=>item&&item.due>=today&&item.due<=end).map(item=>({...item,id:item.id+event.id}))).sort(compare);
   const output=main.querySelector('#home-feed'),summary=main.querySelector('#deadline-summary');
-  main.querySelector('.window-control').hidden=!!query;
+  main.querySelector('.home-controls').hidden=!!query;
   if(query){
+   main.querySelector('#home-view-controls').innerHTML='';
    const matches=sortDirectory(findRules(data.rules,{all:true,query,authority:homeAuthority}),nextByRule);
    summary.innerHTML='<strong>'+matches.length+' matching '+(matches.length===1?'compliance':'compliances')+'</strong><span class="muted">Search across all supported records, regardless of deadline window.</span>';
    output.innerHTML='<section><div class="section-head"><h2>Search results</h2></div>'+ (matches.length?matches.map(r=>directoryRow(r,today)).join(''):empty('No matching covered record. Check coverage or the responsible authority.'))+'</section>';
    return;
   }
-  const relevant=list.filter(x=>!homeAuthority||x.rule.authority===homeAuthority),common=relevant.filter(x=>x.rule.classification==='common'),special=relevant.filter(x=>x.rule.classification!=='common');
+  const relevant=list.filter(x=>(!homeAuthority||x.rule.authority===homeAuthority)&&(homeClass==='all'||(homeClass==='common'?x.rule.classification==='common':x.rule.classification!=='common')));
   const savedRelevant=local.filter(x=>!homeAuthority||x.rule.authority===homeAuthority);
-  summary.innerHTML='<strong>'+relevant.length+' upcoming '+(relevant.length===1?'deadline':'deadlines')+'</strong><span class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+' · '+(homeAuthority?esc(shortAuthority({authority:homeAuthority})):'All categories')+'</span>'+(relevant[0]?'<span class="next-up">Next: '+link('#compliances/'+relevant[0].rule.id,plainTitle(relevant[0].rule))+' · '+esc(fmt(relevant[0].due))+'</span>':'')+'<details class="count-explainer"><summary>How is this counted?</summary><p>Each scheduled filing period and scope due from today through the selected end date (inclusive, IST) counts once, using recorded approved extensions. Includes common and other recurring deadlines, not a count of obligations applicable to you. Saved event deadlines ('+savedRelevant.length+') are shown separately; ongoing duties and events without a saved date are excluded. '+link('#about','Learn about coverage')+'</p></details>';
+  summary.innerHTML='<strong>'+relevant.length+' upcoming '+(relevant.length===1?'deadline':'deadlines')+'</strong><span class="muted window-label">'+esc(fmt(today))+' – '+esc(fmt(end))+'</span><details class="count-explainer"><summary>How is this counted?</summary><p>Each scheduled filing period and scope due from today through the selected end date (inclusive, IST) counts once, using recorded approved extensions and selected filters. Not your personal obligations. Saved event deadlines are listed separately. '+link('#about','Coverage')+'</p></details>';
   const cards=(id,label,items)=>items.length?'<div class="deadline-strip" id="'+id+'" role="region" aria-label="'+label+'" tabindex="0">'+items.map(item=>deadlineCard(item,today)).join('')+'</div>':empty('No covered dates in this window.');
-  const viewControls='<div class="deadline-view"><h2>Upcoming deadlines</h2><div role="group" aria-label="Deadline view">'+[['cards','Cards'],['list','List'],['calendar','Calendar']].map(([v,l])=>'<button type="button" data-view="'+v+'" aria-pressed="'+String(homeView===v)+'">'+l+'</button>').join('')+'</div></div>';
-  const schedules=homeView==='cards'?'<section id="home-dates"><div class="section-head"><h3>Common compliances</h3>'+link('#compliances','View directory')+'</div>'+cards('common','Upcoming common compliance cards',common)+'</section><section><div class="section-head"><h3>Other upcoming compliances</h3>'+link('#compliances/all','View all obligations')+'</div>'+cards('special','Specialised deadline cards',special)+'</section>':homeView==='list'?chronologicalDeadlines(relevant,today):monthCalendar(relevant,today,end);
-  output.innerHTML=viewControls+schedules+
+  const viewControls='<div class="deadline-view"><h2 class="sr-only">Upcoming deadlines</h2><div role="group" aria-label="Deadline view">'+[['cards','Cards'],['list','List'],['calendar','Calendar']].map(([v,l])=>'<button type="button" data-view="'+v+'" aria-pressed="'+String(homeView===v)+'">'+l+'</button>').join('')+'</div></div>';
+  const schedules=homeView==='cards'?'<section id="home-dates">'+cards('upcoming-cards','Upcoming compliance cards',relevant)+'</section>':homeView==='list'?chronologicalDeadlines(relevant,today):monthCalendar(relevant,today,end);
+  main.querySelector('#home-view-controls').innerHTML=viewControls;
+  output.innerHTML=schedules+
    '<section><div class="section-head"><h2>Saved event deadlines</h2>'+link('#events','Open event calculator')+'</div>'+(local.length?savedRelevant.map(item=>row(item,today)).join('')||empty('No matching saved events.'):empty('No saved event deadlines in this window.'))+'</section>'+
    '<section><div class="section-head"><h2>Seven-day calendar</h2></div>'+homeOverview([...relevant,...savedRelevant].filter(x=>inWindow(x.due,today)).sort(compare),today)+'</section>'+
    '<section><div class="section-head"><h2>Deadline updates</h2>'+link('#updates','View all')+'</div>'+updateCards(deadlineItems().slice(0,3))+'</section>';
-  setupCarousel(output.querySelector('#common'),common.length);setupCarousel(output.querySelector('#special'),special.length);
-  output.querySelector('.deadline-view').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;homeView=b.dataset.view;show();output.querySelector('[data-view="'+homeView+'"]').focus({preventScroll:true});};
+  setupCarousel(output.querySelector('#upcoming-cards'),relevant.length);
+  main.querySelector('.deadline-view').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;homeView=b.dataset.view;show();main.querySelector('[data-view="'+homeView+'"]').focus({preventScroll:true});};
   output.querySelector('.calendar-months')?.addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;const group=document.getElementById('due-'+b.dataset.calendarDate);if(group){group.tabIndex=-1;group.focus({preventScroll:true});group.scrollIntoView({block:'start'});}});
  }
  main.querySelector('#quick-search').onsubmit=e=>{e.preventDefault();show();};
@@ -335,7 +342,7 @@ function compliances(today,target,initialQuery='') {
   main.querySelector('#directory-chips').innerHTML=chips.map(([k,v,l])=>'<button type="button" data-filter="'+k+'" data-value="'+esc(v)+'" aria-label="Remove '+esc(l)+'">'+esc(l)+' ×</button>').join('');
   main.querySelector('#export-directory').disabled=!matches.length;
   main.querySelector('#export-directory').onclick=()=>csvDownload('compliance-register.csv', [['Compliance','Authority','Frequency','Next date','Period','Official source','Checked on','Coverage note'],...matches.map(r=>[r.title,r.authority,frequency(r),nextByRule.get(r.id)?.due??'',nextByRule.get(r.id)?.period??'',r.sources[0],r.verifiedOn,'Partial coverage; verify applicability and updates'])]);
-  results.innerHTML=matches.length?(v.has('compact')?'<div class="professional-wrap" tabindex="0" role="region" aria-label="Professional compliance register"><table class="professional-table"><thead><tr><th scope="col">Compliance</th><th scope="col">Authority</th><th scope="col">Frequency</th><th scope="col">Next due</th><th scope="col">Tracking</th></tr></thead><tbody>'+matches.map(r=>'<tr><td>'+link('#compliances/'+r.id,r.title)+'</td><td>'+authorityPill(r)+'</td><td>'+esc(frequency(r))+'</td><td>'+esc(nextByRule.has(r.id)?fmt(nextByRule.get(r.id).due):frequency(r)==='On event'?'On event':'—')+'</td><td>'+trackedButton(nextByRule.get(r.id))+'</td></tr>').join('')+'</tbody></table></div>':matches.map(r=>directoryRow(r,today)).join('')):empty('No matching supported record. This does not mean no legal obligation.');
+  results.innerHTML=matches.length?(v.has('compact')?'<div class="professional-wrap" tabindex="0" role="region" aria-label="Professional compliance register"><table class="professional-table"><thead><tr><th scope="col">Compliance</th><th scope="col">Authority</th><th scope="col">Frequency</th><th scope="col">Next due</th><th scope="col">Tracking</th></tr></thead><tbody>'+matches.map(r=>'<tr><td>'+link(nextByRule.has(r.id)?occurrenceHref(nextByRule.get(r.id)):'#compliances/'+r.id,r.title)+'</td><td>'+authorityPill(r)+'</td><td>'+esc(frequency(r))+'</td><td>'+esc(nextByRule.has(r.id)?fmt(nextByRule.get(r.id).due):frequency(r)==='On event'?'On event':'—')+'</td><td>'+trackedButton(nextByRule.get(r.id))+'</td></tr>').join('')+'</tbody></table></div>':matches.map(r=>directoryRow(r,today)).join('')):empty('No matching supported record. This does not mean no legal obligation.');
  }
  const category=main.querySelector('.category-filters');
  category.onclick=e=>{const b=e.target.closest('[data-authority]');if(!b)return;authority=b.dataset.authority;category.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list(true);};
@@ -357,23 +364,33 @@ function discover(today){
  main.innerHTML='<div class="workspace-head"><div><h1>Find my compliances</h1><p class="muted">Build a checklist for yourself or your business.</p></div>'+link('#compliances','Browse without a profile')+'</div>'+
  '<div class="profile-layout"><div class="profile-journey"><section class="panel profile-panel"><div class="profile-steps" role="group" aria-label="Profile progress"><ol><li data-step="1">1. Your situation</li><li data-step="2">2. Tax details</li><li data-step="3">3. Checklist</li></ol></div>'+
  '<form id="discovery"><div data-profile-page="1"><h2 tabindex="-1">Which best describes you?</h2><fieldset class="occupation-options"><legend class="sr-only">Your situation</legend>'+[['salaried','Salaried employee'],['freelancer','Freelancer / self-employed'],['business','Small business owner'],['company','Company or LLP'],['professional','Finance professional'],['unsure','Not sure']].map(([v,l])=>'<label><input type="radio" name="occupation" value="'+v+'"><span>'+l+'</span></label>').join('')+'</fieldset><p class="muted">Next, tell us the legal structure and location if known. Your occupation alone does not determine your legal obligations.</p><div class="profile-fields">'+
- field('Legal structure','<select name="entity"><option value="">Not sure</option>'+entities.map(option).join('')+'</select>','For a professional, select the person or business you are checking for.')+
+ field('How do you operate?','<select name="entity"><option value="">Not sure</option>'+entities.map(option).join('')+'</select>','Choose your actual legal structure, or select Not sure.')+
  field('Where are you based?','<select name="state"><option value="">Not sure</option>'+states.map(option).join('')+'</select>','We use this to check location-specific records.')+
  field('Business activity (optional)','<select name="industry"><option value="">Not sure / no business / other</option>'+data.industries.map(option).join('')+'</select>')+
  '</div><div class="profile-buttons"><button type="button" class="primary-button" id="profile-next">Continue</button></div></div>'+
- '<div data-profile-page="2" hidden><h2 tabindex="-1">What tax filings apply to you?</h2><p class="muted">Skip anything you do not know. You can review further obligations later.</p><div class="profile-fields">'+
- field('GST filing arrangement','<select name="gst"><option value="">Not sure</option><option value="none">Not GST registered</option><option value="monthly">Regular monthly</option><option value="qrmp">Quarterly returns (QRMP)</option><option value="composition">Composition scheme</option></select>')+
- yn('returnRequired','Required to file an income return?')+
+ '<div data-profile-page="2" hidden><h2 tabindex="-1">Tell us a little more</h2><p id="profile-context" class="muted">Answer what you know. You can leave anything uncertain.</p><div class="profile-fields">'+
+ field('Do you have a GST registration?','<select name="gstRegistration"><option value="">Not sure</option><option value="no">No</option><option value="yes">Yes</option></select>')+'<div id="gst-arrangement">'+field('GST filing arrangement','<select name="gst"><option value="">Not sure</option><option value="monthly">Regular monthly</option><option value="qrmp">Quarterly returns (QRMP)</option><option value="composition">Composition scheme</option></select>')+'</div>'+
+ field('Do you know whether you need to file an income tax return?','<select name="returnRequired"><option value="">Not sure</option><option value="yes">I know I need to file</option><option value="no">I know I do not need to file</option></select>')+'</div><details class="profile-extra"><summary>More tax details (if you know them)</summary><div class="profile-fields">'+
  field('Income return category (if known)','<select name="returnCategory"><option value="">Not sure</option><option value="other">Salaried / other eligible filers</option><option value="non-audit-business">Non-audit business or partner</option><option value="audit-or-company">Company / audit case</option><option value="section-172">Transfer pricing case</option></select>')+
- '</div><details class="profile-extra"><summary>Additional business details (optional)</summary><div class="profile-fields">'+yn('advanceTaxLiable','Liable to advance tax?')+yn('ordinaryNonGovernmentWithholding','Ordinary TDS / TCS payment obligation?')+yn('iecHolder','Hold an Importer Exporter Code?')+yn('foodManufacturerOrImporterLicensed','Licensed food manufacturer or importer?')+yn('coveredKeralaShop','Covered Kerala shop or establishment?')+yn('reportableDepositReceipts','Company has reportable deposits or other outstanding receipts for DPT-3?')+yn('overdueMseSuppliers','Company has payments pending over 45 days to micro or small suppliers?')+yn('flaRequired','Outstanding foreign direct investment or overseas direct investment requiring FLA reporting?')+yn('listedMainboard','Specified securities listed on the main board (not SME exchange)?')+yn('listedSme','Specified securities listed on SME exchange?')+'</div></details><div class="profile-buttons"><button type="button" id="profile-back">Back</button><button class="primary-button" type="submit">Find possible obligations</button></div></div></form>'+
+ '</div></details><details class="profile-extra"><summary>Additional business details (optional)</summary><div class="profile-fields">'+yn('advanceTaxLiable','Liable to advance tax?')+yn('ordinaryNonGovernmentWithholding','Ordinary TDS / TCS payment obligation?')+yn('iecHolder','Hold an Importer Exporter Code?')+yn('foodManufacturerOrImporterLicensed','Licensed food manufacturer or importer?')+yn('coveredKeralaShop','Covered Kerala shop or establishment?')+yn('reportableDepositReceipts','Company has reportable deposits or other outstanding receipts for DPT-3?')+yn('overdueMseSuppliers','Company has payments pending over 45 days to micro or small suppliers?')+yn('flaRequired','Outstanding foreign direct investment or overseas direct investment requiring FLA reporting?')+yn('listedMainboard','Specified securities listed on the main board (not SME exchange)?')+yn('listedSme','Specified securities listed on SME exchange?')+'</div></details><div class="profile-buttons"><button type="button" id="profile-back">Back</button><button class="primary-button" type="submit">Find possible obligations</button></div></div></form>'+
  '<div id="profile-review" hidden><div class="profile-review-head"><div><h2 tabindex="-1">Your compliance checklist</h2><p id="profile-description" class="muted"></p></div><button type="button" id="profile-edit">Edit answers</button></div><p id="discover-count" role="status"></p><div id="discover-results"></div></div>'+
  '<div class="profile-footer"><p id="profile-status" role="status"></p><button type="button" id="clear-profile">Clear profile</button></div></section></div>'+
  '<aside class="profile-guide"><h2>How it works</h2><ol><li>Tell us your situation.</li><li>Answer the tax questions you know.</li><li>Review possible obligations and track deadlines.</li></ol><div class="profile-privacy"><strong>Private by design</strong><p>No PAN, GSTIN or sign-in needed. Your answers stay on this device.</p></div><p class="muted">Coverage is partial. A checklist is not legal confirmation. '+link('#about','Learn what is covered')+'.</p></aside></div>';
  const form=main.querySelector('#discovery'),review=main.querySelector('#profile-review');
  const status=main.querySelector('#profile-status');
  for(const [k,v] of Object.entries(stored))if(form.elements[k]&&typeof v==='string')form.elements[k].value=v;
+ if(!stored.gstRegistration&&stored.gst)form.elements.gstRegistration.value=stored.gst==='none'?'no':'yes';
+ function adapt(){
+  const sal=form.elements.occupation.value==='salaried';
+  main.querySelector('#profile-context').textContent=sal?'For salary income, start with your income tax return. If you also run a business, answer the GST and business questions.':'Tell us what you know about your tax registration and filing obligations.';
+  const registered=form.elements.gstRegistration.value==='yes';
+  main.querySelector('#gst-arrangement').hidden=!registered;
+  form.elements.gst.disabled=!registered;
+ }
+ form.elements.gstRegistration.onchange=adapt;form.elements.occupation.forEach(r=>r.onchange=adapt);
+ adapt();
  function step(n,focus=true){
-  form.hidden=n===3;review.hidden=n!==3;
+  adapt();form.hidden=n===3;review.hidden=n!==3;
   for(const el of form.querySelectorAll('[data-profile-page]'))el.hidden=Number(el.dataset.profilePage)!==n;
   for(const el of main.querySelectorAll('[data-step]')){const i=Number(el.dataset.step);el.classList.toggle('step-done',i<n);if(i===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');}
   if(focus)(n===3?review:form.querySelector('[data-profile-page="'+n+'"]')).querySelector('h2').focus();
@@ -381,6 +398,7 @@ function discover(today){
  const show=(save=false,focus=true)=>{
   const profile=Object.fromEntries(new FormData(form));
   profile.occupation=profile.occupation||'';
+  profile.gst=profile.gstRegistration==='no'?'none':profile.gstRegistration==='yes'?(profile.gst||''):'';
   if(save)status.textContent=set('profile',profile)?'Profile saved on this device.':'Storage unavailable; profile not saved.';
   const groups=profileDiscovery(data.rules,{...profile,entity:directoryEntity(profile.entity)});
   const matched=sortDirectory(groups.matched,nextByRule),additional=sortDirectory(groups.additional,nextByRule);
@@ -405,7 +423,7 @@ function tracker(today){
  main.innerHTML=heading('My deadlines','Track individual filing periods on this device. A saved date is not a confirmation of applicability.')+coverageNotice()+
  '<div class="tracker-stats"><div><small>Upcoming</small><strong>'+upcoming+'</strong></div><div><small>Overdue</small><strong>'+overdue+'</strong></div><div><small>Completed</small><strong>'+completed+'</strong></div></div>'+
  '<div class="tools">'+link('#compliances','Add from library')+link('#discover','Discover obligations')+link('#events','Saved event deadlines')+'<button id="export-tracker" type="button"'+(!rows.length?' disabled':'')+'>Export tracker CSV</button></div><details class="profile-extra"><summary>Export upcoming tracked dates to calendar</summary><div class="tools"><label>Reminder before deadline<select id="calendar-days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></label><button type="button" id="export-tracker-ics"'+(!pendingCalendar.length?' disabled':'')+'>Download calendar (.ics)</button></div><p class="muted">'+pendingCalendar.length+' upcoming pending tracked periods. Excludes saved events, completed, overdue and unresolved records.</p></details><p class="muted">No account or cloud sync. Calendar exports are snapshots; manually check new extensions. A completed period does not mark future periods complete.</p><div id="tracked-list">'+
- (rows.length?rows.map(({record:r,item},i)=>'<article class="panel track-row">'+(item?authorityPill(item.rule):'')+'<h3>'+link('#compliances/'+r.ruleId,r.title)+'</h3><p>'+esc(item?periodLabel(item):r.period)+' · '+esc(item?fmt(item.due):'Last saved: '+fmt(r.due))+'</p>'+
+ (rows.length?rows.map(({record:r,item},i)=>'<article class="panel track-row">'+(item?authorityPill(item.rule):'')+'<h3>'+link(item?occurrenceHref(item):'#compliances/'+r.ruleId,r.title)+'</h3><p>'+esc(item?periodLabel(item):r.period)+' · '+esc(item?fmt(item.due):'Last saved: '+fmt(r.due))+'</p>'+
  (!item?'<p class="notice">Current date could not be resolved; do not rely on the saved date.</p>':item.due!==r.due?'<p class="notice">Date changed since saving: '+esc(fmt(r.due))+' → '+esc(fmt(item.due))+'</p>':'')+
  '<label>Status for '+esc(r.title)+' · '+esc(r.period)+'<select data-track-status="'+i+'">'+[['pending','Pending'],['completed','Completed'],['not-applicable','Not applicable']].map(([k,v])=>'<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label><div class="tools">'+(item?'<button class="calendar-export" data-due="'+esc(item.due)+'" data-title="'+esc(r.title)+'">Calendar reminder (.ics)</button>':'')+'<button data-remove-track="'+i+'">Remove</button></div></article>').join(''):empty('Nothing tracked yet. Open the library, expand a compliance and choose Track deadline.'))+
  '</div><p id="tracker-status" role="status"></p><section><h2>Saved event deadlines</h2>'+ (saved.length?saved.flatMap(event=>eventResults(data,event,today).filter(result=>result.item).map(result=>row(result.item,today))).join('')||empty('No calculable saved event deadlines.'):empty('No events saved yet.'))+link('#events','Manage saved events')+'</section>';
@@ -530,7 +548,7 @@ function about() {
  const latest=data.rules.map(r=>r.verifiedOn).sort().at(-1);
  main.innerHTML=heading('About','Indian Compliance Engine is an independent, open-source reference for Indian statutory deadlines. It is not a government service or professional advice.')+
  '<section><h2>What is covered</h2><p>'+data.rules.length+' source-linked records. The catalog is still partial; unsupported obligations are not necessarily inapplicable.</p><div class="grid">'+data.coverage.map(([name,scope,status,notes])=>'<article class="panel"><small>'+esc(scope)+' · '+esc(status)+'</small><h3>'+esc(name)+'</h3><p>'+esc(notes)+'</p></article>').join('')+'</div></section>'+
- '<section><h2>How deadline counts work</h2><p>The dashboard counts each scheduled filing period and scope once when its current calculated due date falls from today through the selected end date, inclusive (India Standard Time). The chosen authority filter is applied. Only monthly, quarterly, half-yearly and annual occurrences from the implemented catalog are counted; approved extensions are applied. Saved event deadlines are listed separately, and ongoing duties have no scheduled date. This is a calendar count, not your personal legal obligations.</p></section><section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
+ '<section><h2>How deadline counts work</h2><p>The dashboard counts each scheduled filing period and scope once when its current calculated due date falls from today through the selected end date, inclusive (India Standard Time). The chosen authority and deadline-type filters are applied. Only monthly, quarterly, half-yearly and annual occurrences from the implemented catalog are counted; approved extensions are applied. Saved event deadlines are listed separately, and ongoing duties have no scheduled date. This is a calendar count, not your personal legal obligations.</p></section><section><h2>Where dates come from</h2><p>Official legislation, notifications and filing guidance. Dates use Indian calendar days, including weekends, unless an applicable rule or recorded extension changes them.</p><p>Latest agent check: '+esc(latest?fmt(latest):'Not recorded')+'. No independent professional review has been recorded. Confirm applicability and current deadlines on the official portal.</p><p>'+link(repo+'/issues','Report a correction')+' · '+link(repo,'Repository')+'</p></section>'+
  '<section><h2>Browser data</h2><p>Saved events, tracked deadlines, profile, filters and theme stay on this device.</p><button id="clear-data" type="button">Clear local data</button><p id="clear-status" role="status"></p></section>';
   main.querySelector('#clear-data').onclick=()=>{
     try{
@@ -551,10 +569,10 @@ function render(focus=false){
   nextByRule=nextOccurrences(data,lastDay);visibleOccurrences=new Map();
   const [requested,target,...rest]=location.hash.slice(1).split('/');
   let initialQuery='';if(target==='search')try{initialQuery=decodeURIComponent(rest.join('/'));}catch{}
-  const routes={home:()=>home(lastDay),compliances:()=>compliances(lastDay,target,initialQuery),discover:()=>discover(lastDay),tracker:()=>tracker(lastDay),events:()=>events(lastDay),updates,about};
+  const routes={occurrence:()=>occurrencePage(lastDay,target),home:()=>home(lastDay),compliances:()=>compliances(lastDay,target,initialQuery),discover:()=>discover(lastDay),tracker:()=>tracker(lastDay),events:()=>events(lastDay),updates,about};
   const page=Object.hasOwn(routes,requested)?requested:'home';
   for(const item of document.querySelectorAll('nav a')){
-    if(item.hash==='#'+page)item.setAttribute('aria-current','page');
+    if(item.hash==='#'+(page==='occurrence'?'compliances':page))item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
   routes[page]();
@@ -574,7 +592,7 @@ try{
   const refresh=()=>{
     const page=location.hash.slice(1);
     if(!page||page==='home'||page==='main')render();
-    else if(page==='about'||page==='tracker'||page.startsWith('compliances'))render();
+    else if(page==='about'||page==='tracker'||page.startsWith('compliances')||page.startsWith('occurrence'))render();
   };
   let syncing=false,lastSync=0;
   async function sync(){
