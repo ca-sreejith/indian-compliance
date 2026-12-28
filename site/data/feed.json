@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-27T22:31:05.268Z",
-      "lastSuccess": "2026-12-27T22:31:05.268Z",
+      "lastAttempt": "2026-12-28T07:01:39.659Z",
+      "lastSuccess": "2026-12-28T07:01:39.659Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-27T22:31:05.268Z",
-      "lastSuccess": "2026-12-27T22:31:05.268Z",
+      "lastAttempt": "2026-12-28T07:01:39.659Z",
+      "lastSuccess": "2026-12-28T07:01:39.659Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-27T22:31:05.268Z",
-      "lastSuccess": "2026-12-27T22:31:05.268Z",
+      "lastAttempt": "2026-12-28T07:01:39.659Z",
+      "lastSuccess": "2026-12-28T07:01:39.659Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,66 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64257",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 24, 2026",
+      "date": "2026-12-28",
+      "retrievedAt": "2026-12-28T07:01:39.659Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64258",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258",
+      "authority": "Reserve Bank of India",
+      "title": "Overseas Direct Investment for October 2026",
+      "date": "2026-12-28",
+      "retrievedAt": "2026-12-28T07:01:39.659Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64259",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64259",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 25, 2026",
+      "date": "2026-12-28",
+      "retrievedAt": "2026-12-28T07:01:39.659Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64260",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64260",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 26, 2026",
+      "date": "2026-12-28",
+      "retrievedAt": "2026-12-28T07:01:39.659Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64261",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64261",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 27, 2026",
+      "date": "2026-12-28",
+      "retrievedAt": "2026-12-28T07:01:39.659Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-prid-64256",
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
