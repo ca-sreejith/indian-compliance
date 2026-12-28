@@ -51,6 +51,15 @@ const { AxeBuilder } = require("@axe-core/playwright");
         1,
       );
       assert.equal(await page.locator(".dashboard-summary").count(),0);
+      assert.equal(await page.locator(".home-coverage,.coverage-warning").count(),0);
+      assert.equal(await page.locator(".brand .mark").count(),0);
+      assert.equal(await page.locator(".brand-icon").getAttribute("src"),"./icon.svg");
+      assert.equal(await page.locator("footer a").filter({hasText:"About"}).count(),0);
+      assert.equal(await page.locator("footer").getByRole("link",{name:"Report a correction"}).getAttribute("href"),"mailto:sreejith.direct@gmail.com");
+      await page.locator(".dashboard-actions").getByRole("link",{name:"Event calculator",exact:true}).click();
+      await page.getByRole("heading",{name:"Event-based deadlines",level:1}).waitFor();
+      await page.getByRole("link",{name:"Dashboard",exact:true}).click();
+      await page.getByRole("heading",{name:"Compliance dashboard",level:1}).waitFor();
       assert.equal(await page.getByText("Coverage is still expanding.",{exact:false}).count(),0);
       assert.equal(await page.locator(".overview-band").count(),0);
       assert.equal(await page.getByText("Source-linked records",{exact:false}).count(),0);
@@ -129,11 +138,30 @@ const { AxeBuilder } = require("@axe-core/playwright");
         ["events", "Event-based deadlines"],
         ["updates", "Deadline updates"],
         ["about", "About"],
+        ["about/coverage", "Coverage and source status"],
         ["discover", "Find my compliances"],
         ["tracker", "My deadlines"],
       ]) {
         await page.evaluate((hash) => (location.hash = hash), route);
         await page.getByRole("heading", { name: title, level: 1 }).waitFor();
+        if (route==="compliances"||route==="tracker") assert.equal(await page.locator(".coverage-warning").count(),0);
+        if (route==="discover") assert.equal(await page.getByText("A checklist is not legal confirmation.",{exact:false}).count(),1);
+        if (route==="about") {
+          await page.getByText("Sreejith S",{exact:true}).waitFor();
+          assert.equal(await page.getByText("Latest agent check:",{exact:false}).count(),0);
+          assert.equal(await page.locator("main").getByRole("link",{name:"Repository",exact:true}).count(),0);
+          assert.equal(await page.locator("main").getByRole("link",{name:"Report a correction",exact:true}).count(),0);
+          assert.equal(await page.getByRole("link",{name:"View coverage register and source status"}).getAttribute("href"),"#about/coverage");
+        }
+        if (route==="about/coverage") {
+          await page.getByText("Automatic CBDT monitoring is paused.",{exact:false}).waitFor();
+          assert.equal(await page.locator("main").getByText("Paused",{exact:true}).count(),3);
+          assert.equal(await page.getByRole("link",{name:"Back to About"}).getAttribute("href"),"#about");
+        }
+        if (route==="updates") {
+          assert.equal(await page.getByText("Automatic CBDT monitoring is paused.",{exact:false}).count(),0);
+          assert.equal(await page.getByRole("link",{name:"Source coverage",exact:true}).count(),0);
+        }
         assert.equal(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -240,9 +268,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
         await page.getByRole("button", { name: "Delete", exact: true }).click();
         await page.getByText("Event deleted.").waitFor();
         await page.getByRole("link", { name: "Updates", exact: true }).click();
-        await page.getByText("Automatic CBDT monitoring is paused.", {exact:false}).waitFor();
-        await page.getByText("Official source availability", {exact:true}).click();
-        assert.equal(await page.locator("details.rule").getByText("Paused",{exact:true}).count(),3);
+        assert.equal(await page.getByText("Automatic CBDT monitoring is paused.", {exact:false}).count(),0);
         if(notificationCount)await page.getByLabel("Document type").selectOption("Notification");
         await page
           .getByRole("status")
@@ -265,7 +291,7 @@ const { AxeBuilder } = require("@axe-core/playwright");
           width +
           " × " +
           height +
-          ": seven screens, tracker persistence, overflow, WCAG axe checks" +
+          ": eight screens, tracker persistence, overflow, WCAG axe checks" +
           (width === 1440
             ? ", end-to-end navigation and event persistence"
             : ""),
