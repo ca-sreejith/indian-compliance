@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-29T12:51:10.299Z",
-      "lastSuccess": "2026-12-29T12:51:10.299Z",
+      "lastAttempt": "2026-12-29T21:23:36.957Z",
+      "lastSuccess": "2026-12-29T21:23:36.957Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-29T12:51:10.299Z",
-      "lastSuccess": "2026-12-29T12:51:10.299Z",
+      "lastAttempt": "2026-12-29T21:23:36.957Z",
+      "lastSuccess": "2026-12-29T21:23:36.957Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-29T12:51:10.299Z",
-      "lastSuccess": "2026-12-29T12:51:10.299Z",
+      "lastAttempt": "2026-12-29T21:23:36.957Z",
+      "lastSuccess": "2026-12-29T21:23:36.957Z",
       "error": null,
       "failureCount": 0
     },
@@ -85,13 +85,21 @@
       "id": "rbi-id-13811",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13811",
       "authority": "Reserve Bank of India",
-      "title": "Government Sponsored Schemes- Implementation",
+      "title": "Government Sponsored Schemes - Implementation",
       "date": "2026-12-29",
-      "retrievedAt": "2026-12-29T12:51:10.299Z",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
       "type": "Notification",
-      "number": null,
+      "number": "RBI/2026-27/352",
       "candidate": null,
-      "corrections": []
+      "corrections": [
+        {
+          "title": "Government Sponsored Schemes- Implementation",
+          "date": "2026-12-29",
+          "number": null,
+          "type": "Notification",
+          "replacedAt": "2026-12-29T21:23:36.957Z"
+        }
+      ]
     },
     {
       "id": "rbi-id-13812",
@@ -257,6 +265,78 @@
       "date": "2026-12-29",
       "retrievedAt": "2026-12-29T12:51:10.299Z",
       "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64279",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64279",
+      "authority": "Reserve Bank of India",
+      "title": "RBI imposes monetary penalty on The Belagavi District Central Co-operative Bank Ltd., Karnataka",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64280",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64280",
+      "authority": "Reserve Bank of India",
+      "title": "RBI imposes monetary penalty on Aroodh Jyoti Pattana Sahakara Bank Niyamitha, Athani, Karnataka",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64281",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64281",
+      "authority": "Reserve Bank of India",
+      "title": "RBI imposes monetary penalty on Sree Harihareshwara Urban Co-operative Bank Limited, Harihar, Karnataka",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64282",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64282",
+      "authority": "Reserve Bank of India",
+      "title": "RBI imposes monetary penalty on Shri Chatrapati Shivaji Maharaj Sahakari Bank Niyamith, Gulbarga, Karnataka",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64283",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
+      "authority": "Reserve Bank of India",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106527",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/advertisement-code-for-online-bond-platform-providers-obpps-_106527.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Advertisement Code for Online Bond Platform Providers (OBPPs)",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-29T21:23:36.957Z",
+      "type": "Circular",
       "number": null,
       "candidate": null,
       "corrections": []
