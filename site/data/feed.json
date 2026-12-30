@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-30T02:49:57.970Z",
-      "lastSuccess": "2026-12-30T02:49:57.970Z",
+      "lastAttempt": "2026-12-30T12:01:50.941Z",
+      "lastSuccess": "2026-12-30T12:01:50.941Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-30T02:49:57.970Z",
-      "lastSuccess": "2026-12-30T02:49:57.970Z",
+      "lastAttempt": "2026-12-30T12:01:50.941Z",
+      "lastSuccess": "2026-12-30T12:01:50.941Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-30T02:49:57.970Z",
-      "lastSuccess": "2026-12-30T02:49:57.970Z",
+      "lastAttempt": "2026-12-30T12:01:50.941Z",
+      "lastSuccess": "2026-12-30T12:01:50.941Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,78 @@
     }
   ],
   "items": [
+    {
+      "id": "rbi-prid-64284",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
+      "authority": "Reserve Bank of India",
+      "title": "Money Market Operations as on December 29, 2026",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64285",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+      "authority": "Reserve Bank of India",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64286",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286",
+      "authority": "Reserve Bank of India",
+      "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64287",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64287",
+      "authority": "Reserve Bank of India",
+      "title": "Treasury Bills: Full Auction Result",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "rbi-prid-64288",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288",
+      "authority": "Reserve Bank of India",
+      "title": "RBI releases the Financial Stability Report, December 2026",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106531",
+      "url": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-employees-service-third-amendment-regulations-2026_106531.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Securities and Exchange Board of India (Employees' Service) (Third Amendment) Regulations, 2026",
+      "date": "2026-12-30",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Regulation",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-id-13809",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13809",
@@ -337,6 +409,30 @@
       "date": "2026-12-29",
       "retrievedAt": "2026-12-29T21:23:36.957Z",
       "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106530",
+      "url": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-employees-service-regulations-2001-last-amended-on-december-29-2026-_106530.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Securities and Exchange Board of India (Employees' Service) Regulations, 2001 [Last amended on December 29, 2026]",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Regulation",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106533",
+      "url": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-second-amendment-regulations-2026_106533.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Regulation",
       "number": null,
       "candidate": null,
       "corrections": []
