@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-30T12:01:50.941Z",
-      "lastSuccess": "2026-12-30T12:01:50.941Z",
+      "lastAttempt": "2026-12-30T19:45:32.465Z",
+      "lastSuccess": "2026-12-30T19:45:32.465Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2026-12-30T12:01:50.941Z",
-      "lastSuccess": "2026-12-30T12:01:50.941Z",
+      "lastAttempt": "2026-12-30T19:45:32.465Z",
+      "lastSuccess": "2026-12-30T19:45:32.465Z",
       "error": null,
       "failureCount": 0
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-30T12:01:50.941Z",
-      "lastSuccess": "2026-12-30T12:01:50.941Z",
+      "lastAttempt": "2026-12-30T19:45:32.465Z",
+      "lastSuccess": "2026-12-30T19:45:32.465Z",
       "error": null,
       "failureCount": 0
     },
@@ -432,6 +432,18 @@
       "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
       "date": "2026-12-29",
       "retrievedAt": "2026-12-30T12:01:50.941Z",
+      "type": "Regulation",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106543",
+      "url": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-december-29-2026-_106543.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) Regulations, 2019 [Last amended on December 29, 2026]",
+      "date": "2026-12-29",
+      "retrievedAt": "2026-12-30T19:45:32.465Z",
       "type": "Regulation",
       "number": null,
       "candidate": null,
