@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2027-01-01T07:19:39.393Z",
+      "lastAttempt": "2027-01-01T16:49:53.555Z",
       "lastSuccess": "2026-12-31T17:58:24.009Z",
-      "error": "HTTP 404 (HTTP 404; content type HTML)",
-      "failureCount": 2
+      "error": "HTTP 302 redirect blocked (different host) (HTTP 302; content type missing)",
+      "failureCount": 3
     },
     {
       "id": "rbi-press",
       "label": "RBI press releases",
-      "lastAttempt": "2027-01-01T07:19:39.393Z",
+      "lastAttempt": "2027-01-01T16:49:53.555Z",
       "lastSuccess": "2026-12-31T09:37:56.599Z",
-      "error": "HTTP 404 (HTTP 404; content type HTML)",
-      "failureCount": 3
+      "error": "HTTP 302 redirect blocked (different host) (HTTP 302; content type missing)",
+      "failureCount": 4
     },
     {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2027-01-01T07:19:39.393Z",
-      "lastSuccess": "2027-01-01T07:19:39.393Z",
+      "lastAttempt": "2027-01-01T16:49:53.555Z",
+      "lastSuccess": "2027-01-01T16:49:53.555Z",
       "error": null,
       "failureCount": 0
     },
@@ -57,6 +57,30 @@
     }
   ],
   "items": [
+    {
+      "id": "sebi-106609",
+      "url": "https://www.sebi.gov.in/legal/circulars/jan-2027/removal-of-additional-disclosure-framework_106609.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Removal of Additional Disclosure Framework",
+      "date": "2027-01-01",
+      "retrievedAt": "2027-01-01T16:49:53.555Z",
+      "type": "Circular",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
+    {
+      "id": "sebi-106615",
+      "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/jan-2027/conviction-by-the-special-court-in-the-prosecution-cases_106615.html",
+      "authority": "Securities and Exchange Board of India",
+      "title": "Conviction by the Special Court in the prosecution cases",
+      "date": "2027-01-01",
+      "retrievedAt": "2027-01-01T16:49:53.555Z",
+      "type": "Press release",
+      "number": null,
+      "candidate": null,
+      "corrections": []
+    },
     {
       "id": "rbi-id-13819",
       "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13819",
