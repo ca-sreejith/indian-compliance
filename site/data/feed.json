@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2027-01-01T16:49:53.555Z",
+      "lastAttempt": "2027-01-01T23:53:54.017Z",
       "lastSuccess": "2026-12-31T17:58:24.009Z",
-      "error": "HTTP 302 redirect blocked (different host) (HTTP 302; content type missing)",
-      "failureCount": 3
-    },
-    {
-      "id": "rbi-press",
-      "label": "RBI press releases",
-      "lastAttempt": "2027-01-01T16:49:53.555Z",
-      "lastSuccess": "2026-12-31T09:37:56.599Z",
       "error": "HTTP 302 redirect blocked (different host) (HTTP 302; content type missing)",
       "failureCount": 4
     },
     {
+      "id": "rbi-press",
+      "label": "RBI press releases",
+      "lastAttempt": "2027-01-01T23:53:54.017Z",
+      "lastSuccess": "2026-12-31T09:37:56.599Z",
+      "error": "HTTP 302 redirect blocked (different host) (HTTP 302; content type missing)",
+      "failureCount": 5
+    },
+    {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2027-01-01T16:49:53.555Z",
-      "lastSuccess": "2027-01-01T16:49:53.555Z",
+      "lastAttempt": "2027-01-01T23:53:54.017Z",
+      "lastSuccess": "2027-01-01T23:53:54.017Z",
       "error": null,
       "failureCount": 0
     },
