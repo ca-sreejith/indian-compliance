@@ -4,24 +4,24 @@
     {
       "id": "rbi-notifications",
       "label": "RBI notifications",
-      "lastAttempt": "2026-12-31T23:45:35.593Z",
+      "lastAttempt": "2027-01-01T07:19:39.393Z",
       "lastSuccess": "2026-12-31T17:58:24.009Z",
-      "error": "HTTP 404 (HTTP 404; content type HTML)",
-      "failureCount": 1
-    },
-    {
-      "id": "rbi-press",
-      "label": "RBI press releases",
-      "lastAttempt": "2026-12-31T23:45:35.593Z",
-      "lastSuccess": "2026-12-31T09:37:56.599Z",
       "error": "HTTP 404 (HTTP 404; content type HTML)",
       "failureCount": 2
     },
     {
+      "id": "rbi-press",
+      "label": "RBI press releases",
+      "lastAttempt": "2027-01-01T07:19:39.393Z",
+      "lastSuccess": "2026-12-31T09:37:56.599Z",
+      "error": "HTTP 404 (HTTP 404; content type HTML)",
+      "failureCount": 3
+    },
+    {
       "id": "sebi-publications",
       "label": "SEBI circulars and press releases",
-      "lastAttempt": "2026-12-31T23:45:35.593Z",
-      "lastSuccess": "2026-12-31T23:45:35.593Z",
+      "lastAttempt": "2027-01-01T07:19:39.393Z",
+      "lastSuccess": "2027-01-01T07:19:39.393Z",
       "error": null,
       "failureCount": 0
     },
